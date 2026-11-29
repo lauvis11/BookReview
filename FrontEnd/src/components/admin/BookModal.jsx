@@ -279,7 +279,7 @@ export default function BookModal({
   }
 
   const inputBaseClass =
-    'w-full h-10 rounded-xl bg-white dark:bg-[#192824] border border-[#18332f]/15 dark:border-[#293e38] px-3.5 text-sm text-[#18332f] dark:text-[#f0ede6] placeholder:text-[#5d726c]/70 dark:placeholder:text-[#a6b7b1]/60 focus:outline-none focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#edbd79]/20 transition-[border-color,box-shadow] duration-150 ease-out'
+    'w-full h-10 rounded-xl bg-white dark:bg-[#1e1e22] border border-[#18332f]/15 dark:border-[#2e2e34] px-3.5 text-sm text-[#18332f] dark:text-[#f3f2ee] placeholder:text-[#5d726c]/70 dark:placeholder:text-[#71717a] focus:outline-none focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#edbd79]/20 transition-[border-color,box-shadow] duration-150 ease-out'
 
   return (
     <div
@@ -291,14 +291,14 @@ export default function BookModal({
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="bg-[#fdfcf9] dark:bg-[#131f1c] w-full max-w-4xl max-h-[90vh] rounded-[20px] border border-[#18332f]/[0.09] dark:border-white/[0.1] shadow-[0_24px_64px_rgba(12,20,18,0.22)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.55)] overflow-hidden flex flex-col md:flex-row relative">
+      <div className="bg-[#fdfcf9] dark:bg-[#18181b] w-full max-w-4xl max-h-[90vh] rounded-[20px] border border-[#18332f]/[0.09] dark:border-white/[0.1] shadow-[0_24px_64px_rgba(12,20,18,0.22)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.55)] overflow-hidden flex flex-col md:flex-row relative">
         {/* Left Cover Preview Pane (Desktop) */}
-        <aside className="hidden md:flex md:w-[272px] shrink-0 flex-col justify-between bg-[#f3f4ef] dark:bg-[#101a17] border-r border-[#18332f]/[0.08] dark:border-white/[0.08] p-6">
+        <aside className="hidden md:flex md:w-[272px] shrink-0 flex-col justify-between bg-[#f3f4ef] dark:bg-[#1e1e22] border-r border-[#18332f]/[0.08] dark:border-white/[0.08] p-6">
           <div className="space-y-4">
-            <p className="text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+            <p className="text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
               Vista previa de portada
             </p>
-            <div className="w-full aspect-[2/3] rounded-xl bg-[#e7ece5] dark:bg-[#192824] relative overflow-hidden">
+            <div className="w-full aspect-[2/3] rounded-xl bg-[#e7ece5] dark:bg-[#252529] relative overflow-hidden">
               {previewImg ? (
                 <img
                   src={previewImg}
@@ -307,7 +307,7 @@ export default function BookModal({
                   onError={() => setPreviewImg('')}
                 />
               ) : (
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-[#5d726c] dark:text-[#a6b7b1] p-6 text-center gap-2.5">
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-[#5d726c] dark:text-[#a1a1aa] p-6 text-center gap-2.5">
                   <BookOpen size={28} strokeWidth={1.5} absoluteStrokeWidth />
                   <p className="text-xs leading-relaxed">
                     Pegá una URL de portada o elegí un libro de Google Books.
@@ -317,14 +317,14 @@ export default function BookModal({
             </div>
 
             <div className="space-y-1 pt-1">
-              <p className="font-hero-display text-lg font-semibold leading-snug text-[#18332f] dark:text-[#f0ede6] line-clamp-2">
+              <p className="font-hero-display text-lg font-semibold leading-snug text-[#18332f] dark:text-[#f3f2ee] line-clamp-2">
                 {formData.title || 'Sin título'}
               </p>
-              <p className="text-xs text-[#4a615b] dark:text-[#a6b7b1] truncate">
+              <p className="text-xs text-[#4a615b] dark:text-[#a1a1aa] truncate">
                 {formData.author.length > 0 ? formData.author.join(', ') : 'Autor por definir'}
               </p>
               {(formData.year || formData.pages) && (
-                <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums pt-0.5">
+                <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] tabular-nums pt-0.5">
                   {[
                     formData.year ? `${formData.year}` : null,
                     formData.pages ? `${formData.pages} págs.` : null,
@@ -336,7 +336,7 @@ export default function BookModal({
             </div>
           </div>
 
-          <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] leading-relaxed border-t border-[#18332f]/[0.08] dark:border-white/[0.08] pt-4">
+          <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] leading-relaxed border-t border-[#18332f]/[0.08] dark:border-white/[0.08] pt-4">
             Revisá el título, los autores y la portada antes de publicar en el catálogo de BookReview.
           </p>
         </aside>
@@ -348,11 +348,11 @@ export default function BookModal({
             <div>
               <h2
                 id="book-modal-title"
-                className="font-hero-display text-2xl sm:text-[28px] font-semibold tracking-tight text-[#0e5146] dark:text-[#f0ede6] leading-tight"
+                className="font-hero-display text-2xl sm:text-[28px] font-semibold tracking-tight text-[#0e5146] dark:text-[#f3f2ee] leading-tight"
               >
                 {isEditing ? 'Editar libro' : 'Nuevo libro'}
               </h2>
-              <p className="text-sm text-[#4a615b] dark:text-[#a6b7b1] mt-0.5">
+              <p className="text-sm text-[#4a615b] dark:text-[#a1a1aa] mt-0.5">
                 {isEditing
                   ? 'Actualizá los metadatos de esta edición en el catálogo.'
                   : 'Importá los datos desde Google Books o cargalos manualmente.'}
@@ -362,7 +362,7 @@ export default function BookModal({
               type="button"
               onClick={onClose}
               aria-label="Cerrar ventana"
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-[#5d726c] hover:text-[#18332f] hover:bg-[#18332f]/[0.06] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] dark:hover:bg-white/[0.08] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-[#5d726c] hover:text-[#18332f] hover:bg-[#18332f]/[0.06] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee] dark:hover:bg-white/[0.08] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
             >
               <X size={18} strokeWidth={1.75} absoluteStrokeWidth />
             </button>
@@ -392,10 +392,10 @@ export default function BookModal({
             {/* Google Books Quick Import */}
             {!isEditing && (
               <div className="relative" ref={dropdownRef}>
-                <div className="rounded-2xl bg-[#f3f4ef] dark:bg-[#192824]/70 border border-[#18332f]/[0.08] dark:border-white/[0.08] p-3">
+                <div className="rounded-2xl bg-[#f3f4ef] dark:bg-[#1e1e22] border border-[#18332f]/[0.08] dark:border-white/[0.08] p-3">
                   <label
                     htmlFor="google-books-search"
-                    className="block text-xs font-medium text-[#4a615b] dark:text-[#a6b7b1] mb-2 px-0.5"
+                    className="block text-xs font-medium text-[#4a615b] dark:text-[#a1a1aa] mb-2 px-0.5"
                   >
                     Autocompletar desde Google Books
                   </label>
@@ -404,7 +404,7 @@ export default function BookModal({
                       size={15}
                       strokeWidth={1.75}
                       absoluteStrokeWidth
-                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5d726c] dark:text-[#a6b7b1] pointer-events-none"
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5d726c] dark:text-[#a1a1aa] pointer-events-none"
                     />
                     <input
                       ref={searchInputRef}
@@ -416,7 +416,7 @@ export default function BookModal({
                       onFocus={() => {
                         if (searchResults.length > 0) setShowDropdown(true)
                       }}
-                      className="w-full h-10 rounded-xl bg-white dark:bg-[#131f1c] border border-[#18332f]/15 dark:border-[#293e38] pl-9 pr-9 text-sm text-[#18332f] dark:text-[#f0ede6] placeholder:text-[#5d726c]/70 dark:placeholder:text-[#a6b7b1]/60 focus:outline-none focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#edbd79]/20 transition-[border-color,box-shadow] duration-150"
+                      className="w-full h-10 rounded-xl bg-white dark:bg-[#18181b] border border-[#18332f]/15 dark:border-[#2e2e34] pl-9 pr-9 text-sm text-[#18332f] dark:text-[#f3f2ee] placeholder:text-[#5d726c]/70 dark:placeholder:text-[#71717a] focus:outline-none focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#edbd79]/20 transition-[border-color,box-shadow] duration-150"
                     />
                     {isSearching ? (
                       <Loader2
@@ -435,7 +435,7 @@ export default function BookModal({
                             setShowDropdown(false)
                           }}
                           aria-label="Limpiar búsqueda de Google Books"
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#5d726c] hover:text-[#18332f] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] cursor-pointer"
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#5d726c] hover:text-[#18332f] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee] cursor-pointer"
                         >
                           <X size={14} strokeWidth={1.75} absoluteStrokeWidth />
                         </button>
@@ -446,16 +446,16 @@ export default function BookModal({
 
                 {/* Results Dropdown */}
                 {showDropdown && searchResults.length > 0 && (
-                  <div className="absolute top-full mt-2 inset-x-0 bg-white dark:bg-[#131f1c] rounded-2xl border border-[#18332f]/[0.1] dark:border-white/[0.12] shadow-[0_16px_40px_rgba(12,20,18,0.16)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)] max-h-64 overflow-y-auto overscroll-contain p-1.5 z-50">
+                  <div className="absolute top-full mt-2 inset-x-0 bg-white dark:bg-[#18181b] rounded-2xl border border-[#18332f]/[0.1] dark:border-white/[0.12] shadow-[0_16px_40px_rgba(12,20,18,0.16)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)] max-h-64 overflow-y-auto overscroll-contain p-1.5 z-50">
                     <ul className="space-y-0.5">
                       {searchResults.map((gBook) => (
                         <li key={gBook.googleBooksId}>
                           <button
                             type="button"
                             onClick={() => handleSelectGoogleBook(gBook)}
-                            className="w-full text-left flex items-center gap-3 p-2 rounded-[10px] hover:bg-[#f3f4ef] dark:hover:bg-[#192824] transition-colors duration-150 cursor-pointer"
+                            className="w-full text-left flex items-center gap-3 p-2 rounded-[10px] hover:bg-[#f3f4ef] dark:hover:bg-[#252529] transition-colors duration-150 cursor-pointer"
                           >
-                            <div className="w-9 aspect-[2/3] rounded-md bg-[#e7ece5] dark:bg-[#192824] shrink-0 overflow-hidden">
+                            <div className="w-9 aspect-[2/3] rounded-md bg-[#e7ece5] dark:bg-[#252529] shrink-0 overflow-hidden">
                               {gBook.coverUrl ? (
                                 <img
                                   src={gBook.coverUrl}
@@ -463,19 +463,19 @@ export default function BookModal({
                                   className="w-full h-full object-cover rounded-md outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                                 />
                               ) : (
-                                <div className="w-full h-full flex items-center justify-center text-[#5d726c] dark:text-[#a6b7b1]">
+                                <div className="w-full h-full flex items-center justify-center text-[#5d726c] dark:text-[#a1a1aa]">
                                   <BookOpen size={14} strokeWidth={1.5} absoluteStrokeWidth />
                                 </div>
                               )}
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6] truncate">
+                              <p className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee] truncate">
                                 {gBook.title}
                               </p>
-                              <p className="text-xs text-[#4a615b] dark:text-[#a6b7b1] truncate">
+                              <p className="text-xs text-[#4a615b] dark:text-[#a1a1aa] truncate">
                                 {gBook.author || 'Autor desconocido'}
                               </p>
-                              <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums mt-0.5">
+                              <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] tabular-nums mt-0.5">
                                 {[
                                   gBook.publisher,
                                   gBook.publishedYear ? String(gBook.publishedYear) : null,
@@ -502,7 +502,7 @@ export default function BookModal({
               <div>
                 <label
                   htmlFor="book-title"
-                  className="block text-sm font-medium text-[#18332f] dark:text-[#f0ede6] mb-1.5"
+                  className="block text-sm font-medium text-[#18332f] dark:text-[#f3f2ee] mb-1.5"
                 >
                   Título
                 </label>
@@ -524,7 +524,7 @@ export default function BookModal({
                 <div>
                   <label
                     htmlFor="book-author-input"
-                    className="block text-sm font-medium text-[#18332f] dark:text-[#f0ede6] mb-1.5"
+                    className="block text-sm font-medium text-[#18332f] dark:text-[#f3f2ee] mb-1.5"
                   >
                     Autores
                   </label>
@@ -547,7 +547,7 @@ export default function BookModal({
                       type="button"
                       onClick={handleAddAuthor}
                       aria-label="Agregar autor"
-                      className="h-10 w-10 shrink-0 rounded-xl bg-[#f3f4ef] hover:bg-[#e6ece4] dark:bg-[#192824] dark:hover:bg-[#223631] border border-[#18332f]/15 dark:border-[#293e38] text-[#0e5146] dark:text-[#edbd79] flex items-center justify-center transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40"
+                      className="h-10 w-10 shrink-0 rounded-xl bg-[#f3f4ef] hover:bg-[#e6ece4] dark:bg-[#1e1e22] dark:hover:bg-[#252529] border border-[#18332f]/15 dark:border-[#2e2e34] text-[#0e5146] dark:text-[#edbd79] flex items-center justify-center transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
                     >
                       <Plus size={16} strokeWidth={2} absoluteStrokeWidth />
                     </button>
@@ -558,7 +558,7 @@ export default function BookModal({
                         <span
                           key={a}
                           style={{ borderRadius: '9999px' }}
-                          className="inline-flex items-center gap-1.5 ps-3 pe-2 py-1 text-xs font-medium bg-[#0e5146]/[0.08] text-[#0e5146] dark:bg-[#166e5e]/25 dark:text-[#a8e2d4]"
+                          className="inline-flex items-center gap-1.5 ps-3 pe-2 py-1 text-xs font-medium bg-[#0e5146]/[0.08] text-[#0e5146] dark:bg-white/[0.08] dark:text-[#f3f2ee]"
                         >
                           <span>{a}</span>
                           <button
@@ -580,7 +580,7 @@ export default function BookModal({
                 <div>
                   <label
                     htmlFor="book-genre-input"
-                    className="block text-sm font-medium text-[#18332f] dark:text-[#f0ede6] mb-1.5"
+                    className="block text-sm font-medium text-[#18332f] dark:text-[#f3f2ee] mb-1.5"
                   >
                     Géneros
                   </label>
@@ -603,7 +603,7 @@ export default function BookModal({
                       type="button"
                       onClick={handleAddGenre}
                       aria-label="Agregar género"
-                      className="h-10 w-10 shrink-0 rounded-xl bg-[#f3f4ef] hover:bg-[#e6ece4] dark:bg-[#192824] dark:hover:bg-[#223631] border border-[#18332f]/15 dark:border-[#293e38] text-[#0e5146] dark:text-[#edbd79] flex items-center justify-center transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40"
+                      className="h-10 w-10 shrink-0 rounded-xl bg-[#f3f4ef] hover:bg-[#e6ece4] dark:bg-[#1e1e22] dark:hover:bg-[#252529] border border-[#18332f]/15 dark:border-[#2e2e34] text-[#0e5146] dark:text-[#edbd79] flex items-center justify-center transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
                     >
                       <Plus size={16} strokeWidth={2} absoluteStrokeWidth />
                     </button>
@@ -614,7 +614,7 @@ export default function BookModal({
                         <span
                           key={g}
                           style={{ borderRadius: '9999px' }}
-                          className="inline-flex items-center gap-1.5 ps-3 pe-2 py-1 text-xs font-medium bg-[#f7e4cd]/75 text-[#7a4d16] dark:bg-[#edbd79]/15 dark:text-[#edbd79]"
+                          className="inline-flex items-center gap-1.5 ps-3 pe-2 py-1 text-xs font-medium bg-[#f7e4cd]/75 text-[#7a4d16] dark:bg-[#0e5146] dark:text-[#f3f2ee] dark:border-transparent"
                         >
                           <span>{g}</span>
                           <button
@@ -637,7 +637,7 @@ export default function BookModal({
               <div>
                 <label
                   htmlFor="book-img"
-                  className="block text-sm font-medium text-[#18332f] dark:text-[#f0ede6] mb-1.5"
+                  className="block text-sm font-medium text-[#18332f] dark:text-[#f3f2ee] mb-1.5"
                 >
                   URL de la portada
                 </label>
@@ -668,7 +668,7 @@ export default function BookModal({
                 <div>
                   <label
                     htmlFor="book-pages"
-                    className="block text-sm font-medium text-[#18332f] dark:text-[#f0ede6] mb-1.5"
+                    className="block text-sm font-medium text-[#18332f] dark:text-[#f3f2ee] mb-1.5"
                   >
                     Páginas
                   </label>
@@ -686,7 +686,7 @@ export default function BookModal({
                 <div>
                   <label
                     htmlFor="book-year"
-                    className="block text-sm font-medium text-[#18332f] dark:text-[#f0ede6] mb-1.5"
+                    className="block text-sm font-medium text-[#18332f] dark:text-[#f3f2ee] mb-1.5"
                   >
                     Año
                   </label>
@@ -703,7 +703,7 @@ export default function BookModal({
                 <div className="col-span-2 sm:col-span-1">
                   <label
                     htmlFor="book-editorial"
-                    className="block text-sm font-medium text-[#18332f] dark:text-[#f0ede6] mb-1.5"
+                    className="block text-sm font-medium text-[#18332f] dark:text-[#f3f2ee] mb-1.5"
                   >
                     Editorial
                   </label>
@@ -723,7 +723,7 @@ export default function BookModal({
               <div>
                 <label
                   htmlFor="book-sinopsis"
-                  className="block text-sm font-medium text-[#18332f] dark:text-[#f0ede6] mb-1.5"
+                  className="block text-sm font-medium text-[#18332f] dark:text-[#f3f2ee] mb-1.5"
                 >
                   Sinopsis
                 </label>
@@ -734,18 +734,18 @@ export default function BookModal({
                   onChange={handleChange}
                   rows={4}
                   placeholder="Breve descripción editorial del libro..."
-                  className="w-full rounded-xl bg-white dark:bg-[#192824] border border-[#18332f]/15 dark:border-[#293e38] px-3.5 py-2.5 text-sm leading-relaxed text-[#18332f] dark:text-[#f0ede6] placeholder:text-[#5d726c]/70 dark:placeholder:text-[#a6b7b1]/60 focus:outline-none focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#edbd79]/20 resize-none transition-[border-color,box-shadow] duration-150"
+                  className="w-full rounded-xl bg-white dark:bg-[#1e1e22] border border-[#18332f]/15 dark:border-[#2e2e34] px-3.5 py-2.5 text-sm leading-relaxed text-[#18332f] dark:text-[#f3f2ee] placeholder:text-[#5d726c]/70 dark:placeholder:text-[#71717a] focus:outline-none focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#edbd79]/20 resize-none transition-[border-color,box-shadow] duration-150"
                 />
               </div>
             </div>
           </form>
 
           {/* Sticky Footer */}
-          <div className="px-6 sm:px-8 py-4 border-t border-[#18332f]/[0.08] dark:border-white/[0.08] bg-[#f8f7f2]/80 dark:bg-[#101a17]/80 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="px-6 sm:px-8 py-4 border-t border-[#18332f]/[0.08] dark:border-white/[0.08] bg-[#f8f7f2]/80 dark:bg-[#1e1e22]/85 flex flex-wrap items-center justify-between gap-3 shrink-0">
             <button
               type="button"
               onClick={handleClearForm}
-              className="inline-flex items-center gap-1.5 ps-2.5 pe-3 py-2 rounded-xl text-xs font-medium text-[#5d726c] hover:text-[#18332f] hover:bg-[#18332f]/[0.05] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] dark:hover:bg-white/[0.06] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
+              className="inline-flex items-center gap-1.5 ps-2.5 pe-3 py-2 rounded-xl text-xs font-medium text-[#5d726c] hover:text-[#18332f] hover:bg-[#18332f]/[0.05] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee] dark:hover:bg-white/[0.06] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
             >
               <RotateCcw size={14} strokeWidth={1.75} absoluteStrokeWidth />
               <span>Restablecer</span>
@@ -755,7 +755,7 @@ export default function BookModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-10 px-4 rounded-xl text-sm font-medium text-[#4a615b] dark:text-[#a6b7b1] bg-white dark:bg-[#192824] border border-[#18332f]/15 dark:border-[#293e38] hover:bg-[#f3f4ef] dark:hover:bg-[#223631] transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
+                className="h-10 px-4 rounded-xl text-sm font-medium text-[#4a615b] dark:text-[#a1a1aa] bg-white dark:bg-[#1e1e22] border border-[#18332f]/15 dark:border-[#2e2e34] hover:bg-[#f3f4ef] dark:hover:bg-[#252529] transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
               >
                 Cancelar
               </button>
@@ -763,7 +763,7 @@ export default function BookModal({
                 type="submit"
                 form="book-modal-form"
                 disabled={loading}
-                className="h-10 px-5 rounded-xl bg-[#0e5146] hover:bg-[#0c453c] dark:bg-[#166e5e] dark:hover:bg-[#1b806e] text-white text-sm font-semibold inline-flex items-center gap-2 transition-[background-color,transform,opacity] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
+                className="h-10 px-5 rounded-xl bg-[#0e5146] hover:bg-[#0c453c] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] text-sm font-semibold inline-flex items-center gap-2 transition-[background-color,transform,opacity] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
               >
                 {loading && (
                   <Loader2

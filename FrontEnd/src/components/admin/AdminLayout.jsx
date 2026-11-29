@@ -47,11 +47,11 @@ export default function AdminLayout() {
   const adminInitial = adminName.charAt(0).toUpperCase()
 
   return (
-    <div className="min-h-screen bg-[#f8f7f2] text-[#18332f] dark:bg-[#0c1412] dark:text-[#f0ede6] font-hero-sans flex">
+    <div className="min-h-screen bg-[#f8f7f2] text-[#18332f] dark:bg-[#121214] dark:text-[#f3f2ee] font-hero-sans flex">
       {/* Desktop Sidebar */}
       <aside
         aria-label="Navegación de administración"
-        className="hidden md:flex flex-col w-64 fixed inset-y-0 left-0 z-30 bg-[#f3f4ef] dark:bg-[#101a17] border-r border-[#18332f]/[0.08] dark:border-white/[0.08] px-3 py-6"
+        className="hidden md:flex flex-col w-64 fixed inset-y-0 left-0 z-30 bg-[#f3f4ef] dark:bg-[#18181b] border-r border-[#18332f]/[0.08] dark:border-white/[0.08] px-3 py-6"
       >
         {/* Brand Header */}
         <div className="px-3 mb-7">
@@ -62,7 +62,7 @@ export default function AdminLayout() {
             <BrandLogo variant="light" className="h-7 w-auto dark:hidden" />
             <BrandLogo variant="dark" className="hidden h-7 w-auto dark:block" />
           </Link>
-          <p className="mt-1.5 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+          <p className="mt-1.5 text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
             Administración
           </p>
         </div>
@@ -79,8 +79,8 @@ export default function AdminLayout() {
                 aria-current={active ? 'page' : undefined}
                 className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-[color,background-color,border-color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40 ${
                   active
-                    ? 'bg-white text-[#0e5146] font-semibold border border-[#18332f]/[0.07] shadow-[0_1px_2px_rgba(24,51,47,0.05)] dark:bg-[#192824] dark:text-[#f0ede6] dark:border-white/[0.08] dark:shadow-none'
-                    : 'text-[#4a615b] font-medium border border-transparent hover:bg-[#18332f]/[0.04] hover:text-[#18332f] dark:text-[#a6b7b1] dark:hover:bg-white/[0.04] dark:hover:text-[#f0ede6]'
+                    ? 'bg-white text-[#0e5146] font-semibold border border-[#18332f]/[0.07] shadow-[0_1px_2px_rgba(24,51,47,0.05)] dark:bg-[#edbd79]/14 dark:text-[#f3f2ee] dark:border-[#edbd79]/30 dark:shadow-none'
+                    : 'text-[#4a615b] font-medium border border-transparent hover:bg-[#18332f]/[0.04] hover:text-[#18332f] dark:text-[#a1a1aa] dark:hover:bg-white/[0.05] dark:hover:text-[#f3f2ee]'
                 }`}
               >
                 <Icon
@@ -90,7 +90,7 @@ export default function AdminLayout() {
                   className={
                     active
                       ? 'text-[#0e5146] dark:text-[#edbd79]'
-                      : 'text-[#5d726c] group-hover:text-[#18332f] dark:text-[#a6b7b1] dark:group-hover:text-[#f0ede6]'
+                      : 'text-[#5d726c] group-hover:text-[#18332f] dark:text-[#a1a1aa] dark:group-hover:text-[#f3f2ee]'
                   }
                 />
                 <span>{item.label}</span>
@@ -105,7 +105,7 @@ export default function AdminLayout() {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-            className="w-full flex items-center gap-2.5 ps-3 pe-3.5 py-2 rounded-xl text-sm font-medium text-[#4a615b] hover:bg-[#18332f]/[0.04] hover:text-[#18332f] dark:text-[#a6b7b1] dark:hover:bg-white/[0.04] dark:hover:text-[#f0ede6] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
+            className="w-full flex items-center gap-2.5 ps-3 pe-3.5 py-2 rounded-xl text-sm font-medium text-[#4a615b] hover:bg-[#18332f]/[0.04] hover:text-[#18332f] dark:text-[#a1a1aa] dark:hover:bg-white/[0.05] dark:hover:text-[#f3f2ee] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
           >
             {isDark ? (
               <Sun size={16} strokeWidth={1.75} absoluteStrokeWidth />
@@ -117,7 +117,7 @@ export default function AdminLayout() {
 
           <Link
             to="/"
-            className="flex items-center gap-2.5 ps-3 pe-3.5 py-2 rounded-xl text-sm font-medium text-[#4a615b] hover:bg-[#18332f]/[0.04] hover:text-[#18332f] dark:text-[#a6b7b1] dark:hover:bg-white/[0.04] dark:hover:text-[#f0ede6] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
+            className="flex items-center gap-2.5 ps-3 pe-3.5 py-2 rounded-xl text-sm font-medium text-[#4a615b] hover:bg-[#18332f]/[0.04] hover:text-[#18332f] dark:text-[#a1a1aa] dark:hover:bg-white/[0.05] dark:hover:text-[#f3f2ee] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
           >
             <ArrowLeft size={16} strokeWidth={1.75} absoluteStrokeWidth />
             <span>Volver a BookReview</span>
@@ -126,7 +126,7 @@ export default function AdminLayout() {
           <button
             type="button"
             onClick={logout}
-            className="w-full flex items-center gap-2.5 ps-3 pe-3.5 py-2 rounded-xl text-sm font-medium text-[#5d726c] hover:bg-[#ba1a1a]/[0.07] hover:text-[#ba1a1a] dark:text-[#a6b7b1] dark:hover:bg-[#f87171]/10 dark:hover:text-[#f87171] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ba1a1a]/40"
+            className="w-full flex items-center gap-2.5 ps-3 pe-3.5 py-2 rounded-xl text-sm font-medium text-[#5d726c] hover:bg-[#ba1a1a]/[0.07] hover:text-[#ba1a1a] dark:text-[#a1a1aa] dark:hover:bg-[#f87171]/10 dark:hover:text-[#f87171] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ba1a1a]/40"
           >
             <LogOut size={16} strokeWidth={1.75} absoluteStrokeWidth />
             <span>Cerrar sesión</span>
@@ -144,16 +144,16 @@ export default function AdminLayout() {
             ) : (
               <div
                 style={{ borderRadius: '9999px' }}
-                className="w-8 h-8 bg-[#0e5146] dark:bg-[#166e5e] text-white text-xs font-semibold flex items-center justify-center shrink-0"
+                className="w-8 h-8 bg-[#0e5146] dark:bg-[#0e5146] text-white dark:text-[#edbd79] dark:ring-1 dark:ring-[#edbd79]/30 text-xs font-semibold flex items-center justify-center shrink-0"
               >
                 {adminInitial}
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-[#18332f] dark:text-[#f0ede6] truncate">
+              <p className="text-xs font-semibold text-[#18332f] dark:text-[#f3f2ee] truncate">
                 {adminName}
               </p>
-              <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] truncate">
+              <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] truncate">
                 {adminSubtitle}
               </p>
             </div>
@@ -162,16 +162,16 @@ export default function AdminLayout() {
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="md:hidden fixed top-0 inset-x-0 z-40 h-14 bg-[#f8f7f2]/95 dark:bg-[#0c1412]/95 border-b border-[#18332f]/[0.08] dark:border-white/[0.08] px-4 flex items-center justify-between">
+      <header className="md:hidden fixed top-0 inset-x-0 z-40 h-14 bg-[#f8f7f2]/95 dark:bg-[#121214]/95 border-b border-[#18332f]/[0.08] dark:border-white/[0.08] px-4 flex items-center justify-between">
         <div className="flex items-center gap-2.5 min-w-0">
           <Link
             to="/admin"
-            className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 rounded-md"
+            className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40 rounded-md"
           >
             <BrandLogo variant="light" showText={false} className="h-7 w-7 dark:hidden" />
             <BrandLogo variant="dark" showText={false} className="hidden h-7 w-7 dark:block" />
           </Link>
-          <span className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6] truncate">
+          <span className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee] truncate">
             {activeNav.label}
           </span>
         </div>
@@ -181,7 +181,7 @@ export default function AdminLayout() {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-[#18332f] dark:text-[#f0ede6] hover:bg-[#18332f]/[0.06] dark:hover:bg-white/[0.06] transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-[#18332f] dark:text-[#f3f2ee] hover:bg-[#18332f]/[0.06] dark:hover:bg-white/[0.06] transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
           >
             {isDark ? (
               <Sun size={18} strokeWidth={1.75} absoluteStrokeWidth />
@@ -195,7 +195,7 @@ export default function AdminLayout() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileMenuOpen}
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-[#18332f] dark:text-[#f0ede6] hover:bg-[#18332f]/[0.06] dark:hover:bg-white/[0.06] transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
+            className="w-9 h-9 rounded-xl flex items-center justify-center text-[#18332f] dark:text-[#f3f2ee] hover:bg-[#18332f]/[0.06] dark:hover:bg-white/[0.06] transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
           >
             {mobileMenuOpen ? (
               <X size={20} strokeWidth={1.75} absoluteStrokeWidth />
@@ -221,12 +221,12 @@ export default function AdminLayout() {
             className="fixed inset-0 bg-[#0c1412]/40 dark:bg-black/60 cursor-default"
           />
 
-          <div className="relative z-10 w-72 max-w-[82vw] h-full bg-[#f3f4ef] dark:bg-[#101a17] border-r border-[#18332f]/[0.08] dark:border-white/[0.08] flex flex-col p-4 overflow-y-auto overscroll-contain shadow-[0_20px_50px_rgba(12,20,18,0.22)]">
+          <div className="relative z-10 w-72 max-w-[82vw] h-full bg-[#f3f4ef] dark:bg-[#18181b] border-r border-[#18332f]/[0.08] dark:border-white/[0.08] flex flex-col p-4 overflow-y-auto overscroll-contain shadow-[0_20px_50px_rgba(12,20,18,0.22)]">
             <div className="flex items-center justify-between px-2 pb-5 mb-3 border-b border-[#18332f]/[0.08] dark:border-white/[0.08]">
               <div>
                 <BrandLogo variant="light" className="h-6 w-auto dark:hidden" />
                 <BrandLogo variant="dark" className="hidden h-6 w-auto dark:block" />
-                <p className="mt-1 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+                <p className="mt-1 text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
                   Administración
                 </p>
               </div>
@@ -234,7 +234,7 @@ export default function AdminLayout() {
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Cerrar menú"
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-[#4a615b] dark:text-[#a6b7b1] hover:bg-[#18332f]/[0.06] dark:hover:bg-white/[0.06] transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-[#4a615b] dark:text-[#a1a1aa] hover:bg-[#18332f]/[0.06] dark:hover:bg-white/[0.06] transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
               >
                 <X size={18} strokeWidth={1.75} absoluteStrokeWidth />
               </button>
@@ -252,8 +252,8 @@ export default function AdminLayout() {
                     aria-current={active ? 'page' : undefined}
                     className={`flex items-center gap-3 px-3 py-3 rounded-xl text-sm transition-colors duration-150 ease-out ${
                       active
-                        ? 'bg-white text-[#0e5146] font-semibold border border-[#18332f]/[0.07] dark:bg-[#192824] dark:text-[#f0ede6] dark:border-white/[0.08]'
-                        : 'text-[#4a615b] font-medium border border-transparent hover:bg-[#18332f]/[0.04] dark:text-[#a6b7b1] dark:hover:bg-white/[0.04]'
+                        ? 'bg-white text-[#0e5146] font-semibold border border-[#18332f]/[0.07] dark:bg-[#edbd79]/14 dark:text-[#f3f2ee] dark:border-[#edbd79]/30'
+                        : 'text-[#4a615b] font-medium border border-transparent hover:bg-[#18332f]/[0.04] dark:text-[#a1a1aa] dark:hover:bg-white/[0.05]'
                     }`}
                   >
                     <Icon
@@ -272,7 +272,7 @@ export default function AdminLayout() {
               <Link
                 to="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-[#4a615b] hover:bg-[#18332f]/[0.04] dark:text-[#a6b7b1] dark:hover:bg-white/[0.04] transition-colors duration-150"
+                className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-[#4a615b] hover:bg-[#18332f]/[0.04] dark:text-[#a1a1aa] dark:hover:bg-white/[0.05] transition-colors duration-150"
               >
                 <ArrowLeft size={16} strokeWidth={1.75} absoluteStrokeWidth />
                 <span>Volver a BookReview</span>
@@ -300,16 +300,16 @@ export default function AdminLayout() {
                 ) : (
                   <div
                     style={{ borderRadius: '9999px' }}
-                    className="w-8 h-8 bg-[#0e5146] dark:bg-[#166e5e] text-white text-xs font-semibold flex items-center justify-center shrink-0"
+                    className="w-8 h-8 bg-[#0e5146] dark:bg-[#0e5146] text-white dark:text-[#edbd79] dark:ring-1 dark:ring-[#edbd79]/30 text-xs font-semibold flex items-center justify-center shrink-0"
                   >
                     {adminInitial}
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-[#18332f] dark:text-[#f0ede6] truncate">
+                  <p className="text-xs font-semibold text-[#18332f] dark:text-[#f3f2ee] truncate">
                     {adminName}
                   </p>
-                  <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] truncate">
+                  <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] truncate">
                     {adminSubtitle}
                   </p>
                 </div>

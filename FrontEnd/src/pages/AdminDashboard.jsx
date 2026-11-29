@@ -34,7 +34,7 @@ const TYPE_CONFIG = {
   comentario: {
     label: 'Comentario',
     icon: MessageSquare,
-    pill: 'bg-[#e3eee9] text-[#0e5146] dark:bg-[#166e5e]/25 dark:text-[#98ded0]',
+    pill: 'bg-[#e3eee9] text-[#0e5146] dark:bg-[#0e5146] dark:text-[#f3f2ee] dark:border-transparent',
   },
   rate: {
     label: 'Calificación',
@@ -44,14 +44,14 @@ const TYPE_CONFIG = {
   registro: {
     label: 'Registro',
     icon: UserPlus,
-    pill: 'bg-[#ebf0e9] text-[#4a615b] dark:bg-white/[0.08] dark:text-[#a6b7b1]',
+    pill: 'bg-[#ebf0e9] text-[#4a615b] dark:bg-white/[0.08] dark:text-[#a1a1aa]',
   },
 }
 
 const AVATAR_TONES = [
-  'bg-[#e3eee9] text-[#0e5146] dark:bg-[#166e5e]/30 dark:text-[#a8e2d4]',
+  'bg-[#e3eee9] text-[#0e5146] dark:bg-[#0e5146] dark:text-[#edbd79] dark:ring-1 dark:ring-[#edbd79]/30',
   'bg-[#f7e4cd] text-[#7a4d16] dark:bg-[#edbd79]/20 dark:text-[#edbd79]',
-  'bg-[#e6ece4] text-[#18332f] dark:bg-[#243934] dark:text-[#d6e4df]',
+  'bg-[#e6ece4] text-[#18332f] dark:bg-[#252529] dark:text-[#d4d4d8]',
 ]
 
 function getAvatarTone(name) {
@@ -90,7 +90,7 @@ function RateStars({ value }) {
         className="fill-[#c9833b] text-[#c9833b] dark:fill-[#edbd79] dark:text-[#edbd79]"
       />
       <span>{num}</span>
-      <span className="text-xs font-normal text-[#5d726c] dark:text-[#a6b7b1]">/ 5</span>
+      <span className="text-xs font-normal text-[#5d726c] dark:text-[#a1a1aa]">/ 5</span>
     </span>
   )
 }
@@ -153,10 +153,10 @@ export default function AdminDashboard() {
       {/* Header */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-hero-display text-3xl sm:text-[34px] font-semibold tracking-tight text-[#0e5146] dark:text-[#f0ede6] leading-tight">
+          <h1 className="font-hero-display text-3xl sm:text-[34px] font-semibold tracking-tight text-[#0e5146] dark:text-[#f3f2ee] leading-tight">
             Panel general
           </h1>
-          <p className="text-sm text-[#4a615b] dark:text-[#a6b7b1] mt-1">
+          <p className="text-sm text-[#4a615b] dark:text-[#a1a1aa] mt-1">
             Resumen del catálogo editorial y actividad de la comunidad.
           </p>
         </div>
@@ -167,7 +167,7 @@ export default function AdminDashboard() {
             onClick={handleRefresh}
             disabled={loadingBooks}
             aria-label="Actualizar datos del catálogo"
-            className="h-9 ps-3 pe-3.5 rounded-xl bg-white dark:bg-[#131f1c] border border-[#18332f]/12 dark:border-[#293e38] text-sm font-medium text-[#4a615b] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6] hover:bg-[#f3f4ef] dark:hover:bg-[#192824] inline-flex items-center gap-2 transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40"
+            className="h-9 ps-3 pe-3.5 rounded-xl bg-white dark:bg-[#18181b] border border-[#18332f]/12 dark:border-[#2e2e34] text-sm font-medium text-[#4a615b] dark:text-[#a1a1aa] hover:text-[#18332f] dark:hover:text-[#f3f2ee] hover:bg-[#f3f4ef] dark:hover:bg-[#252529] inline-flex items-center gap-2 transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
           >
             <RefreshCw
               size={14}
@@ -180,7 +180,7 @@ export default function AdminDashboard() {
 
           <Link
             to="/admin/books"
-            className="h-9 px-4 rounded-xl bg-[#0e5146] hover:bg-[#0c453c] dark:bg-[#166e5e] dark:hover:bg-[#1b806e] text-white text-sm font-semibold inline-flex items-center gap-2 transition-[background-color,transform] duration-150 ease-out motion-safe:active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
+            className="h-9 px-4 rounded-xl bg-[#0e5146] hover:bg-[#0c453c] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] text-sm font-semibold inline-flex items-center gap-2 transition-[background-color,transform] duration-150 ease-out motion-safe:active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
           >
             <span>Gestionar libros</span>
           </Link>
@@ -189,48 +189,48 @@ export default function AdminDashboard() {
 
       {/* Minimalist Divided KPI Strip */}
       <section aria-label="Indicadores principales">
-        <div className="bg-white dark:bg-[#131f1c] rounded-2xl border border-[#18332f]/[0.08] dark:border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#18332f]/[0.08] dark:divide-white/[0.08]">
+        <div className="bg-white dark:bg-[#18181b] rounded-2xl border border-[#18332f]/[0.08] dark:border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#18332f]/[0.08] dark:divide-white/[0.08]">
           <div className="p-5 sm:p-6">
-            <p className="text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+            <p className="text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
               Libros en primera página
             </p>
             <div className="mt-2 flex items-baseline gap-2">
               {loadingBooks ? (
-                <div className="h-8 w-16 rounded-lg bg-[#ebf0e9] dark:bg-[#192824] animate-pulse" />
+                <div className="h-8 w-16 rounded-lg bg-[#ebf0e9] dark:bg-[#252529] animate-pulse" />
               ) : (
-                <p className="text-[28px] font-semibold tracking-tight text-[#18332f] dark:text-[#f0ede6] tabular-nums leading-none">
+                <p className="text-[28px] font-semibold tracking-tight text-[#18332f] dark:text-[#f3f2ee] tabular-nums leading-none">
                   {totalBooks !== null ? totalBooks : '—'}
                 </p>
               )}
-              <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1]">
+              <span className="text-xs text-[#5d726c] dark:text-[#a1a1aa]">
                 {booksError ? 'sin conexión' : 'títulos cargados'}
               </span>
             </div>
           </div>
 
           <div className="p-5 sm:p-6">
-            <p className="text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+            <p className="text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
               Nuevos lectores (último mes)
             </p>
             <div className="mt-2 flex items-baseline gap-2">
-              <p className="text-[28px] font-semibold tracking-tight text-[#18332f] dark:text-[#f0ede6] tabular-nums leading-none">
+              <p className="text-[28px] font-semibold tracking-tight text-[#18332f] dark:text-[#f3f2ee] tabular-nums leading-none">
                 {newUsersLastMonth}
               </p>
-              <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1]">
+              <span className="text-xs text-[#5d726c] dark:text-[#a1a1aa]">
                 datos de muestra
               </span>
             </div>
           </div>
 
           <div className="p-5 sm:p-6">
-            <p className="text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+            <p className="text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
               Eventos recientes
             </p>
             <div className="mt-2 flex items-baseline gap-2">
-              <p className="text-[28px] font-semibold tracking-tight text-[#18332f] dark:text-[#f0ede6] tabular-nums leading-none">
+              <p className="text-[28px] font-semibold tracking-tight text-[#18332f] dark:text-[#f3f2ee] tabular-nums leading-none">
                 {activity.length}
               </p>
-              <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1]">
+              <span className="text-xs text-[#5d726c] dark:text-[#a1a1aa]">
                 en cola de revisión
               </span>
             </div>
@@ -242,24 +242,24 @@ export default function AdminDashboard() {
       <section aria-labelledby="quick-access-heading" className="space-y-3">
         <h2
           id="quick-access-heading"
-          className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6]"
+          className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee]"
         >
           Accesos rápidos
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Link
             to="/admin/books"
-            className="group flex items-center justify-between gap-4 p-5 rounded-2xl bg-white dark:bg-[#131f1c] border border-[#18332f]/[0.08] dark:border-white/[0.08] hover:border-[#0e5146]/25 dark:hover:border-[#edbd79]/30 hover:bg-[#fdfcf9] dark:hover:bg-[#192824] transition-[background-color,border-color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40"
+            className="group flex items-center justify-between gap-4 p-5 rounded-2xl bg-white dark:bg-[#18181b] border border-[#18332f]/[0.08] dark:border-white/[0.08] hover:border-[#0e5146]/25 dark:hover:border-[#edbd79]/30 hover:bg-[#fdfcf9] dark:hover:bg-[#1e1e22] transition-[background-color,border-color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#f3f4ef] dark:bg-[#192824] border border-[#18332f]/[0.06] dark:border-white/[0.06] flex items-center justify-center text-[#0e5146] dark:text-[#edbd79] shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#f3f4ef] dark:bg-[#0e5146] border border-[#18332f]/[0.06] dark:border-transparent flex items-center justify-center text-[#0e5146] dark:text-[#f3f2ee] shrink-0">
                 <BookOpen size={18} strokeWidth={1.75} absoluteStrokeWidth />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                <p className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee]">
                   Gestión de libros
                 </p>
-                <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] mt-0.5 truncate">
+                <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] mt-0.5 truncate">
                   Importar de Google Books, editar fichas o eliminar títulos
                 </p>
               </div>
@@ -268,23 +268,23 @@ export default function AdminDashboard() {
               size={18}
               strokeWidth={1.75}
               absoluteStrokeWidth
-              className="text-[#5d726c] group-hover:text-[#0e5146] dark:text-[#a6b7b1] dark:group-hover:text-[#edbd79] shrink-0 transition-colors duration-150"
+              className="text-[#5d726c] group-hover:text-[#0e5146] dark:text-[#a1a1aa] dark:group-hover:text-[#edbd79] shrink-0 transition-colors duration-150"
             />
           </Link>
 
           <Link
             to="/admin/users"
-            className="group flex items-center justify-between gap-4 p-5 rounded-2xl bg-white dark:bg-[#131f1c] border border-[#18332f]/[0.08] dark:border-white/[0.08] hover:border-[#0e5146]/25 dark:hover:border-[#edbd79]/30 hover:bg-[#fdfcf9] dark:hover:bg-[#192824] transition-[background-color,border-color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40"
+            className="group flex items-center justify-between gap-4 p-5 rounded-2xl bg-white dark:bg-[#18181b] border border-[#18332f]/[0.08] dark:border-white/[0.08] hover:border-[#0e5146]/25 dark:hover:border-[#edbd79]/30 hover:bg-[#fdfcf9] dark:hover:bg-[#1e1e22] transition-[background-color,border-color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#f3f4ef] dark:bg-[#192824] border border-[#18332f]/[0.06] dark:border-white/[0.06] flex items-center justify-center text-[#0e5146] dark:text-[#edbd79] shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#f3f4ef] dark:bg-[#252529] border border-[#18332f]/[0.06] dark:border-white/[0.06] flex items-center justify-center text-[#0e5146] dark:text-[#edbd79] shrink-0">
                 <Users size={18} strokeWidth={1.75} absoluteStrokeWidth />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                <p className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee]">
                   Gestión de usuarios
                 </p>
-                <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] mt-0.5 truncate">
+                <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] mt-0.5 truncate">
                   Consultar miembros registrados y administrar roles
                 </p>
               </div>
@@ -293,7 +293,7 @@ export default function AdminDashboard() {
               size={18}
               strokeWidth={1.75}
               absoluteStrokeWidth
-              className="text-[#5d726c] group-hover:text-[#0e5146] dark:text-[#a6b7b1] dark:group-hover:text-[#edbd79] shrink-0 transition-colors duration-150"
+              className="text-[#5d726c] group-hover:text-[#0e5146] dark:text-[#a1a1aa] dark:group-hover:text-[#edbd79] shrink-0 transition-colors duration-150"
             />
           </Link>
         </div>
@@ -304,7 +304,7 @@ export default function AdminDashboard() {
         <div className="flex items-center justify-between gap-4">
           <h2
             id="recent-books-heading"
-            className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6]"
+            className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee]"
           >
             Libros en el catálogo
           </h2>
@@ -316,22 +316,22 @@ export default function AdminDashboard() {
           </Link>
         </div>
 
-        <div className="bg-white dark:bg-[#131f1c] rounded-2xl border border-[#18332f]/[0.08] dark:border-white/[0.08] overflow-hidden">
+        <div className="bg-white dark:bg-[#18181b] rounded-2xl border border-[#18332f]/[0.08] dark:border-white/[0.08] overflow-hidden">
           {loadingBooks ? (
             <div className="divide-y divide-[#18332f]/[0.06] dark:divide-white/[0.06]">
               {[...Array(4)].map((_, i) => (
                 <div key={i} className="flex items-center gap-3.5 px-5 py-3.5 animate-pulse">
-                  <div className="w-8 aspect-[2/3] rounded bg-[#ebf0e9] dark:bg-[#192824]" />
+                  <div className="w-8 aspect-[2/3] rounded bg-[#ebf0e9] dark:bg-[#252529]" />
                   <div className="flex-1 space-y-2">
-                    <div className="h-3.5 w-44 rounded bg-[#ebf0e9] dark:bg-[#192824]" />
-                    <div className="h-3 w-28 rounded bg-[#ebf0e9] dark:bg-[#192824]" />
+                    <div className="h-3.5 w-44 rounded bg-[#ebf0e9] dark:bg-[#252529]" />
+                    <div className="h-3 w-28 rounded bg-[#ebf0e9] dark:bg-[#252529]" />
                   </div>
                 </div>
               ))}
             </div>
           ) : booksError ? (
             <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 text-sm text-[#4a615b] dark:text-[#a6b7b1]">
+              <div className="flex items-center gap-2.5 text-sm text-[#4a615b] dark:text-[#a1a1aa]">
                 <AlertCircle
                   size={16}
                   strokeWidth={1.75}
@@ -350,7 +350,7 @@ export default function AdminDashboard() {
             </div>
           ) : recentBooks.length === 0 ? (
             <div className="p-8 text-center">
-              <p className="text-sm text-[#4a615b] dark:text-[#a6b7b1]">
+              <p className="text-sm text-[#4a615b] dark:text-[#a1a1aa]">
                 Todavía no hay libros cargados en el catálogo.
               </p>
               <Link
@@ -365,10 +365,10 @@ export default function AdminDashboard() {
               {recentBooks.map((book) => (
                 <li
                   key={book.id}
-                  className="flex items-center justify-between gap-4 px-5 py-3 hover:bg-[#f8f7f2]/70 dark:hover:bg-[#192824]/60 transition-colors duration-100"
+                  className="flex items-center justify-between gap-4 px-5 py-3 hover:bg-[#f8f7f2]/70 dark:hover:bg-[#1e1e22] transition-colors duration-100"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-8 aspect-[2/3] rounded bg-[#e7ece5] dark:bg-[#192824] shrink-0 overflow-hidden">
+                    <div className="w-8 aspect-[2/3] rounded bg-[#e7ece5] dark:bg-[#252529] shrink-0 overflow-hidden">
                       {book.img ? (
                         <img
                           src={book.img}
@@ -376,16 +376,16 @@ export default function AdminDashboard() {
                           className="w-full h-full object-cover rounded outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-[#5d726c] dark:text-[#a6b7b1]">
+                        <div className="w-full h-full flex items-center justify-center text-[#5d726c] dark:text-[#a1a1aa]">
                           <BookOpen size={13} strokeWidth={1.5} absoluteStrokeWidth />
                         </div>
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-[#18332f] dark:text-[#f0ede6] truncate">
+                      <p className="text-sm font-medium text-[#18332f] dark:text-[#f3f2ee] truncate">
                         {book.title}
                       </p>
-                      <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] truncate">
+                      <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] truncate">
                         {Array.isArray(book.author) ? book.author.join(', ') : book.author || 'Autor sin especificar'}
                       </p>
                     </div>
@@ -393,11 +393,11 @@ export default function AdminDashboard() {
 
                   <div className="flex items-center gap-4 shrink-0">
                     {book.editorial && (
-                      <span className="hidden sm:inline text-xs text-[#5d726c] dark:text-[#a6b7b1] max-w-[160px] truncate">
+                      <span className="hidden sm:inline text-xs text-[#5d726c] dark:text-[#a1a1aa] max-w-[160px] truncate">
                         {book.editorial}
                       </span>
                     )}
-                    <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+                    <span className="text-xs text-[#5d726c] dark:text-[#a1a1aa] tabular-nums">
                       {book.year || '—'}
                     </span>
                   </div>
@@ -413,18 +413,18 @@ export default function AdminDashboard() {
         <div className="flex items-baseline justify-between gap-4">
           <h2
             id="recent-activity-heading"
-            className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6]"
+            className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee]"
           >
             Actividad reciente
           </h2>
-          <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+          <span className="text-xs text-[#5d726c] dark:text-[#a1a1aa] tabular-nums">
             {activity.length} {activity.length === 1 ? 'evento' : 'eventos'}
           </span>
         </div>
 
-        <div className="bg-white dark:bg-[#131f1c] rounded-2xl border border-[#18332f]/[0.08] dark:border-white/[0.08] overflow-hidden">
+        <div className="bg-white dark:bg-[#18181b] rounded-2xl border border-[#18332f]/[0.08] dark:border-white/[0.08] overflow-hidden">
           {activity.length === 0 ? (
-            <div className="p-8 text-center text-sm text-[#5d726c] dark:text-[#a6b7b1]">
+            <div className="p-8 text-center text-sm text-[#5d726c] dark:text-[#a1a1aa]">
               No hay eventos pendientes en la lista de actividad.
             </div>
           ) : (
@@ -433,20 +433,20 @@ export default function AdminDashboard() {
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#18332f]/[0.08] dark:border-white/[0.08]">
-                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+                    <tr className="border-b border-[#18332f]/[0.08] dark:border-white/[0.08] dark:bg-[#1e1e22]">
+                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
                         Tipo
                       </th>
-                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
                         Usuario
                       </th>
-                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
                         Detalle
                       </th>
-                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1] text-right">
+                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa] text-right">
                         Fecha
                       </th>
-                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1] text-right">
+                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa] text-right">
                         Acción
                       </th>
                     </tr>
@@ -455,7 +455,7 @@ export default function AdminDashboard() {
                     {activity.map((item) => (
                       <tr
                         key={item.id}
-                        className="hover:bg-[#f8f7f2]/70 dark:hover:bg-[#192824]/60 transition-colors duration-100"
+                        className="hover:bg-[#f8f7f2]/70 dark:hover:bg-[#1e1e22] transition-colors duration-100"
                       >
                         <td className="px-5 py-3.5 whitespace-nowrap">
                           <TypeBadge type={item.type} />
@@ -469,7 +469,7 @@ export default function AdminDashboard() {
                             >
                               {item.user.charAt(0).toUpperCase()}
                             </div>
-                            <span className="text-sm font-medium text-[#18332f] dark:text-[#f0ede6]">
+                            <span className="text-sm font-medium text-[#18332f] dark:text-[#f3f2ee]">
                               {item.user}
                             </span>
                           </div>
@@ -478,7 +478,7 @@ export default function AdminDashboard() {
                         <td className="px-5 py-3.5 max-w-xs">
                           {item.type === 'comentario' && (
                             <p
-                              className="text-sm text-[#4a615b] dark:text-[#a6b7b1] truncate max-w-[280px]"
+                              className="text-sm text-[#4a615b] dark:text-[#a1a1aa] truncate max-w-[280px]"
                               title={item.value}
                             >
                               “{item.value}”
@@ -486,14 +486,14 @@ export default function AdminDashboard() {
                           )}
                           {item.type === 'rate' && <RateStars value={item.value} />}
                           {item.type === 'registro' && (
-                            <code className="text-xs font-mono text-[#5d726c] dark:text-[#a6b7b1] bg-[#f3f4ef] dark:bg-[#192824] px-2 py-0.5 rounded-md">
+                            <code className="text-xs font-mono text-[#5d726c] dark:text-[#a1a1aa] bg-[#f3f4ef] dark:bg-[#252529] px-2 py-0.5 rounded-md">
                               {item.value}
                             </code>
                           )}
                         </td>
 
                         <td className="px-5 py-3.5 text-right whitespace-nowrap">
-                          <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+                          <span className="text-xs text-[#5d726c] dark:text-[#a1a1aa] tabular-nums">
                             {formatDate(item.date)}
                           </span>
                         </td>
@@ -505,12 +505,12 @@ export default function AdminDashboard() {
                               onClick={() => handleDeleteActivity(item.id)}
                               aria-label={`Eliminar comentario de ${item.user}`}
                               title="Eliminar comentario"
-                              className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#5d726c] hover:text-[#ba1a1a] hover:bg-[#ffedea] dark:text-[#a6b7b1] dark:hover:text-[#f87171] dark:hover:bg-[#3a181c] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
+                              className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#5d726c] hover:text-[#ba1a1a] hover:bg-[#ffedea] dark:text-[#a1a1aa] dark:hover:text-[#f87171] dark:hover:bg-[#3a181c] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
                             >
                               <Trash2 size={15} strokeWidth={1.75} absoluteStrokeWidth />
                             </button>
                           ) : (
-                            <span className="text-xs text-[#5d726c]/60 dark:text-[#a6b7b1]/50 px-2">
+                            <span className="text-xs text-[#5d726c]/60 dark:text-[#71717a] px-2">
                               —
                             </span>
                           )}
@@ -533,7 +533,7 @@ export default function AdminDashboard() {
                         >
                           {item.user.charAt(0).toUpperCase()}
                         </div>
-                        <span className="text-sm font-medium text-[#18332f] dark:text-[#f0ede6] truncate">
+                        <span className="text-sm font-medium text-[#18332f] dark:text-[#f3f2ee] truncate">
                           {item.user}
                         </span>
                       </div>
@@ -543,17 +543,17 @@ export default function AdminDashboard() {
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         {item.type === 'comentario' && (
-                          <p className="text-sm text-[#4a615b] dark:text-[#a6b7b1] line-clamp-2">
+                          <p className="text-sm text-[#4a615b] dark:text-[#a1a1aa] line-clamp-2">
                             “{item.value}”
                           </p>
                         )}
                         {item.type === 'rate' && <RateStars value={item.value} />}
                         {item.type === 'registro' && (
-                          <code className="text-xs font-mono text-[#5d726c] dark:text-[#a6b7b1] bg-[#f3f4ef] dark:bg-[#192824] px-2 py-0.5 rounded-md">
+                          <code className="text-xs font-mono text-[#5d726c] dark:text-[#a1a1aa] bg-[#f3f4ef] dark:bg-[#252529] px-2 py-0.5 rounded-md">
                             {item.value}
                           </code>
                         )}
-                        <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums mt-1">
+                        <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] tabular-nums mt-1">
                           {formatDate(item.date)}
                         </p>
                       </div>
@@ -576,7 +576,7 @@ export default function AdminDashboard() {
           )}
         </div>
 
-        <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] px-1">
+        <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] px-1">
           La actividad reciente muestra datos de muestra hasta conectar el servicio de eventos.
         </p>
       </section>

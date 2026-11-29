@@ -202,10 +202,10 @@ export default function AdminBooks() {
       {/* Header */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-hero-display text-3xl sm:text-[34px] font-semibold tracking-tight text-[#0e5146] dark:text-[#f0ede6] leading-tight">
+          <h1 className="font-hero-display text-3xl sm:text-[34px] font-semibold tracking-tight text-[#0e5146] dark:text-[#f3f2ee] leading-tight">
             Libros
           </h1>
-          <p className="text-sm text-[#4a615b] dark:text-[#a6b7b1] mt-1">
+          <p className="text-sm text-[#4a615b] dark:text-[#a1a1aa] mt-1">
             Administrá las fichas del catálogo o importá nuevos títulos desde Google Books.
           </p>
         </div>
@@ -214,7 +214,7 @@ export default function AdminBooks() {
           <button
             type="button"
             onClick={handleImportGoogle}
-            className="h-9 ps-3 pe-3.5 rounded-xl bg-white dark:bg-[#131f1c] border border-[#18332f]/15 dark:border-[#293e38] text-sm font-medium text-[#18332f] dark:text-[#f0ede6] hover:bg-[#f3f4ef] dark:hover:bg-[#192824] inline-flex items-center gap-2 transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40"
+            className="h-9 ps-3 pe-3.5 rounded-xl bg-white dark:bg-[#18181b] border border-[#18332f]/15 dark:border-[#2e2e34] text-sm font-medium text-[#18332f] dark:text-[#f3f2ee] hover:bg-[#f3f4ef] dark:hover:bg-[#252529] inline-flex items-center gap-2 transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
           >
             <Globe
               size={15}
@@ -228,7 +228,7 @@ export default function AdminBooks() {
           <button
             type="button"
             onClick={handleCreateManual}
-            className="h-9 ps-3.5 pe-4 rounded-xl bg-[#0e5146] hover:bg-[#0c453c] dark:bg-[#166e5e] dark:hover:bg-[#1b806e] text-white text-sm font-semibold inline-flex items-center gap-1.5 transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
+            className="h-9 ps-3.5 pe-4 rounded-xl bg-[#0e5146] hover:bg-[#0c453c] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] text-sm font-semibold inline-flex items-center gap-1.5 transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e5146]/40 dark:focus-visible:ring-[#edbd79]/40"
           >
             <Plus size={16} strokeWidth={2} absoluteStrokeWidth />
             <span>Nuevo libro</span>
@@ -243,7 +243,7 @@ export default function AdminBooks() {
           <div
             role="group"
             aria-label="Campo de búsqueda"
-            className="inline-flex p-1 rounded-xl bg-[#ecefe9] dark:bg-[#131f1c] border border-[#18332f]/[0.07] dark:border-white/[0.08] self-start overflow-x-auto max-w-full"
+            className="inline-flex p-1 rounded-xl bg-[#ecefe9] dark:bg-[#18181b] border border-[#18332f]/[0.07] dark:border-white/[0.08] self-start overflow-x-auto max-w-full"
           >
             {FILTERS.map((f) => {
               const selected = searchFilter === f.key
@@ -260,8 +260,8 @@ export default function AdminBooks() {
                   aria-pressed={selected}
                   className={`h-8 px-3 rounded-lg text-xs font-medium whitespace-nowrap transition-[color,background-color,box-shadow] duration-150 ease-out cursor-pointer ${
                     selected
-                      ? 'bg-white text-[#0e5146] shadow-[0_1px_2px_rgba(24,51,47,0.08)] dark:bg-[#192824] dark:text-[#f0ede6] dark:shadow-none'
-                      : 'text-[#4a615b] hover:text-[#18332f] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6]'
+                      ? 'bg-white text-[#0e5146] shadow-[0_1px_2px_rgba(24,51,47,0.08)] dark:bg-[#edbd79]/15 dark:text-[#edbd79] dark:shadow-none'
+                      : 'text-[#4a615b] hover:text-[#18332f] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee]'
                   }`}
                 >
                   {f.label}
@@ -281,7 +281,7 @@ export default function AdminBooks() {
                 size={15}
                 strokeWidth={1.75}
                 absoluteStrokeWidth
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5d726c] dark:text-[#a6b7b1] pointer-events-none"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5d726c] dark:text-[#a1a1aa] pointer-events-none"
               />
               <input
                 type="text"
@@ -292,7 +292,7 @@ export default function AdminBooks() {
                 }}
                 placeholder={`Buscar por ${currentFilterLabel}...`}
                 aria-label={`Buscar por ${currentFilterLabel}`}
-                className="w-full h-10 rounded-xl bg-white dark:bg-[#131f1c] border border-[#18332f]/15 dark:border-[#293e38] pl-9 pr-20 text-sm text-[#18332f] dark:text-[#f0ede6] placeholder:text-[#5d726c]/70 dark:placeholder:text-[#a6b7b1]/60 focus:outline-none focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#edbd79]/20 transition-[border-color,box-shadow] duration-150"
+                className="w-full h-10 rounded-xl bg-white dark:bg-[#18181b] border border-[#18332f]/15 dark:border-[#2e2e34] pl-9 pr-20 text-sm text-[#18332f] dark:text-[#f3f2ee] placeholder:text-[#5d726c]/70 dark:placeholder:text-[#71717a] focus:outline-none focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#edbd79]/20 transition-[border-color,box-shadow] duration-150"
               />
               <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
                 {searchQuery && (
@@ -304,14 +304,14 @@ export default function AdminBooks() {
                       setShowDropdown(false)
                     }}
                     aria-label="Borrar texto de búsqueda"
-                    className="w-7 h-7 rounded-lg flex items-center justify-center text-[#5d726c] hover:text-[#18332f] hover:bg-[#f3f4ef] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] dark:hover:bg-[#192824] transition-colors cursor-pointer"
+                    className="w-7 h-7 rounded-lg flex items-center justify-center text-[#5d726c] hover:text-[#18332f] hover:bg-[#f3f4ef] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee] dark:hover:bg-[#252529] transition-colors cursor-pointer"
                   >
                     <X size={14} strokeWidth={1.75} absoluteStrokeWidth />
                   </button>
                 )}
                 <button
                   type="submit"
-                  className="h-7 px-2.5 rounded-lg bg-[#f3f4ef] hover:bg-[#e3e9e1] dark:bg-[#192824] dark:hover:bg-[#223631] text-xs font-medium text-[#0e5146] dark:text-[#edbd79] transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
+                  className="h-7 px-2.5 rounded-lg bg-[#f3f4ef] hover:bg-[#e3e9e1] dark:bg-[#252529] dark:hover:bg-[#2c2c32] text-xs font-medium text-[#0e5146] dark:text-[#edbd79] transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
                 >
                   Buscar
                 </button>
@@ -319,16 +319,16 @@ export default function AdminBooks() {
 
               {/* Autocomplete Dropdown */}
               {showDropdown && dropdownResults.length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-1.5 bg-white dark:bg-[#131f1c] rounded-2xl border border-[#18332f]/[0.1] dark:border-white/[0.12] shadow-[0_16px_40px_rgba(12,20,18,0.14)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.48)] overflow-hidden max-h-72 overflow-y-auto overscroll-contain p-1.5 z-40">
+                <div className="absolute top-full left-0 right-0 mt-1.5 bg-white dark:bg-[#18181b] rounded-2xl border border-[#18332f]/[0.1] dark:border-white/[0.12] shadow-[0_16px_40px_rgba(12,20,18,0.14)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.48)] overflow-hidden max-h-72 overflow-y-auto overscroll-contain p-1.5 z-40">
                   <ul className="space-y-0.5">
                     {dropdownResults.map((book) => (
                       <li key={book.id}>
                         <button
                           type="button"
                           onClick={() => handleDropdownClick(book)}
-                          className="w-full text-left flex items-center gap-3 p-2 rounded-[10px] hover:bg-[#f3f4ef] dark:hover:bg-[#192824] transition-colors duration-100 cursor-pointer"
+                          className="w-full text-left flex items-center gap-3 p-2 rounded-[10px] hover:bg-[#f3f4ef] dark:hover:bg-[#252529] transition-colors duration-100 cursor-pointer"
                         >
-                          <div className="w-8 aspect-[2/3] rounded bg-[#e7ece5] dark:bg-[#192824] overflow-hidden shrink-0">
+                          <div className="w-8 aspect-[2/3] rounded bg-[#e7ece5] dark:bg-[#252529] overflow-hidden shrink-0">
                             {book.img ? (
                               <img
                                 src={book.img}
@@ -336,16 +336,16 @@ export default function AdminBooks() {
                                 className="w-full h-full object-cover rounded outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                               />
                             ) : (
-                              <div className="w-full h-full flex items-center justify-center text-[#5d726c] dark:text-[#a6b7b1]">
+                              <div className="w-full h-full flex items-center justify-center text-[#5d726c] dark:text-[#a1a1aa]">
                                 <BookOpen size={13} strokeWidth={1.5} absoluteStrokeWidth />
                               </div>
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6] truncate">
+                            <p className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee] truncate">
                               {book.title}
                             </p>
-                            <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] truncate">
+                            <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] truncate">
                               {Array.isArray(book.author) ? book.author.join(', ') : book.author}
                             </p>
                           </div>
@@ -364,7 +364,7 @@ export default function AdminBooks() {
               <button
                 type="button"
                 onClick={handleClear}
-                className="h-10 px-3.5 rounded-xl bg-white dark:bg-[#131f1c] border border-[#18332f]/15 dark:border-[#293e38] text-xs font-medium text-[#4a615b] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6] hover:bg-[#f3f4ef] dark:hover:bg-[#192824] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer whitespace-nowrap"
+                className="h-10 px-3.5 rounded-xl bg-white dark:bg-[#18181b] border border-[#18332f]/15 dark:border-[#2e2e34] text-xs font-medium text-[#4a615b] dark:text-[#a1a1aa] hover:text-[#18332f] dark:hover:text-[#f3f2ee] hover:bg-[#f3f4ef] dark:hover:bg-[#252529] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer whitespace-nowrap"
               >
                 Limpiar
               </button>
@@ -374,7 +374,7 @@ export default function AdminBooks() {
 
         {/* Active filter pill */}
         {hasActiveFilter && (
-          <div className="flex items-center gap-2 text-xs text-[#4a615b] dark:text-[#a6b7b1]">
+          <div className="flex items-center gap-2 text-xs text-[#4a615b] dark:text-[#a1a1aa]">
             <span>Filtrado por {currentFilterLabel}:</span>
             <span
               style={{ borderRadius: '9999px' }}
@@ -396,17 +396,17 @@ export default function AdminBooks() {
 
       {/* Catalog List / Table */}
       <section aria-label="Listado de libros">
-        <div className="bg-white dark:bg-[#131f1c] rounded-2xl border border-[#18332f]/[0.08] dark:border-white/[0.08] overflow-hidden">
+        <div className="bg-white dark:bg-[#18181b] rounded-2xl border border-[#18332f]/[0.08] dark:border-white/[0.08] overflow-hidden">
           {loading ? (
             <div className="divide-y divide-[#18332f]/[0.06] dark:divide-white/[0.06]">
               {[...Array(5)].map((_, i) => (
                 <div key={i} className="flex items-center gap-4 px-5 py-4 animate-pulse">
-                  <div className="w-10 aspect-[2/3] rounded-md bg-[#ebf0e9] dark:bg-[#192824] shrink-0" />
+                  <div className="w-10 aspect-[2/3] rounded-md bg-[#ebf0e9] dark:bg-[#252529] shrink-0" />
                   <div className="flex-1 space-y-2">
-                    <div className="h-4 w-56 max-w-[70%] rounded bg-[#ebf0e9] dark:bg-[#192824]" />
-                    <div className="h-3 w-32 rounded bg-[#ebf0e9] dark:bg-[#192824]" />
+                    <div className="h-4 w-56 max-w-[70%] rounded bg-[#ebf0e9] dark:bg-[#252529]" />
+                    <div className="h-3 w-32 rounded bg-[#ebf0e9] dark:bg-[#252529]" />
                   </div>
-                  <div className="hidden sm:block h-3.5 w-24 rounded bg-[#ebf0e9] dark:bg-[#192824]" />
+                  <div className="hidden sm:block h-3.5 w-24 rounded bg-[#ebf0e9] dark:bg-[#252529]" />
                 </div>
               ))}
             </div>
@@ -414,15 +414,15 @@ export default function AdminBooks() {
             <div className="px-6 py-14 text-center space-y-3">
               <div
                 style={{ borderRadius: '9999px' }}
-                className="w-11 h-11 mx-auto bg-[#f3f4ef] dark:bg-[#192824] flex items-center justify-center text-[#5d726c] dark:text-[#a6b7b1]"
+                className="w-11 h-11 mx-auto bg-[#f3f4ef] dark:bg-[#252529] flex items-center justify-center text-[#5d726c] dark:text-[#a1a1aa]"
               >
                 <BookOpen size={20} strokeWidth={1.5} absoluteStrokeWidth />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                <p className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee]">
                   No se encontraron libros
                 </p>
-                <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] mt-1">
+                <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] mt-1">
                   {hasActiveFilter
                     ? 'Probá con otro término o limpiá el filtro activo.'
                     : 'Agregá el primer título manualmente o importalo desde Google Books.'}
@@ -440,7 +440,7 @@ export default function AdminBooks() {
                 <button
                   type="button"
                   onClick={handleImportGoogle}
-                  className="h-9 px-4 rounded-xl bg-[#0e5146] hover:bg-[#0c453c] dark:bg-[#166e5e] dark:hover:bg-[#1b806e] text-white text-xs font-semibold transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
+                  className="h-9 px-4 rounded-xl bg-[#0e5146] hover:bg-[#0c453c] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] text-xs font-semibold transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
                 >
                   Importar de Google Books
                 </button>
@@ -452,20 +452,20 @@ export default function AdminBooks() {
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#18332f]/[0.08] dark:border-white/[0.08]">
-                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+                    <tr className="border-b border-[#18332f]/[0.08] dark:border-white/[0.08] dark:bg-[#1e1e22]">
+                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
                         Libro
                       </th>
-                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
                         Autor
                       </th>
-                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
                         Géneros
                       </th>
-                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
                         Editorial
                       </th>
-                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1] text-right">
+                      <th className="px-5 py-3 text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa] text-right">
                         Acciones
                       </th>
                     </tr>
@@ -476,11 +476,11 @@ export default function AdminBooks() {
                       return (
                         <tr
                           key={book.id}
-                          className="group hover:bg-[#f8f7f2]/80 dark:hover:bg-[#192824]/60 transition-colors duration-100"
+                          className="group hover:bg-[#f8f7f2]/80 dark:hover:bg-[#1e1e22] transition-colors duration-100"
                         >
                           <td className="px-5 py-3.5">
                             <div className="flex items-center gap-3.5 min-w-0">
-                              <div className="w-10 aspect-[2/3] rounded-md bg-[#e7ece5] dark:bg-[#192824] overflow-hidden shrink-0">
+                              <div className="w-10 aspect-[2/3] rounded-md bg-[#e7ece5] dark:bg-[#252529] overflow-hidden shrink-0">
                                 {book.img ? (
                                   <img
                                     src={book.img}
@@ -488,16 +488,16 @@ export default function AdminBooks() {
                                     className="w-full h-full object-cover rounded-md outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                                   />
                                 ) : (
-                                  <div className="w-full h-full flex items-center justify-center text-[#5d726c] dark:text-[#a6b7b1]">
+                                  <div className="w-full h-full flex items-center justify-center text-[#5d726c] dark:text-[#a1a1aa]">
                                     <BookOpen size={14} strokeWidth={1.5} absoluteStrokeWidth />
                                   </div>
                                 )}
                               </div>
                               <div className="min-w-0">
-                                <p className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6] truncate max-w-[260px]">
+                                <p className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee] truncate max-w-[260px]">
                                   {book.title}
                                 </p>
-                                <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums mt-0.5">
+                                <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] tabular-nums mt-0.5">
                                   {[
                                     book.year ? String(book.year) : null,
                                     book.pages ? `${book.pages} págs.` : null,
@@ -510,7 +510,7 @@ export default function AdminBooks() {
                           </td>
 
                           <td className="px-5 py-3.5">
-                            <p className="text-sm text-[#4a615b] dark:text-[#a6b7b1] max-w-[200px] truncate">
+                            <p className="text-sm text-[#4a615b] dark:text-[#a1a1aa] max-w-[200px] truncate">
                               {Array.isArray(book.author) ? book.author.join(', ') : book.author || '—'}
                             </p>
                           </td>
@@ -522,16 +522,16 @@ export default function AdminBooks() {
                                   <span
                                     key={`${g}-${i}`}
                                     style={{ borderRadius: '9999px' }}
-                                    className="inline-block px-2.5 py-0.5 text-xs font-medium bg-[#f7e4cd]/70 text-[#7a4d16] dark:bg-[#edbd79]/15 dark:text-[#edbd79]"
+                                    className="inline-block px-2.5 py-0.5 text-xs font-medium bg-[#f7e4cd]/70 text-[#7a4d16] dark:bg-[#0e5146] dark:text-[#f3f2ee] dark:border-transparent"
                                   >
                                     {g}
                                   </span>
                                 ))
                               ) : (
-                                <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1]">—</span>
+                                <span className="text-xs text-[#5d726c] dark:text-[#a1a1aa]">—</span>
                               )}
                               {genres.length > 3 && (
-                                <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums self-center">
+                                <span className="text-xs text-[#5d726c] dark:text-[#a1a1aa] tabular-nums self-center">
                                   +{genres.length - 3}
                                 </span>
                               )}
@@ -539,7 +539,7 @@ export default function AdminBooks() {
                           </td>
 
                           <td className="px-5 py-3.5">
-                            <p className="text-sm text-[#4a615b] dark:text-[#a6b7b1] max-w-[160px] truncate">
+                            <p className="text-sm text-[#4a615b] dark:text-[#a1a1aa] max-w-[160px] truncate">
                               {book.editorial || '—'}
                             </p>
                           </td>
@@ -551,7 +551,7 @@ export default function AdminBooks() {
                                 onClick={() => handleEdit(book)}
                                 aria-label={`Editar ${book.title}`}
                                 title="Editar libro"
-                                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[#5d726c] hover:text-[#0e5146] hover:bg-[#e3eee9]/70 dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] dark:hover:bg-white/[0.08] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
+                                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[#5d726c] hover:text-[#0e5146] hover:bg-[#e3eee9]/70 dark:text-[#a1a1aa] dark:hover:text-[#edbd79] dark:hover:bg-[#edbd79]/12 transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
                               >
                                 <Pencil size={15} strokeWidth={1.75} absoluteStrokeWidth />
                               </button>
@@ -560,7 +560,7 @@ export default function AdminBooks() {
                                 onClick={() => setDeleteConfirm(book)}
                                 aria-label={`Eliminar ${book.title}`}
                                 title="Eliminar libro"
-                                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[#5d726c] hover:text-[#ba1a1a] hover:bg-[#ffedea] dark:text-[#a6b7b1] dark:hover:text-[#f87171] dark:hover:bg-[#3a181c] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
+                                className="w-8 h-8 rounded-lg inline-flex items-center justify-center text-[#5d726c] hover:text-[#ba1a1a] hover:bg-[#ffedea] dark:text-[#a1a1aa] dark:hover:text-[#f87171] dark:hover:bg-[#3a181c] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
                               >
                                 <Trash2 size={15} strokeWidth={1.75} absoluteStrokeWidth />
                               </button>
@@ -579,7 +579,7 @@ export default function AdminBooks() {
                   const genres = (Array.isArray(book.genre) ? book.genre : [book.genre]).filter(Boolean)
                   return (
                     <li key={book.id} className="p-4 flex items-start gap-3.5">
-                      <div className="w-12 aspect-[2/3] rounded-md bg-[#e7ece5] dark:bg-[#192824] overflow-hidden shrink-0">
+                      <div className="w-12 aspect-[2/3] rounded-md bg-[#e7ece5] dark:bg-[#252529] overflow-hidden shrink-0">
                         {book.img ? (
                           <img
                             src={book.img}
@@ -587,21 +587,21 @@ export default function AdminBooks() {
                             className="w-full h-full object-cover rounded-md outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-[#5d726c] dark:text-[#a6b7b1]">
+                          <div className="w-full h-full flex items-center justify-center text-[#5d726c] dark:text-[#a1a1aa]">
                             <BookOpen size={16} strokeWidth={1.5} absoluteStrokeWidth />
                           </div>
                         )}
                       </div>
 
                       <div className="min-w-0 flex-1 space-y-1">
-                        <p className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6] leading-snug">
+                        <p className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee] leading-snug">
                           {book.title}
                         </p>
-                        <p className="text-xs text-[#4a615b] dark:text-[#a6b7b1] truncate">
+                        <p className="text-xs text-[#4a615b] dark:text-[#a1a1aa] truncate">
                           {Array.isArray(book.author) ? book.author.join(', ') : book.author || 'Autor sin especificar'}
                         </p>
                         {book.editorial && (
-                          <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] truncate">
+                          <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] truncate">
                             {book.editorial}
                             {book.year ? ` · ${book.year}` : ''}
                           </p>
@@ -612,7 +612,7 @@ export default function AdminBooks() {
                               <span
                                 key={`${g}-${i}`}
                                 style={{ borderRadius: '9999px' }}
-                                className="inline-block px-2 py-0.5 text-xs font-medium bg-[#f7e4cd]/70 text-[#7a4d16] dark:bg-[#edbd79]/15 dark:text-[#edbd79]"
+                                className="inline-block px-2 py-0.5 text-xs font-medium bg-[#f7e4cd]/70 text-[#7a4d16] dark:bg-[#0e5146] dark:text-[#f3f2ee] dark:border-transparent"
                               >
                                 {g}
                               </span>
@@ -626,7 +626,7 @@ export default function AdminBooks() {
                           type="button"
                           onClick={() => handleEdit(book)}
                           aria-label={`Editar ${book.title}`}
-                          className="w-9 h-9 rounded-lg flex items-center justify-center text-[#4a615b] hover:text-[#0e5146] hover:bg-[#f3f4ef] dark:text-[#a6b7b1] dark:hover:bg-[#192824] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
+                          className="w-9 h-9 rounded-lg flex items-center justify-center text-[#4a615b] hover:text-[#0e5146] hover:bg-[#f3f4ef] dark:text-[#a1a1aa] dark:hover:text-[#edbd79] dark:hover:bg-[#252529] transition-[color,background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] cursor-pointer"
                         >
                           <Pencil size={16} strokeWidth={1.75} absoluteStrokeWidth />
                         </button>
@@ -650,7 +650,7 @@ export default function AdminBooks() {
         {/* Pagination Bar */}
         {!loading && books.length > 0 && (
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 px-1">
-            <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+            <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa] tabular-nums">
               Mostrando {books.length} {books.length === 1 ? 'libro' : 'libros'} en página {page}
             </p>
             <div className="flex items-center gap-2">
@@ -658,13 +658,13 @@ export default function AdminBooks() {
                 type="button"
                 onClick={() => handleChangePage(Math.max(1, page - 1))}
                 disabled={page === 1}
-                className="h-9 ps-2.5 pe-3.5 rounded-xl bg-white dark:bg-[#131f1c] border border-[#18332f]/15 dark:border-[#293e38] text-xs font-medium text-[#18332f] dark:text-[#f0ede6] hover:bg-[#f3f4ef] dark:hover:bg-[#192824] inline-flex items-center gap-1 transition-[background-color,transform,opacity] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="h-9 ps-2.5 pe-3.5 rounded-xl bg-white dark:bg-[#18181b] border border-[#18332f]/15 dark:border-[#2e2e34] text-xs font-medium text-[#18332f] dark:text-[#f3f2ee] hover:bg-[#f3f4ef] dark:hover:bg-[#252529] inline-flex items-center gap-1 transition-[background-color,transform,opacity] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 <ChevronLeft size={15} strokeWidth={1.75} absoluteStrokeWidth />
                 <span>Anterior</span>
               </button>
 
-              <span className="min-w-8 text-center text-xs font-semibold text-[#18332f] dark:text-[#f0ede6] tabular-nums">
+              <span className="min-w-8 text-center text-xs font-semibold text-[#18332f] dark:text-[#f3f2ee] tabular-nums">
                 {page}
               </span>
 
@@ -672,7 +672,7 @@ export default function AdminBooks() {
                 type="button"
                 onClick={() => handleChangePage(page + 1)}
                 disabled={!hasMore}
-                className="h-9 ps-3.5 pe-2.5 rounded-xl bg-white dark:bg-[#131f1c] border border-[#18332f]/15 dark:border-[#293e38] text-xs font-medium text-[#18332f] dark:text-[#f0ede6] hover:bg-[#f3f4ef] dark:hover:bg-[#192824] inline-flex items-center gap-1 transition-[background-color,transform,opacity] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                className="h-9 ps-3.5 pe-2.5 rounded-xl bg-white dark:bg-[#18181b] border border-[#18332f]/15 dark:border-[#2e2e34] text-xs font-medium text-[#18332f] dark:text-[#f3f2ee] hover:bg-[#f3f4ef] dark:hover:bg-[#252529] inline-flex items-center gap-1 transition-[background-color,transform,opacity] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 <span>Siguiente</span>
                 <ChevronRight size={15} strokeWidth={1.75} absoluteStrokeWidth />
@@ -703,7 +703,7 @@ export default function AdminBooks() {
             if (e.target === e.currentTarget && !deleting) setDeleteConfirm(null)
           }}
         >
-          <div className="bg-white dark:bg-[#131f1c] w-full max-w-md rounded-[20px] border border-[#18332f]/[0.09] dark:border-white/[0.1] shadow-[0_24px_60px_rgba(12,20,18,0.2)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.55)] p-6 space-y-5 max-h-[90vh] overflow-y-auto overscroll-contain">
+          <div className="bg-white dark:bg-[#18181b] w-full max-w-md rounded-[20px] border border-[#18332f]/[0.09] dark:border-white/[0.1] shadow-[0_24px_60px_rgba(12,20,18,0.2)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.55)] p-6 space-y-5 max-h-[90vh] overflow-y-auto overscroll-contain">
             <div className="flex items-start gap-3.5">
               <div
                 style={{ borderRadius: '9999px' }}
@@ -714,12 +714,12 @@ export default function AdminBooks() {
               <div className="min-w-0">
                 <h2
                   id="delete-book-title"
-                  className="text-base font-semibold text-[#18332f] dark:text-[#f0ede6]"
+                  className="text-base font-semibold text-[#18332f] dark:text-[#f3f2ee]"
                 >
                   Eliminar libro
                 </h2>
-                <p className="text-sm text-[#4a615b] dark:text-[#a6b7b1] mt-1 leading-relaxed">
-                  ¿Querés eliminar <strong className="font-semibold text-[#18332f] dark:text-[#f0ede6]">“{deleteConfirm.title}”</strong> del catálogo? Esta acción no se puede deshacer.
+                <p className="text-sm text-[#4a615b] dark:text-[#a1a1aa] mt-1 leading-relaxed">
+                  ¿Querés eliminar <strong className="font-semibold text-[#18332f] dark:text-[#f3f2ee]">“{deleteConfirm.title}”</strong> del catálogo? Esta acción no se puede deshacer.
                 </p>
               </div>
             </div>
@@ -729,7 +729,7 @@ export default function AdminBooks() {
                 type="button"
                 disabled={deleting}
                 onClick={() => setDeleteConfirm(null)}
-                className="h-9 px-4 rounded-xl bg-white dark:bg-[#192824] border border-[#18332f]/15 dark:border-[#293e38] text-sm font-medium text-[#4a615b] dark:text-[#a6b7b1] hover:bg-[#f3f4ef] dark:hover:bg-[#223631] transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] disabled:opacity-50 cursor-pointer"
+                className="h-9 px-4 rounded-xl bg-white dark:bg-[#1e1e22] border border-[#18332f]/15 dark:border-[#2e2e34] text-sm font-medium text-[#4a615b] dark:text-[#a1a1aa] hover:bg-[#f3f4ef] dark:hover:bg-[#252529] transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] disabled:opacity-50 cursor-pointer"
               >
                 Cancelar
               </button>
