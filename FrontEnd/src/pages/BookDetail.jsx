@@ -12,6 +12,7 @@ import {
 } from '@animate-ui/react/utils/motion'
 import {
   ArrowLeft,
+  ArrowUpRight,
   BookOpen,
   Bookmark,
   Check,
@@ -51,26 +52,20 @@ const STATUS_OPTIONS = [
   {
     id: 'reading',
     label: 'Leyendo',
-    description: 'Libro en curso en tu mesa de lectura',
     icon: BookOpen,
-    accentClass:
-      'bg-[#0e5146] text-white dark:bg-[#166e5e] dark:text-white',
+    accentClass: 'bg-[#0e5146] text-white dark:bg-[#166e5e] dark:text-white',
   },
   {
     id: 'want_to_read',
     label: 'Por leer',
-    description: 'Guardalo para tu próxima lectura',
     icon: Bookmark,
-    accentClass:
-      'bg-[#c9833b] text-white dark:bg-[#edbd79] dark:text-[#18332f]',
+    accentClass: 'bg-[#c9833b] text-white dark:bg-[#edbd79] dark:text-[#18332f]',
   },
   {
     id: 'completed',
     label: 'Completado',
-    description: 'Ya lo terminaste hasta la última página',
     icon: CheckCircle2,
-    accentClass:
-      'bg-[#183f38] text-[#d6e8b5] dark:bg-[#1f3b34] dark:text-[#d6e8b5]',
+    accentClass: 'bg-[#183f38] text-[#d6e8b5] dark:bg-[#1f3b34] dark:text-[#d6e8b5]',
   },
 ]
 
@@ -81,12 +76,7 @@ const STATUS_BUTTON_LABELS = {
   completed: 'Completado',
 }
 
-const FAVORITE_LABELS = {
-  idle: 'Favorito',
-  active: 'En favoritos',
-}
-
-const SYNOPSIS_COLLAPSE_THRESHOLD = 460
+const SYNOPSIS_COLLAPSE_THRESHOLD = 520
 
 function useCanHover() {
   const [canHover, setCanHover] = useState(false)
@@ -376,7 +366,10 @@ function BookDetailContent() {
   }
 
   const handleFavorite = async () => {
-    if (!isAuthenticated) return
+    if (!isAuthenticated) {
+      flash('Iniciá sesión para guardar favoritos')
+      return
+    }
     const prev = isFavorite
     setIsFavorite(!prev)
     try {
@@ -563,30 +556,44 @@ function BookDetailContent() {
 
   const avgRating = Number(book?.rate) || 0
   const ratingsCount = Number(book?.ratings_count) || 0
+  const titleLength = book?.title?.trim().length || 0
+  const titleSizeClass =
+    titleLength > 80
+      ? 'text-2xl sm:text-3xl lg:text-[34px] leading-[1.12]'
+      : titleLength > 45
+        ? 'text-3xl sm:text-4xl lg:text-[42px] leading-[1.08]'
+        : 'text-4xl sm:text-[44px] lg:text-[50px] leading-[1.05]'
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#f8f7f2] dark:bg-[#0c1412] pt-24 md:pt-28 pb-20 px-5 sm:px-8 lg:px-10">
-        <div className="max-w-[1240px] mx-auto animate-pulse">
-          <div className="h-5 w-40 rounded-lg bg-[#18332f]/[0.07] dark:bg-white/[0.06] mb-8" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-4 space-y-5">
-              <div className="aspect-[2/3] w-full max-w-[280px] mx-auto lg:max-w-none rounded-2xl bg-[#18332f]/[0.08] dark:bg-white/[0.06]" />
-              <div className="h-32 rounded-2xl bg-[#18332f]/[0.06] dark:bg-white/[0.05]" />
+      <main className="min-h-screen bg-[#f3efe7] dark:bg-[#0c1412] pt-24 pb-20 px-4 sm:px-8">
+        <div className="max-w-[1080px] mx-auto animate-pulse">
+          <div className="h-4 w-36 rounded bg-[#18332f]/[0.08] dark:bg-white/[0.06] mb-10" />
+          <div className="grid grid-cols-1 md:grid-cols-[3.5rem_315px_minmax(0,1fr)_3.5rem] lg:grid-cols-[3.5rem_355px_minmax(0,1fr)_3.5rem]">
+            <div
+              aria-hidden="true"
+              className="hidden md:block md:col-start-1 md:col-span-4 md:row-start-2 bg-white dark:bg-[#131f1c]"
+            />
+            <div className="md:col-start-2 md:row-start-1 md:row-span-2 z-10 flex justify-center md:justify-end mb-6 md:mb-0">
+              <div className="aspect-[2/3] w-[210px] md:w-[250px] lg:w-[265px] rounded bg-[#18332f]/[0.1] dark:bg-white/[0.08]" />
             </div>
-            <div className="lg:col-span-8 space-y-6">
-              <div className="flex gap-2">
-                <div className="h-7 w-24 rounded-lg bg-[#18332f]/[0.07] dark:bg-white/[0.06]" />
-                <div className="h-7 w-28 rounded-lg bg-[#18332f]/[0.07] dark:bg-white/[0.06]" />
-              </div>
-              <div className="h-14 w-4/5 rounded-xl bg-[#18332f]/[0.08] dark:bg-white/[0.06]" />
-              <div className="h-7 w-56 rounded-lg bg-[#18332f]/[0.06] dark:bg-white/[0.05]" />
-              <div className="h-20 w-full rounded-2xl bg-[#18332f]/[0.06] dark:bg-white/[0.05]" />
+            <div className="md:col-start-3 md:row-start-1 z-10 md:pl-16 lg:pl-20 pb-8 md:min-h-[150px] space-y-3">
+              <div className="h-11 w-4/5 rounded-lg bg-[#18332f]/[0.08] dark:bg-white/[0.06]" />
+              <div className="h-5 w-40 rounded bg-[#18332f]/[0.07] dark:bg-white/[0.06]" />
+            </div>
+            <div className="md:col-start-3 md:row-start-2 z-10 bg-white dark:bg-[#131f1c] md:bg-transparent px-6 py-8 md:p-0 md:pl-16 lg:pl-20 md:pt-8 space-y-6">
               <div className="flex gap-3">
-                <div className="h-12 w-52 rounded-xl bg-[#18332f]/[0.08] dark:bg-white/[0.06]" />
-                <div className="h-12 w-36 rounded-xl bg-[#18332f]/[0.06] dark:bg-white/[0.05]" />
+                <div
+                  style={{ borderRadius: '9999px' }}
+                  className="h-11 w-48 bg-[#18332f]/[0.1] dark:bg-white/[0.08]"
+                />
+                <div
+                  style={{ borderRadius: '9999px' }}
+                  className="h-11 w-11 bg-[#18332f]/[0.06] dark:bg-white/[0.06]"
+                />
               </div>
-              <div className="h-44 w-full rounded-2xl bg-[#18332f]/[0.05] dark:bg-white/[0.04]" />
+              <div className="h-px bg-[#18332f]/[0.08] dark:bg-white/[0.08]" />
+              <div className="h-16 w-2/3 rounded bg-[#18332f]/[0.05] dark:bg-white/[0.05]" />
             </div>
           </div>
         </div>
@@ -596,7 +603,7 @@ function BookDetailContent() {
 
   if (!book) {
     return (
-      <main className="min-h-screen bg-[#f8f7f2] dark:bg-[#0c1412] pt-28 pb-24 px-5 sm:px-8 flex items-center justify-center">
+      <main className="min-h-screen bg-[#f3efe7] dark:bg-[#0c1412] pt-28 pb-24 px-5 sm:px-8 flex items-center justify-center">
         <div className="max-w-md text-center space-y-4">
           <div
             style={{ borderRadius: '9999px' }}
@@ -613,7 +620,8 @@ function BookDetailContent() {
           <div className="pt-2">
             <Link
               to="/catalog"
-              className="inline-flex items-center gap-2 ps-4 pe-5 py-2.5 rounded-xl bg-[#0e5146] hover:bg-[#146c5c] text-white font-hero-sans text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+              style={{ borderRadius: '9999px' }}
+              className="inline-flex items-center gap-2 ps-4 pe-5 py-2.5 bg-[#0e5146] hover:bg-[#146c5c] text-white font-hero-sans text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
             >
               <ArrowLeft size={16} strokeWidth={1.85} absoluteStrokeWidth />
               <span>Explorar el catálogo</span>
@@ -625,24 +633,33 @@ function BookDetailContent() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f8f7f2] dark:bg-[#0c1412] text-[#18332f] dark:text-[#f0ede6] font-hero-sans pt-24 md:pt-28 pb-20 md:pb-28 px-5 sm:px-8 lg:px-10">
-      <div className="max-w-[1240px] mx-auto">
-        {/* Top Navigation Back Link */}
-        <nav aria-label="Navegación de retorno" className="mb-7 md:mb-9">
+    <main className="min-h-screen bg-[#f3efe7] dark:bg-[#0c1412] text-[#18332f] dark:text-[#f0ede6] font-hero-sans pt-24 md:pt-28 pb-20 md:pb-28">
+      <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
+        {/* Subtle Back Link */}
+        <nav aria-label="Navegación de retorno" className="mb-8 md:mb-10 px-2 sm:px-4">
           <Link
             to="/catalog"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#4a615b] hover:text-[#0e5146] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e5146] rounded-md"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#5d726c] hover:text-[#18332f] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e5146] rounded"
           >
-            <ArrowLeft size={16} strokeWidth={1.75} absoluteStrokeWidth />
+            <ArrowLeft size={15} strokeWidth={1.75} absoluteStrokeWidth />
             <span>Volver al catálogo</span>
           </Link>
         </nav>
 
-        {/* Asymmetric 12-Column Editorial Reading Folio */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* ==================== LEFT STICKY RAIL (4 COLS) ==================== */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
-            {/* Hero Dust-Jacket Book Cover */}
+        {/* ==================== UNIFIED HERO + SPLIT SHEET GRID ==================== */}
+        {/* Single CSS Grid locks the top of the Title to the exact top edge of the Book Cover regardless of title line count */}
+        <section
+          aria-labelledby="book-title-heading"
+          className="relative grid grid-cols-1 md:grid-cols-[3.5rem_315px_minmax(0,1fr)_3.5rem] lg:grid-cols-[3.5rem_355px_minmax(0,1fr)_3.5rem] items-start"
+        >
+          {/* Full-width white sheet backdrop for Row 2 on md+ (automatically begins right below Title+Author) */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block md:col-start-1 md:col-span-4 md:row-start-2 self-stretch bg-white dark:bg-[#131f1c] pointer-events-none"
+          />
+
+          {/* Book Cover: spans Row 1 & Row 2 on md+, anchored cleanly to the top edge of Row 1 */}
+          <div className="md:col-start-2 md:row-start-1 md:row-span-2 z-10 self-start flex justify-center md:justify-end mb-7 md:mb-0 md:pb-2">
             <Motion.div
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, filter: blur.surface }}
               animate={{
@@ -653,9 +670,9 @@ function BookDetailContent() {
                   ? motionTransition.fade
                   : { ...spring.entrance, opacity: motionTransition.reveal },
               }}
-              className="max-w-[260px] sm:max-w-[300px] lg:max-w-none mx-auto"
+              className="w-[210px] sm:w-[235px] md:w-[250px] lg:w-[265px]"
             >
-              <div className="relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#eae6da] dark:bg-[#192824] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 shadow-[0_24px_48px_-16px_rgba(24,51,47,0.28),0_4px_12px_-2px_rgba(24,51,47,0.08)] dark:shadow-[0_28px_56px_-16px_rgba(0,0,0,0.75)]">
+              <div className="relative aspect-[2/3] w-full rounded-[3px] overflow-hidden bg-[#e7e2d7] dark:bg-[#192824] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 shadow-[-16px_26px_44px_-12px_rgba(24,51,47,0.34),0_10px_22px_-8px_rgba(24,51,47,0.18)] dark:shadow-[-18px_28px_52px_-12px_rgba(0,0,0,0.8)]">
                 {book.img ? (
                   <img
                     src={book.img}
@@ -665,283 +682,138 @@ function BookDetailContent() {
                   />
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center gap-3 p-6 text-center text-[#5d726c] dark:text-[#a6b7b1]">
-                    <BookOpen size={44} strokeWidth={1.25} absoluteStrokeWidth />
+                    <BookOpen size={40} strokeWidth={1.25} absoluteStrokeWidth />
                     <span className="font-hero-display text-lg font-medium line-clamp-3">
                       {book.title}
                     </span>
                   </div>
                 )}
 
-                {/* Subtle physical book spine & top edge sheen */}
+                {/* Subtle realistic book spine crease */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-0 w-3.5 bg-gradient-to-r from-black/25 via-black/5 to-transparent"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/28 via-black/6 to-transparent"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-[14px] w-px bg-white/25"
+                  className="pointer-events-none absolute inset-y-0 left-[12px] w-px bg-white/25"
                 />
               </div>
             </Motion.div>
+          </div>
 
-            {/* User Reading Progress Mini Card (only if progress exists) */}
-            {bookProgress && (
-              <div className="bg-white dark:bg-[#131f1c] border border-[#18332f]/[0.08] dark:border-white/[0.08] rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(24,51,47,0.04)] dark:shadow-none space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#18332f] dark:text-[#f0ede6]">
-                    Tu progreso de lectura
-                  </span>
-                  <span className="text-xs font-semibold text-[#0e5146] dark:text-[#4fb39d] tabular-nums">
-                    {bookProgress.percentage}%
-                  </span>
-                </div>
-
-                <div
-                  style={{ borderRadius: '9999px' }}
-                  className="h-2 w-full bg-[#18332f]/[0.08] dark:bg-white/[0.08] overflow-hidden"
-                >
-                  <Motion.div
-                    initial={false}
-                    animate={{
-                      transform: `translateX(-${100 - Math.min(100, Math.max(0, bookProgress.percentage))}%)`,
-                    }}
-                    transition={reduce ? motionTransition.instant : progressTransition}
-                    style={{ borderRadius: '9999px' }}
-                    className="h-full w-full bg-[#0e5146] dark:bg-[#166e5e]"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between gap-2 text-xs text-[#4a615b] dark:text-[#a6b7b1] tabular-nums">
-                  <span>
-                    {bookProgress.pagesRead} de {bookProgress.totalPages} págs.
-                  </span>
-                  <Link
-                    to="/library?section=progress"
-                    className="font-semibold text-[#0e5146] dark:text-[#edbd79] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded"
-                  >
-                    Registrar avance
-                  </Link>
-                </div>
-              </div>
-            )}
-
-            {/* Compact Lib IA Companion Card */}
-            <div className="bg-[#0e5146] dark:bg-[#132924] border border-transparent dark:border-white/[0.08] rounded-2xl p-5 text-white shadow-[0_12px_28px_-12px_rgba(14,81,70,0.45)] dark:shadow-none">
-              <div className="flex items-start gap-3.5">
-                <div
-                  style={{ borderRadius: '9999px' }}
-                  className="w-10 h-10 shrink-0 bg-white/12 border border-white/15 flex items-center justify-center text-[#edbd79]"
-                >
-                  <AiSparkleIcon size={20} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h2 className="font-hero-display text-xl font-semibold leading-snug text-white">
-                    ¿Querés saber si es para vos?
-                  </h2>
-                  <p className="mt-1 text-xs sm:text-[13px] text-[#cee1dc] dark:text-[#a6b7b1] leading-relaxed">
-                    Pedile a Lib un resumen de tono, ritmo o lecturas parecidas, siempre sin spoilers.
-                  </p>
-                </div>
-              </div>
-
-              <Motion.button
-                type="button"
-                onClick={handleOpenLibChat}
-                whileTap={pressTap}
-                transition={pressTransition}
-                className="mt-4 w-full py-2.5 px-4 rounded-xl bg-[#edbd79] hover:bg-[#f3cc90] text-[#18332f] text-sm font-semibold transition-colors duration-150 cursor-pointer flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#edbd79]"
+          {/* Row 1 Right: Title & Author — ALWAYS starts on the exact same top line as the Book Cover */}
+          <div className="md:col-start-3 md:row-start-1 z-10 self-start px-2 sm:px-6 md:px-0 md:pl-16 lg:pl-20 pb-7 md:pb-8 md:min-h-[150px] min-w-0">
+            <div className="space-y-2.5 max-w-[520px]">
+              <h1
+                id="book-title-heading"
+                className={`font-hero-display ${titleSizeClass} font-medium text-[#18332f] dark:text-[#f0ede6] tracking-[-0.015em] text-balance break-words`}
               >
-                <AiSparkleIcon size={15} className="text-[#18332f]" />
-                <span>Preguntar a Lib</span>
-              </Motion.button>
-            </div>
-          </aside>
+                {book.title}
+              </h1>
 
-          {/* ==================== RIGHT EDITORIAL COLUMN (8 COLS) ==================== */}
-          <div className="lg:col-span-8 space-y-10 md:space-y-12 min-w-0">
-            {/* 1. Title, Author, Colophon & Actions */}
-            <section aria-labelledby="book-title-heading" className="space-y-6">
-              {/* Clickable Genre Pills */}
-              {genresList.length > 0 && (
-                <div className="flex flex-wrap gap-2">
-                  {genresList.map((genre) => (
-                    <Link
-                      key={genre}
-                      to={`/catalog?genre=${encodeURIComponent(genre)}`}
-                      style={{ borderRadius: '9999px' }}
-                      className="inline-flex items-center px-3 py-1 text-xs font-medium bg-[#18332f]/[0.05] hover:bg-[#18332f]/[0.1] text-[#18332f] dark:bg-white/[0.06] dark:hover:bg-white/[0.11] dark:text-[#d6e8b5] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
-                    >
-                      {genre}
-                    </Link>
-                  ))}
-                </div>
+              {authorsText && (
+                <p className="text-[15px] sm:text-base font-semibold text-[#4a615b] dark:text-[#a6b7b1] pt-0.5">
+                  {authorsText}
+                </p>
               )}
+            </div>
+          </div>
 
-              {/* Title & Author — Always visible on first paint */}
-              <div className="space-y-2.5">
-                <h1
-                  id="book-title-heading"
-                  className="font-hero-display text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold text-[#18332f] dark:text-[#f0ede6] leading-[1.04] tracking-[-0.02em] text-balance"
-                >
-                  {book.title}
-                </h1>
-                {authorsText && (
-                  <p className="font-hero-display italic text-xl sm:text-2xl text-[#4a615b] dark:text-[#a6b7b1]">
-                    por {authorsText}
-                  </p>
-                )}
-              </div>
-
-              {/* Editorial Colophon Strip (Single Hairline-Divided Surface) */}
-              <div className="bg-white dark:bg-[#131f1c] border border-[#18332f]/[0.08] dark:border-white/[0.08] rounded-2xl grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#18332f]/[0.08] dark:divide-white/[0.08] shadow-[0_1px_2px_rgba(24,51,47,0.03)] dark:shadow-none overflow-hidden">
-                <div className="px-4 py-3.5 sm:px-5">
-                  <span className="text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1] block">
-                    Valoración
-                  </span>
-                  <div className="mt-1 flex items-center gap-1.5 tabular-nums">
-                    <Star
-                      size={16}
-                      strokeWidth={1.75}
-                      absoluteStrokeWidth
-                      className="text-[#c9833b] dark:text-[#edbd79] fill-current shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span className="text-base font-semibold text-[#18332f] dark:text-[#f0ede6]">
-                      {avgRating > 0 ? avgRating.toFixed(1) : '—'}
-                    </span>
-                    <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1]">
-                      ({ratingsCount})
-                    </span>
-                  </div>
-                </div>
-
-                <div className="px-4 py-3.5 sm:px-5">
-                  <span className="text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1] block">
-                    Extensión
-                  </span>
-                  <span className="mt-1 block text-base font-semibold text-[#18332f] dark:text-[#f0ede6] tabular-nums">
-                    {book.pages ? `${book.pages} págs.` : 'Sin dato'}
-                  </span>
-                </div>
-
-                <div className="px-4 py-3.5 sm:px-5">
-                  <span className="text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1] block">
-                    Publicado
-                  </span>
-                  <span className="mt-1 block text-base font-semibold text-[#18332f] dark:text-[#f0ede6] tabular-nums">
-                    {book.year || 'Sin dato'}
-                  </span>
-                </div>
-
-                <div className="px-4 py-3.5 sm:px-5">
-                  <span className="text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1] block">
-                    Editorial
-                  </span>
-                  <span
-                    className="mt-1 block text-base font-semibold text-[#18332f] dark:text-[#f0ede6] truncate"
-                    title={book.editorial || 'Sin editorial'}
-                  >
-                    {book.editorial || 'Independiente'}
-                  </span>
-                </div>
-              </div>
-
-              {/* Action Bar & Personal Rating */}
+          {/* Row 2 Right: Actions + Hairline + Valoración & Páginas + Tu calificación */}
+          <div className="md:col-start-3 md:row-start-2 z-10 bg-white dark:bg-[#131f1c] md:bg-transparent px-6 sm:px-10 md:px-0 md:pl-16 lg:pl-20 pt-7 md:pt-8 pb-2 space-y-6 min-w-0">
+              {/* Action Row */}
               {isAuthenticated ? (
-                <div className="flex flex-col gap-4 pt-1">
-                  <div className="flex flex-wrap items-center gap-3">
-                    {/* Primary Reading Status Trigger with Animate UI Swap */}
-                    <Motion.button
-                      ref={statusTriggerRef}
-                      type="button"
-                      onClick={() => setStatusModalOpen(true)}
-                      whileTap={pressTap}
-                      transition={pressTransition}
-                      aria-haspopup="dialog"
-                      aria-expanded={statusModalOpen}
-                      className="inline-flex items-center justify-center gap-2.5 ps-4 pe-5 py-3 rounded-xl bg-[#0e5146] hover:bg-[#146c5c] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-sm font-semibold shadow-[0_6px_18px_-8px_rgba(14,81,70,0.55)] dark:shadow-none transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
-                    >
-                      <span className="relative inline-flex items-center justify-center w-[18px] h-[18px]">
+                <div className="flex flex-wrap items-center gap-3">
+                  {/* Primary Status Pill (no arrow icon) */}
+                  <Motion.button
+                    ref={statusTriggerRef}
+                    type="button"
+                    onClick={() => setStatusModalOpen(true)}
+                    whileTap={pressTap}
+                    transition={pressTransition}
+                    aria-haspopup="dialog"
+                    aria-expanded={statusModalOpen}
+                    style={{ borderRadius: '9999px' }}
+                    className="inline-flex items-center justify-center gap-2.5 ps-5 pe-6 py-3 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-sm font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                  >
+                    <span className="relative inline-flex items-center justify-center w-4 h-4">
+                      <AnimatePresence mode="popLayout" initial={false}>
+                        <Motion.span
+                          key={statusKey}
+                          className="inline-flex items-center justify-center"
+                          initial={{
+                            opacity: 0,
+                            scale: reduce ? 1 : scale.icon,
+                            filter: blur.icon,
+                          }}
+                          animate={{
+                            opacity: 1,
+                            scale: 1,
+                            filter: 'blur(0px)',
+                            transition: swapTransition,
+                          }}
+                          exit={{
+                            opacity: 0,
+                            scale: reduce ? 1 : scale.icon,
+                            filter: blur.icon,
+                            transition: swapTransition,
+                          }}
+                        >
+                          <StatusButtonIcon size={16} strokeWidth={1.85} absoluteStrokeWidth />
+                        </Motion.span>
+                      </AnimatePresence>
+                    </span>
+
+                    <span className="relative inline-grid place-items-center text-left">
+                      {Object.values(STATUS_BUTTON_LABELS).map((label) => (
+                        <span
+                          key={label}
+                          aria-hidden="true"
+                          className="invisible [grid-area:1/1] whitespace-nowrap"
+                        >
+                          {label}
+                        </span>
+                      ))}
+                      <span className="[grid-area:1/1] justify-self-start">
                         <AnimatePresence mode="popLayout" initial={false}>
                           <Motion.span
                             key={statusKey}
-                            className="inline-flex items-center justify-center"
-                            initial={{
-                              opacity: 0,
-                              scale: reduce ? 1 : scale.icon,
-                              filter: blur.icon,
-                            }}
+                            className="inline-block whitespace-nowrap"
+                            initial={{ opacity: 0, filter: blur.icon }}
                             animate={{
                               opacity: 1,
-                              scale: 1,
                               filter: 'blur(0px)',
                               transition: swapTransition,
                             }}
                             exit={{
                               opacity: 0,
-                              scale: reduce ? 1 : scale.icon,
                               filter: blur.icon,
                               transition: swapTransition,
                             }}
                           >
-                            <StatusButtonIcon size={17} strokeWidth={1.9} absoluteStrokeWidth />
+                            {STATUS_BUTTON_LABELS[statusKey]}
                           </Motion.span>
                         </AnimatePresence>
                       </span>
+                    </span>
+                  </Motion.button>
 
-                      <span className="relative inline-grid place-items-center text-left">
-                        {Object.values(STATUS_BUTTON_LABELS).map((label) => (
-                          <span
-                            key={label}
-                            aria-hidden="true"
-                            className="invisible [grid-area:1/1] whitespace-nowrap"
-                          >
-                            {label}
-                          </span>
-                        ))}
-                        <span className="[grid-area:1/1] justify-self-start">
-                          <AnimatePresence mode="popLayout" initial={false}>
-                            <Motion.span
-                              key={statusKey}
-                              className="inline-block whitespace-nowrap"
-                              initial={{ opacity: 0, filter: blur.icon }}
-                              animate={{
-                                opacity: 1,
-                                filter: 'blur(0px)',
-                                transition: swapTransition,
-                              }}
-                              exit={{
-                                opacity: 0,
-                                filter: blur.icon,
-                                transition: swapTransition,
-                              }}
-                            >
-                              {STATUS_BUTTON_LABELS[statusKey]}
-                            </Motion.span>
-                          </AnimatePresence>
-                        </span>
-                      </span>
-
-                      <ChevronDown
-                        size={15}
-                        strokeWidth={2}
-                        absoluteStrokeWidth
-                        className="opacity-80 ms-0.5"
-                      />
-                    </Motion.button>
-
-                    {/* Favorite Toggle Button with Animate UI Icon & Label Swap */}
+                  {/* Circular Utility Actions: Favorite + Ask Lib */}
+                  <div className="flex items-center gap-2.5">
                     <Motion.button
                       type="button"
                       onClick={handleFavorite}
                       aria-pressed={isFavorite}
                       aria-label={isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos'}
+                      title={isFavorite ? 'En favoritos' : 'Guardar en favoritos'}
                       whileTap={pressTap}
                       transition={pressTransition}
-                      className={`inline-flex items-center justify-center gap-2 ps-4 pe-5 py-3 rounded-xl border text-sm font-semibold transition-[background-color,border-color,color] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] ${
+                      style={{ borderRadius: '9999px' }}
+                      className={`w-11 h-11 flex items-center justify-center transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] ${
                         isFavorite
-                          ? 'bg-[#f7e4cd]/70 dark:bg-[#3a2b17] border-[#c9833b]/45 dark:border-[#edbd79]/40 text-[#7a4d16] dark:text-[#edbd79]'
-                          : 'bg-white dark:bg-[#131f1c] border-[#18332f]/[0.12] dark:border-white/[0.1] text-[#18332f] dark:text-[#f0ede6] hover:bg-[#f2f5f0] dark:hover:bg-[#192824]'
+                          ? 'bg-[#f7e4cd]/85 dark:bg-[#3a2b17] text-[#a35e18] dark:text-[#edbd79]'
+                          : 'bg-[#f5f3ed] hover:bg-[#ebe7dd] dark:bg-[#192824] dark:hover:bg-[#223631] text-[#18332f] dark:text-[#f0ede6]'
                       }`}
                     >
                       <span className="relative inline-flex items-center justify-center w-[18px] h-[18px]">
@@ -969,138 +841,191 @@ function BookDetailContent() {
                           >
                             <Heart
                               size={17}
-                              strokeWidth={1.9}
+                              strokeWidth={1.75}
                               absoluteStrokeWidth
                               className={isFavorite ? 'fill-current' : ''}
                             />
                           </Motion.span>
                         </AnimatePresence>
                       </span>
-
-                      <span className="relative inline-grid place-items-center">
-                        {Object.values(FAVORITE_LABELS).map((label) => (
-                          <span
-                            key={label}
-                            aria-hidden="true"
-                            className="invisible [grid-area:1/1] whitespace-nowrap"
-                          >
-                            {label}
-                          </span>
-                        ))}
-                        <span className="[grid-area:1/1]">
-                          <AnimatePresence mode="popLayout" initial={false}>
-                            <Motion.span
-                              key={isFavorite ? 'fav-on' : 'fav-off'}
-                              className="inline-block whitespace-nowrap"
-                              initial={{ opacity: 0, filter: blur.icon }}
-                              animate={{
-                                opacity: 1,
-                                filter: 'blur(0px)',
-                                transition: swapTransition,
-                              }}
-                              exit={{
-                                opacity: 0,
-                                filter: blur.icon,
-                                transition: swapTransition,
-                              }}
-                            >
-                              {isFavorite ? FAVORITE_LABELS.active : FAVORITE_LABELS.idle}
-                            </Motion.span>
-                          </AnimatePresence>
-                        </span>
-                      </span>
                     </Motion.button>
-                  </div>
 
-                  {/* Interactive Personal Star Rating Bar */}
-                  <div className="inline-flex flex-wrap items-center gap-3 self-start px-4 py-2.5 rounded-xl bg-[#f1efe7]/80 dark:bg-[#131f1c] border border-[#18332f]/[0.07] dark:border-white/[0.08]">
-                    <span className="text-xs font-semibold text-[#4a615b] dark:text-[#a6b7b1]">
-                      Tu calificación
-                    </span>
-                    <div
-                      role="radiogroup"
-                      aria-label="Calificar este libro de 1 a 5 estrellas"
-                      className="flex items-center gap-0.5"
-                      onMouseLeave={canHover ? () => setHoveredStar(0) : undefined}
+                    <Motion.button
+                      type="button"
+                      onClick={handleOpenLibChat}
+                      aria-label="Preguntar a Lib sobre este libro sin spoilers"
+                      title="Preguntar a Lib"
+                      whileTap={pressTap}
+                      transition={pressTransition}
+                      style={{ borderRadius: '9999px' }}
+                      className="w-11 h-11 flex items-center justify-center bg-gradient-to-br from-[#0e5b4f] to-[#0e5146] dark:from-[#19826f] dark:to-[#146c5c] text-white border border-transparent dark:border-[#edbd79]/30 shadow-[0_6px_20px_rgba(14,81,70,0.38),0_2px_6px_rgba(24,51,47,0.14)] hover:shadow-[0_10px_24px_rgba(14,81,70,0.48),0_0_0_5px_rgba(14,91,79,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.52),0_2px_8px_rgba(20,108,92,0.32)] dark:hover:shadow-[0_10px_26px_rgba(0,0,0,0.6),0_0_0_5px_rgba(237,189,121,0.14)] transition-shadow duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                     >
-                      {[1, 2, 3, 4, 5].map((starValue) => {
-                        const displayValue = hoveredStar || Math.round(Number(myRating) || 0)
-                        const isFilled = starValue <= displayValue
-                        const isSelected = Math.round(Number(myRating) || 0) === starValue
-                        return (
-                          <Motion.button
-                            key={starValue}
-                            type="button"
-                            role="radio"
-                            aria-checked={isSelected}
-                            aria-label={`${starValue} ${starValue === 1 ? 'estrella' : 'estrellas'}`}
-                            disabled={ratingBusy}
-                            onClick={() => handleRate(starValue)}
-                            onMouseEnter={canHover ? () => setHoveredStar(starValue) : undefined}
-                            whileTap={pressTap}
-                            transition={pressTransition}
-                            className={`p-1 rounded-lg cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] disabled:opacity-60 ${
-                              isFilled
-                                ? 'text-[#c9833b] dark:text-[#edbd79]'
-                                : 'text-[#18332f]/20 dark:text-white/20 hover:text-[#c9833b]/70 dark:hover:text-[#edbd79]/70'
-                            }`}
-                          >
-                            <Star
-                              size={19}
-                              strokeWidth={1.75}
-                              absoluteStrokeWidth
-                              className={isFilled ? 'fill-current' : ''}
-                            />
-                          </Motion.button>
-                        )
-                      })}
-                    </div>
-                    <span className="text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1] tabular-nums min-w-[3.2rem]">
-                      {myRating ? `${Number(myRating).toFixed(0)} / 5` : 'Sin votar'}
-                    </span>
+                      <AiSparkleIcon size={19} />
+                    </Motion.button>
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 rounded-xl bg-white dark:bg-[#131f1c] border border-[#18332f]/[0.08] dark:border-white/[0.08]">
-                  <p className="text-sm text-[#4a615b] dark:text-[#a6b7b1]">
-                    Iniciá sesión para guardar este libro en tu biblioteca, calificarlo o publicar una reseña.
-                  </p>
+                <div className="flex flex-wrap items-center gap-3">
                   <Link
                     to="/auth"
-                    className="shrink-0 px-4 py-2 rounded-lg bg-[#0e5146] hover:bg-[#146c5c] text-white text-xs font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                    style={{ borderRadius: '9999px' }}
+                    className="inline-flex items-center px-6 py-3 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
                   >
-                    Iniciar sesión
+                    <span>Iniciar sesión para guardar</span>
                   </Link>
+
+                  <Motion.button
+                    type="button"
+                    onClick={handleOpenLibChat}
+                    aria-label="Preguntar a Lib sobre este libro sin spoilers"
+                    title="Preguntar a Lib"
+                    whileTap={pressTap}
+                    transition={pressTransition}
+                    style={{ borderRadius: '9999px' }}
+                    className="w-11 h-11 flex items-center justify-center bg-gradient-to-br from-[#0e5b4f] to-[#0e5146] dark:from-[#19826f] dark:to-[#146c5c] text-white border border-transparent dark:border-[#edbd79]/30 shadow-[0_6px_20px_rgba(14,81,70,0.38),0_2px_6px_rgba(24,51,47,0.14)] hover:shadow-[0_10px_24px_rgba(14,81,70,0.48),0_0_0_5px_rgba(14,91,79,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.52),0_2px_8px_rgba(20,108,92,0.32)] dark:hover:shadow-[0_10px_26px_rgba(0,0,0,0.6),0_0_0_5px_rgba(237,189,121,0.14)] transition-shadow duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
+                  >
+                    <AiSparkleIcon size={19} />
+                  </Motion.button>
                 </div>
               )}
-            </section>
 
-            {/* 2. Editorial Synopsis */}
-            {synopsisText && (
-              <section
-                aria-labelledby="synopsis-heading"
-                className="pt-8 border-t border-[#18332f]/[0.09] dark:border-white/[0.08] space-y-4"
-              >
-                <h2
-                  id="synopsis-heading"
-                  className="font-hero-display text-2xl sm:text-[28px] font-semibold text-[#18332f] dark:text-[#f0ede6] tracking-[-0.015em]"
-                >
-                  Sinopsis
-                </h2>
+              {/* Subtle Hairline Rule */}
+              <div className="h-px w-full bg-[#18332f]/[0.08] dark:bg-white/[0.08]" />
 
-                <div className="max-w-[66ch] text-[15.5px] sm:text-[16.5px] leading-[1.76] text-[#354c46] dark:text-[#c7d3ce]">
-                  {isLongSynopsis ? (
-                    <>
-                      <p>{synopsisExpanded ? synopsisText : synopsisPreview}</p>
+              {/* Minimalist Borderless Ranking & Pages Stack */}
+              <div className="space-y-5">
+                {/* Row 1: Valoración (same-size aligned X / 5) + Páginas side by side */}
+                <div className="flex flex-wrap items-start gap-x-12 gap-y-4">
+                  <div>
+                    <span className="block text-[13px] font-semibold text-[#5d726c] dark:text-[#a6b7b1]">
+                      Valoración
+                    </span>
+                    <div className="mt-1.5 flex items-center gap-2 tabular-nums">
+                      <Star
+                        size={18}
+                        strokeWidth={1.75}
+                        absoluteStrokeWidth
+                        className="text-[#c9833b] dark:text-[#edbd79] fill-current shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span className="text-xl font-semibold leading-none text-[#18332f] dark:text-[#f0ede6]">
+                        {avgRating > 0 ? `${avgRating.toFixed(1)} / 5` : '— / 5'}
+                      </span>
+                      {!isAuthenticated && (
+                        <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1] ms-1">
+                          ({ratingsCount} {ratingsCount === 1 ? 'valoración' : 'valoraciones'})
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="block text-[13px] font-semibold text-[#5d726c] dark:text-[#a6b7b1]">
+                      Páginas
+                    </span>
+                    <div className="mt-1.5 flex items-center gap-1.5 tabular-nums">
+                      <span className="text-xl font-semibold leading-none text-[#18332f] dark:text-[#f0ede6]">
+                        {book.pages ? book.pages : '—'}
+                      </span>
+                      {book.pages ? (
+                        <span className="text-sm text-[#5d726c] dark:text-[#a6b7b1] leading-none">
+                          págs.
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Row 2: Larger Tu calificación directly underneath Valoración + ratings count beside stars */}
+                {isAuthenticated && (
+                  <div className="space-y-2">
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                        Tu calificación
+                      </span>
+                      {myRating ? (
+                        <span className="text-xs font-medium text-[#0e5146] dark:text-[#edbd79] tabular-nums">
+                          Tu voto: {Number(myRating).toFixed(0)} / 5
+                        </span>
+                      ) : null}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <div
+                        role="radiogroup"
+                        aria-label="Calificar este libro de 1 a 5 estrellas"
+                        className="flex items-center -ml-1.5"
+                        onMouseLeave={canHover ? () => setHoveredStar(0) : undefined}
+                      >
+                        {[1, 2, 3, 4, 5].map((starValue) => {
+                          const displayValue = hoveredStar || Math.round(Number(myRating) || 0)
+                          const isFilled = starValue <= displayValue
+                          const isSelected = Math.round(Number(myRating) || 0) === starValue
+                          return (
+                            <Motion.button
+                              key={starValue}
+                              type="button"
+                              role="radio"
+                              aria-checked={isSelected}
+                              aria-label={`${starValue} ${starValue === 1 ? 'estrella' : 'estrellas'}`}
+                              disabled={ratingBusy}
+                              onClick={() => handleRate(starValue)}
+                              onMouseEnter={canHover ? () => setHoveredStar(starValue) : undefined}
+                              whileTap={pressTap}
+                              transition={pressTransition}
+                              className={`p-1.5 rounded-lg cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] disabled:opacity-60 ${
+                                isFilled
+                                  ? 'text-[#c9833b] dark:text-[#edbd79]'
+                                  : 'text-[#18332f]/20 dark:text-white/20 hover:text-[#c9833b]/70 dark:hover:text-[#edbd79]/70'
+                              }`}
+                            >
+                              <Star
+                                size={24}
+                                strokeWidth={1.7}
+                                absoluteStrokeWidth
+                                className={isFilled ? 'fill-current' : ''}
+                              />
+                            </Motion.button>
+                          )
+                        })}
+                      </div>
+
+                      <span className="text-sm text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+                        {ratingsCount} {ratingsCount === 1 ? 'valoración' : 'valoraciones'}
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+        </section>
+
+        {/* ==================== WHITE SHEET CONTINUATION: SINOPSIS, CALCULADORA, METADATA & RESEÑAS ==================== */}
+        <div className="bg-white dark:bg-[#131f1c] px-6 sm:px-10 md:px-14 pt-10 md:pt-12 pb-12 md:pb-16 shadow-[0_1px_0_rgba(24,51,47,0.04)] dark:shadow-none">
+          {/* LOWER ROW: Left = Sinopsis + Simplified Calculator | Right = Clean Editorial Details */}
+          <div className="pt-10 border-t border-[#18332f]/[0.07] dark:border-white/[0.08] grid grid-cols-1 md:grid-cols-[1.12fr_0.88fr] gap-10 md:gap-12 lg:gap-14 items-start">
+            {/* ==================== LEFT COLUMN: SINOPSIS + CALCULADORA ==================== */}
+            <div className="min-w-0 space-y-10">
+              {synopsisText ? (
+                <section aria-labelledby="synopsis-heading">
+                  <h2
+                    id="synopsis-heading"
+                    className="text-[15px] font-semibold text-[#18332f] dark:text-[#f0ede6] mb-3.5"
+                  >
+                    Sinopsis
+                  </h2>
+                  <div className="text-[14.5px] sm:text-[15.5px] leading-[1.78] text-[#4a615b] dark:text-[#b7c5bf] max-w-[60ch] space-y-4">
+                    <p>{isLongSynopsis && !synopsisExpanded ? synopsisPreview : synopsisText}</p>
+                    {isLongSynopsis && (
                       <button
                         type="button"
                         onClick={() => setSynopsisExpanded((prev) => !prev)}
                         aria-expanded={synopsisExpanded}
-                        className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0e5146] dark:text-[#edbd79] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded"
+                        className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#0e5146] dark:text-[#edbd79] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded"
                       >
-                        <span>{synopsisExpanded ? 'Mostrar menos' : 'Leer sinopsis completa'}</span>
+                        <span>{synopsisExpanded ? 'Mostrar menos' : 'Seguir leyendo'}</span>
                         <ChevronDown
-                          size={15}
+                          size={14}
                           strokeWidth={2}
                           absoluteStrokeWidth
                           className={`transition-transform duration-350 ease-[cubic-bezier(0.215,0.61,0.355,1)] ${
@@ -1108,35 +1033,160 @@ function BookDetailContent() {
                           }`}
                         />
                       </button>
-                    </>
-                  ) : (
-                    <p>{synopsisText}</p>
-                  )}
+                    )}
+                  </div>
+                </section>
+              ) : (
+                <p className="text-sm italic text-[#5d726c] dark:text-[#a6b7b1]">
+                  Este libro todavía no tiene sinopsis cargada.
+                </p>
+              )}
+
+              {/* Simplified 2-Step Reading Time Calculator right under Sinopsis */}
+              <ReadingTimeCalculator key={book.id || id} book={book} />
+            </div>
+
+            {/* ==================== RIGHT COLUMN: CLEAN EDITORIAL METADATA ==================== */}
+            <aside aria-label="Detalles de la edición" className="space-y-7 min-w-0">
+              {/* Autor */}
+              {authorsText && (
+                <div>
+                  <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                    Autor
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1]">
+                    {authorsText}
+                  </p>
                 </div>
-              </section>
-            )}
+              )}
 
-            {/* 3. Reading Time Calculator */}
-            <ReadingTimeCalculator book={book} />
+              {/* Editorial */}
+              <div>
+                <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                  Editorial
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1]">
+                  {book.editorial || 'Edición independiente'}
+                </p>
+              </div>
 
-            {/* 4. Reader Reviews Section */}
-            <section
-              aria-labelledby="reviews-heading"
-              className="pt-8 border-t border-[#18332f]/[0.09] dark:border-white/[0.08] space-y-6"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-baseline gap-3">
+              {/* Publicación */}
+              {book.year && (
+                <div>
+                  <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                    Publicación
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1] tabular-nums">
+                    {book.year}
+                  </p>
+                </div>
+              )}
+
+              {/* Géneros */}
+              {genresList.length > 0 && (
+                <div>
+                  <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                    Géneros
+                  </h3>
+                  <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1 text-sm text-[#4a615b] dark:text-[#a6b7b1]">
+                    {genresList.map((genre, idx) => (
+                      <span key={genre} className="inline-flex items-center">
+                        <Link
+                          to={`/catalog?genre=${encodeURIComponent(genre)}`}
+                          className="hover:text-[#0e5146] dark:hover:text-[#edbd79] hover:underline transition-colors duration-150"
+                        >
+                          {genre}
+                        </Link>
+                        {idx < genresList.length - 1 && <span aria-hidden="true">,</span>}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Minimalist Reading Progress (only when user has pages logged) */}
+              {bookProgress && (
+                <div className="pt-5 border-t border-[#18332f]/[0.07] dark:border-white/[0.08] space-y-2.5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                      Tu progreso
+                    </h3>
+                    <span className="text-xs font-medium text-[#0e5146] dark:text-[#4fb39d] tabular-nums">
+                      {bookProgress.percentage}%
+                    </span>
+                  </div>
+
+                  <div
+                    style={{ borderRadius: '9999px' }}
+                    className="h-1.5 w-full bg-[#18332f]/[0.08] dark:bg-white/[0.08] overflow-hidden"
+                  >
+                    <Motion.div
+                      initial={false}
+                      animate={{
+                        transform: `translateX(-${100 - Math.min(100, Math.max(0, bookProgress.percentage))}%)`,
+                      }}
+                      transition={reduce ? motionTransition.instant : progressTransition}
+                      style={{ borderRadius: '9999px' }}
+                      className="h-full w-full bg-[#0e5146] dark:bg-[#166e5e]"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+                    <span>
+                      {bookProgress.pagesRead} de {bookProgress.totalPages} págs.
+                    </span>
+                    <Link
+                      to="/library?section=progress"
+                      className="font-medium text-[#0e5146] dark:text-[#edbd79] hover:underline"
+                    >
+                      Registrar avance
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {/* Non-sticky Minimalist Lib IA Editorial Prompt */}
+              <div className="pt-5 border-t border-[#18332f]/[0.07] dark:border-white/[0.08] space-y-2.5">
+                <div className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                  <AiSparkleIcon size={15} className="text-[#c9833b] dark:text-[#edbd79]" />
+                  <span>Asistente Lib</span>
+                </div>
+                <p className="text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1]">
+                  Consultá el tono, ritmo o lecturas similares a este título, siempre sin spoilers.
+                </p>
+                <div className="pt-1">
+                  <Motion.button
+                    type="button"
+                    onClick={handleOpenLibChat}
+                    whileTap={pressTap}
+                    transition={pressTransition}
+                    style={{ borderRadius: '9999px' }}
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#0e5146] hover:bg-[#146c5c] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-xs sm:text-sm font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                  >
+                    <AiSparkleIcon size={14} className="text-[#edbd79]" />
+                    <span>Preguntar a Lib</span>
+                    <ArrowUpRight size={14} strokeWidth={1.85} absoluteStrokeWidth />
+                  </Motion.button>
+                </div>
+              </div>
+            </aside>
+          </div>
+          {/* ==================== REVIEWS SECTION INSIDE WHITE SHEET (SEPARATED BY SUBTLE BORDER) ==================== */}
+          <section
+            aria-labelledby="reviews-heading"
+            className="mt-14 md:mt-16 -mx-6 sm:-mx-10 md:-mx-14 px-6 sm:px-10 md:px-14 pt-10 md:pt-12 border-t border-[#18332f]/[0.11] dark:border-white/[0.1]"
+          >
+            <div className="max-w-[740px] space-y-8">
+              <div className="flex items-baseline justify-between gap-4">
+                <div className="flex items-baseline gap-2.5">
                   <h2
                     id="reviews-heading"
-                    className="font-hero-display text-2xl sm:text-[28px] font-semibold text-[#18332f] dark:text-[#f0ede6] tracking-[-0.015em]"
+                    className="font-hero-display text-2xl sm:text-[30px] font-medium text-[#18332f] dark:text-[#f0ede6] tracking-[-0.015em]"
                   >
                     Reseñas de lectores
                   </h2>
-                  <span
-                    style={{ borderRadius: '9999px' }}
-                    className="px-2.5 py-0.5 text-xs font-semibold bg-[#18332f]/[0.06] dark:bg-white/[0.08] text-[#4a615b] dark:text-[#a6b7b1] tabular-nums"
-                  >
-                    {comments.length}
+                  <span className="text-sm font-medium text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+                    ({comments.length})
                   </span>
                 </div>
 
@@ -1144,95 +1194,74 @@ function BookDetailContent() {
                   <button
                     type="button"
                     onClick={() => commentAreaRef.current?.focus()}
-                    className="text-sm font-semibold text-[#0e5146] dark:text-[#edbd79] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded"
+                    className="text-xs sm:text-sm font-medium text-[#0e5146] dark:text-[#edbd79] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded"
                   >
                     Escribir reseña
                   </button>
                 )}
               </div>
 
-              {/* Clean Review Composer */}
+              {/* Minimalist Borderless Comment Composer */}
               {isAuthenticated && (
-                <form
-                  onSubmit={handleCommentSubmit}
-                  className="bg-white dark:bg-[#131f1c] border border-[#18332f]/[0.1] dark:border-white/[0.09] rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(24,51,47,0.04)] dark:shadow-none focus-within:border-[#0e5146]/55 dark:focus-within:border-[#edbd79]/55 transition-colors duration-150"
-                >
-                  <div className="flex items-center gap-3 mb-3">
-                    {user?.profile_img ? (
-                      <img
-                        src={user.profile_img}
-                        alt={user.name}
-                        style={{ borderRadius: '9999px' }}
-                        className="w-8 h-8 object-cover shrink-0 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
-                      />
-                    ) : (
-                      <div
-                        style={{ borderRadius: '9999px' }}
-                        className="w-8 h-8 shrink-0 bg-[#0e5146] dark:bg-[#166e5e] text-white text-xs font-semibold flex items-center justify-center"
-                      >
-                        {user?.name?.charAt(0)?.toUpperCase() || 'L'}
-                      </div>
-                    )}
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6] truncate">
-                        {user?.name}
-                      </p>
-                      <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1]">
-                        Compartí tu lectura sin adelantar giros clave
-                      </p>
-                    </div>
-                  </div>
-
-                  <textarea
-                    ref={commentAreaRef}
-                    id="comment-area"
-                    value={newComment}
-                    onChange={(e) => setNewComment(e.target.value)}
-                    maxLength={500}
-                    rows={3}
-                    placeholder="¿Qué te dejó este libro?"
-                    className="w-full bg-transparent text-[15px] leading-relaxed text-[#18332f] dark:text-[#f0ede6] placeholder:text-[#5d726c]/70 dark:placeholder:text-[#a6b7b1]/60 border-0 focus:ring-0 focus:outline-none resize-none py-1.5"
-                  />
-
-                  <div className="mt-3 pt-3 border-t border-[#18332f]/[0.07] dark:border-white/[0.07] flex items-center justify-between gap-3">
-                    <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
-                      {newComment.length} / 500
-                    </span>
-
-                    <Motion.button
-                      type="submit"
-                      disabled={!newComment.trim() || submittingComment}
-                      whileTap={!newComment.trim() || submittingComment ? undefined : pressTap}
-                      transition={pressTransition}
-                      className="inline-flex items-center gap-2 ps-4 pe-4.5 py-2 rounded-xl bg-[#0e5146] hover:bg-[#146c5c] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-xs sm:text-sm font-semibold transition-colors duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                <form onSubmit={handleCommentSubmit} className="flex items-start gap-3.5">
+                  {user?.profile_img ? (
+                    <img
+                      src={user.profile_img}
+                      alt={user.name}
+                      style={{ borderRadius: '9999px' }}
+                      className="w-9 h-9 mt-0.5 object-cover shrink-0 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+                    />
+                  ) : (
+                    <div
+                      style={{ borderRadius: '9999px' }}
+                      className="w-9 h-9 mt-0.5 shrink-0 bg-[#18332f] dark:bg-[#166e5e] text-white text-xs font-semibold flex items-center justify-center"
                     >
-                      <Send size={14} strokeWidth={1.9} absoluteStrokeWidth />
-                      <span>{submittingComment ? 'Publicando...' : 'Publicar reseña'}</span>
-                    </Motion.button>
+                      {user?.name?.charAt(0)?.toUpperCase() || 'L'}
+                    </div>
+                  )}
+
+                  <div className="flex-1 min-w-0">
+                    <textarea
+                      ref={commentAreaRef}
+                      id="comment-area"
+                      value={newComment}
+                      onChange={(e) => setNewComment(e.target.value)}
+                      maxLength={500}
+                      rows={2}
+                      placeholder="Compartí tu opinión sobre este libro..."
+                      className="w-full bg-transparent text-sm sm:text-[15px] leading-relaxed text-[#18332f] dark:text-[#f0ede6] placeholder:text-[#5d726c]/75 dark:placeholder:text-[#a6b7b1]/60 border-0 border-b border-[#18332f]/[0.14] dark:border-white/[0.14] focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-0 focus:outline-none resize-none pb-2 transition-colors duration-150"
+                    />
+
+                    <div className="mt-2.5 flex items-center justify-between gap-3">
+                      <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+                        {newComment.length} / 500
+                      </span>
+
+                      <Motion.button
+                        type="submit"
+                        disabled={!newComment.trim() || submittingComment}
+                        whileTap={!newComment.trim() || submittingComment ? undefined : pressTap}
+                        transition={pressTransition}
+                        style={{ borderRadius: '9999px' }}
+                        className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-xs font-medium transition-colors duration-150 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                      >
+                        <Send size={12} strokeWidth={1.9} absoluteStrokeWidth />
+                        <span>{submittingComment ? 'Publicando...' : 'Publicar'}</span>
+                      </Motion.button>
+                    </div>
                   </div>
                 </form>
               )}
 
-              {/* Empty Reviews State */}
+              {/* Open Reviews List */}
               {comments.length === 0 ? (
-                <div className="bg-white/70 dark:bg-[#131f1c] border border-[#18332f]/[0.08] dark:border-white/[0.08] rounded-2xl py-12 px-6 text-center space-y-2">
-                  <div
-                    style={{ borderRadius: '9999px' }}
-                    className="w-11 h-11 mx-auto bg-[#18332f]/[0.05] dark:bg-white/[0.06] flex items-center justify-center text-[#5d726c] dark:text-[#a6b7b1]"
-                  >
-                    <MessageSquare size={20} strokeWidth={1.6} absoluteStrokeWidth />
-                  </div>
-                  <p className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6]">
-                    Todavía no hay reseñas para este libro
-                  </p>
-                  <p className="text-xs sm:text-sm text-[#4a615b] dark:text-[#a6b7b1] max-w-sm mx-auto">
-                    {isAuthenticated
-                      ? 'Sé el primero en compartir qué te pareció para orientar a otros lectores.'
-                      : 'Iniciá sesión para inaugurar las reseñas de esta lectura.'}
-                  </p>
-                </div>
+                <p className="text-sm italic text-[#5d726c] dark:text-[#a6b7b1] py-2">
+                  {isAuthenticated
+                    ? 'Todavía no hay reseñas. Sé el primero en contar qué te pareció.'
+                    : 'Todavía no hay reseñas para este libro.'}
+                </p>
               ) : (
-                <div className="space-y-4">
+                <div className="divide-y divide-[#18332f]/[0.08] dark:divide-white/[0.08]">
                   {comments.map((comment) => {
                     const isLiked = likedComments.has(comment.id)
                     const isOwner = isAuthenticated && user?.name === comment.name
@@ -1241,16 +1270,12 @@ function BookDetailContent() {
                     const isConfirmingDelete = confirmDeleteId === comment.id
 
                     return (
-                      <article
-                        key={comment.id}
-                        className="bg-white dark:bg-[#131f1c] border border-[#18332f]/[0.08] dark:border-white/[0.08] rounded-2xl p-4 sm:p-6 shadow-[0_1px_2px_rgba(24,51,47,0.03)] dark:shadow-none"
-                      >
-                        <div className="flex gap-3.5 sm:gap-4">
-                          {/* Reviewer Avatar */}
+                      <article key={comment.id} className="py-6 first:pt-1 last:pb-0">
+                        <div className="flex items-start gap-3.5">
                           <Link
                             to={`/user/${comment.user_id}`}
                             style={{ borderRadius: '9999px' }}
-                            className="w-10 h-10 shrink-0 overflow-hidden bg-[#0e5146] dark:bg-[#166e5e] text-white text-sm font-semibold flex items-center justify-center outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                            className="w-10 h-10 mt-0.5 shrink-0 overflow-hidden bg-[#18332f] dark:bg-[#166e5e] text-white text-xs font-semibold flex items-center justify-center outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
                           >
                             {comment.profile_img ? (
                               <img
@@ -1264,9 +1289,8 @@ function BookDetailContent() {
                             )}
                           </Link>
 
-                          {/* Reviewer Content */}
                           <div className="flex-1 min-w-0">
-                            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+                            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                               <Link
                                 to={`/user/${comment.user_id}`}
                                 className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6] hover:text-[#0e5146] dark:hover:text-[#edbd79] transition-colors duration-150"
@@ -1278,13 +1302,12 @@ function BookDetailContent() {
                               </time>
                             </div>
 
-                            <p className="text-[14.5px] sm:text-[15px] leading-[1.68] text-[#354c46] dark:text-[#c7d3ce] max-w-[64ch] break-words">
+                            <p className="mt-1.5 text-[14.5px] sm:text-[15px] italic leading-[1.7] text-[#3e544e] dark:text-[#c2cfc9] break-words">
                               {comment.content}
                             </p>
 
-                            {/* Review Actions Row */}
-                            <div className="mt-4 flex flex-wrap items-center gap-4">
-                              {/* Like Button */}
+                            {/* Subtle Actions */}
+                            <div className="mt-3 flex flex-wrap items-center gap-4">
                               <Motion.button
                                 type="button"
                                 onClick={() => handleLike(comment.id)}
@@ -1292,13 +1315,13 @@ function BookDetailContent() {
                                 aria-label={isLiked ? 'Quitar me gusta' : 'Dar me gusta'}
                                 whileTap={pressTap}
                                 transition={pressTransition}
-                                className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded ${
+                                className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded ${
                                   isLiked
                                     ? 'text-[#0e5146] dark:text-[#edbd79]'
                                     : 'text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6]'
                                 }`}
                               >
-                                <span className="relative inline-flex items-center justify-center w-4 h-4">
+                                <span className="relative inline-flex items-center justify-center w-3.5 h-3.5">
                                   <AnimatePresence mode="popLayout" initial={false}>
                                     <Motion.span
                                       key={isLiked ? 'liked' : 'unliked'}
@@ -1322,8 +1345,8 @@ function BookDetailContent() {
                                       }}
                                     >
                                       <Heart
-                                        size={15}
-                                        strokeWidth={1.9}
+                                        size={14}
+                                        strokeWidth={1.85}
                                         absoluteStrokeWidth
                                         className={isLiked ? 'fill-current' : ''}
                                       />
@@ -1333,18 +1356,17 @@ function BookDetailContent() {
                                 <span className="tabular-nums">{comment.likes || 0}</span>
                               </Motion.button>
 
-                              {/* Replies Disclosure Toggle */}
                               <button
                                 type="button"
                                 onClick={() => handleToggleReplies(comment.id)}
                                 aria-expanded={repliesOpen}
-                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded"
+                                className="inline-flex items-center gap-1 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded"
                               >
-                                <MessageSquare size={14} strokeWidth={1.85} absoluteStrokeWidth />
-                                <span>{repliesOpen ? 'Ocultar respuestas' : 'Respuestas'}</span>
+                                <MessageSquare size={13} strokeWidth={1.8} absoluteStrokeWidth />
+                                <span>{repliesOpen ? 'Ocultar' : 'Respuestas'}</span>
                                 <ChevronDown
-                                  size={14}
-                                  strokeWidth={2}
+                                  size={13}
+                                  strokeWidth={1.9}
                                   absoluteStrokeWidth
                                   className={`transition-transform duration-350 ease-[cubic-bezier(0.215,0.61,0.355,1)] ${
                                     repliesOpen ? 'rotate-180' : ''
@@ -1352,7 +1374,6 @@ function BookDetailContent() {
                                 />
                               </button>
 
-                              {/* Delete with inline confirmation */}
                               {isOwner && (
                                 <div className="ms-auto flex items-center gap-2">
                                   {isConfirmingDelete ? (
@@ -1360,14 +1381,14 @@ function BookDetailContent() {
                                       <button
                                         type="button"
                                         onClick={() => handleDeleteComment(comment.id)}
-                                        className="px-2.5 py-1 rounded-lg bg-[#ba1a1a] hover:bg-[#93000a] text-white text-xs font-semibold transition-colors duration-150 cursor-pointer"
+                                        className="text-xs font-semibold text-[#ba1a1a] dark:text-[#ff8a80] hover:underline cursor-pointer"
                                       >
-                                        Eliminar
+                                        Confirmar
                                       </button>
                                       <button
                                         type="button"
                                         onClick={() => setConfirmDeleteId(null)}
-                                        className="px-2 py-1 rounded-lg text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6] cursor-pointer"
+                                        className="text-xs text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6] cursor-pointer"
                                       >
                                         Cancelar
                                       </button>
@@ -1377,16 +1398,16 @@ function BookDetailContent() {
                                       type="button"
                                       onClick={() => setConfirmDeleteId(comment.id)}
                                       aria-label="Eliminar reseña"
-                                      className="p-1.5 rounded-lg text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#ba1a1a] dark:hover:text-[#ff8a80] hover:bg-[#ba1a1a]/[0.07] dark:hover:bg-[#ff8a80]/10 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ba1a1a]"
+                                      className="p-1 rounded text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#ba1a1a] dark:hover:text-[#ff8a80] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ba1a1a]"
                                     >
-                                      <Trash2 size={15} strokeWidth={1.8} absoluteStrokeWidth />
+                                      <Trash2 size={14} strokeWidth={1.75} absoluteStrokeWidth />
                                     </button>
                                   )}
                                 </div>
                               )}
                             </div>
 
-                            {/* Animated Replies Disclosure (Animate UI disclosure recipe) */}
+                            {/* Animated Replies Disclosure */}
                             <AnimatePresence initial={false}>
                               {repliesOpen && (
                                 <Motion.div
@@ -1409,7 +1430,7 @@ function BookDetailContent() {
                                   transition={disclosureTransition}
                                   style={{ overflow: 'hidden' }}
                                 >
-                                  <div className="mt-4 pt-4 pl-4 border-l-2 border-[#18332f]/[0.1] dark:border-white/[0.1] space-y-3.5">
+                                  <div className="mt-4 pl-4 border-l border-[#18332f]/[0.12] dark:border-white/[0.12] space-y-3.5">
                                     {loadingReplies[comment.id] ? (
                                       <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1]">
                                         Cargando respuestas...
@@ -1418,11 +1439,11 @@ function BookDetailContent() {
                                       replies.map((reply) => {
                                         const replyLiked = likedComments.has(reply.id)
                                         return (
-                                          <div key={reply.id} className="flex gap-3">
+                                          <div key={reply.id} className="flex items-start gap-2.5">
                                             <Link
                                               to={`/user/${reply.user_id}`}
                                               style={{ borderRadius: '9999px' }}
-                                              className="w-7 h-7 shrink-0 overflow-hidden bg-[#f7e4cd] dark:bg-[#293e38] text-[#7a4d16] dark:text-[#edbd79] text-xs font-semibold flex items-center justify-center outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+                                              className="w-6 h-6 mt-0.5 shrink-0 overflow-hidden bg-[#f5f3ed] dark:bg-[#192824] text-[#18332f] dark:text-[#edbd79] text-[11px] font-semibold flex items-center justify-center outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                                             >
                                               {reply.profile_img ? (
                                                 <img
@@ -1447,22 +1468,22 @@ function BookDetailContent() {
                                                   {formatShortDate(reply.create_at)}
                                                 </time>
                                               </div>
-                                              <p className="mt-0.5 text-sm text-[#354c46] dark:text-[#c7d3ce] leading-relaxed break-words">
+                                              <p className="mt-0.5 text-[13px] text-[#4a615b] dark:text-[#b7c5bf] leading-relaxed break-words">
                                                 {reply.content}
                                               </p>
                                               <button
                                                 type="button"
                                                 onClick={() => handleLike(reply.id)}
                                                 aria-pressed={replyLiked}
-                                                className={`mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold transition-colors duration-150 cursor-pointer ${
+                                                className={`mt-1 inline-flex items-center gap-1 text-[11px] font-medium transition-colors duration-150 cursor-pointer ${
                                                   replyLiked
                                                     ? 'text-[#0e5146] dark:text-[#edbd79]'
                                                     : 'text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6]'
                                                 }`}
                                               >
                                                 <Heart
-                                                  size={13}
-                                                  strokeWidth={1.9}
+                                                  size={12}
+                                                  strokeWidth={1.85}
                                                   absoluteStrokeWidth
                                                   className={replyLiked ? 'fill-current' : ''}
                                                 />
@@ -1475,19 +1496,18 @@ function BookDetailContent() {
                                         )
                                       })
                                     ) : (
-                                      <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1]">
-                                        Todavía no hay respuestas en este hilo.
+                                      <p className="text-xs italic text-[#5d726c] dark:text-[#a6b7b1]">
+                                        Todavía no hay respuestas.
                                       </p>
                                     )}
 
-                                    {/* Inline Reply Form */}
                                     {isAuthenticated && (
                                       <form
                                         onSubmit={(e) => handleReplySubmit(e, comment.id)}
                                         className="flex items-center gap-2 pt-1"
                                       >
                                         <CornerDownRight
-                                          size={14}
+                                          size={13}
                                           strokeWidth={1.75}
                                           absoluteStrokeWidth
                                           className="text-[#5d726c] dark:text-[#a6b7b1] shrink-0"
@@ -1504,7 +1524,7 @@ function BookDetailContent() {
                                             }))
                                           }
                                           placeholder={`Responder a ${comment.name}...`}
-                                          className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#f8f7f2] dark:bg-[#192824] border border-[#18332f]/[0.1] dark:border-white/[0.1] text-xs sm:text-sm text-[#18332f] dark:text-[#f0ede6] placeholder:text-[#5d726c]/70 dark:placeholder:text-[#a6b7b1]/60 focus:outline-none focus:border-[#0e5146] dark:focus:border-[#edbd79]"
+                                          className="flex-1 min-w-0 py-1.5 bg-transparent border-0 border-b border-[#18332f]/[0.14] dark:border-white/[0.14] focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:outline-none text-xs text-[#18332f] dark:text-[#f0ede6] placeholder:text-[#5d726c]/70 dark:placeholder:text-[#a6b7b1]/60"
                                         />
                                         <Motion.button
                                           type="submit"
@@ -1519,7 +1539,7 @@ function BookDetailContent() {
                                               : pressTap
                                           }
                                           transition={pressTransition}
-                                          className="px-3 py-2 rounded-xl bg-[#0e5146] hover:bg-[#146c5c] dark:bg-[#166e5e] text-white text-xs font-semibold transition-colors duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                                          className="text-xs font-semibold text-[#0e5146] dark:text-[#edbd79] hover:underline cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                                         >
                                           Responder
                                         </Motion.button>
@@ -1536,8 +1556,8 @@ function BookDetailContent() {
                   })}
                 </div>
               )}
-            </section>
-          </div>
+            </div>
+          </section>
         </div>
       </div>
 
@@ -1556,7 +1576,7 @@ function BookDetailContent() {
         )}
       </AnimatePresence>
 
-      {/* Live Region Toast (Animate UI toast recipe + A17 accessible status) */}
+      {/* Live Region Toast */}
       <div
         role="status"
         aria-live="polite"
@@ -1587,7 +1607,7 @@ function BookDetailContent() {
                 transition: dismissTransition,
               }}
               style={{ borderRadius: '9999px' }}
-              className={`px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-[0_14px_36px_-10px_rgba(12,20,18,0.35)] border ${
+              className={`px-4 py-2.5 text-xs sm:text-sm font-medium shadow-[0_14px_36px_-10px_rgba(12,20,18,0.35)] border ${
                 toast.tone === 'error'
                   ? 'bg-[#ba1a1a] text-white border-[#ba1a1a]'
                   : 'bg-[#18332f] dark:bg-[#f0ede6] text-[#f8f7f2] dark:text-[#0c1412] border-white/10 dark:border-black/10'
@@ -1664,17 +1684,12 @@ function StatusModal({ currentStatus, onClose, onSelect, onRemove }) {
         className="w-full max-w-sm bg-white dark:bg-[#131f1c] border border-[#18332f]/[0.1] dark:border-white/[0.1] rounded-[20px] shadow-[0_24px_64px_-16px_rgba(12,20,18,0.38)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.8)] overflow-hidden overscroll-contain"
       >
         <div className="px-5 py-4 border-b border-[#18332f]/[0.08] dark:border-white/[0.08] flex items-center justify-between gap-3">
-          <div>
-            <h3
-              id="status-modal-title"
-              className="font-hero-display text-xl font-semibold text-[#18332f] dark:text-[#f0ede6]"
-            >
-              Estado de lectura
-            </h3>
-            <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1] mt-0.5">
-              Elegí en qué estante guardar este libro
-            </p>
-          </div>
+          <h3
+            id="status-modal-title"
+            className="font-hero-display text-xl font-semibold text-[#18332f] dark:text-[#f0ede6]"
+          >
+            Estado de lectura
+          </h3>
 
           <button
             ref={closeBtnRef}
@@ -1687,7 +1702,6 @@ function StatusModal({ currentStatus, onClose, onSelect, onRemove }) {
           </button>
         </div>
 
-        {/* Concentric padding (p-2) + inner rounded-xl inside outer rounded-[20px] */}
         <div className="p-2 space-y-1">
           {STATUS_OPTIONS.map((option) => {
             const Icon = option.icon
@@ -1699,26 +1713,21 @@ function StatusModal({ currentStatus, onClose, onSelect, onRemove }) {
                 onClick={() => onSelect(option.id)}
                 whileTap={reduce ? undefined : { transform: `scale(${scale.choice})` }}
                 transition={pressTransition}
-                className={`w-full flex items-center gap-3.5 p-3 rounded-xl border text-left transition-[background-color,border-color] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] ${
+                className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl border text-left transition-[background-color,border-color] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] ${
                   isSelected
                     ? 'bg-[#f2f5f0] dark:bg-[#192824] border-[#0e5146]/30 dark:border-[#edbd79]/35'
                     : 'border-transparent hover:bg-[#f8f7f2] dark:hover:bg-white/[0.04]'
                 }`}
               >
                 <div
-                  className={`w-10 h-10 rounded-xl shrink-0 flex items-center justify-center ${option.accentClass}`}
+                  className={`w-9 h-9 rounded-xl shrink-0 flex items-center justify-center ${option.accentClass}`}
                 >
-                  <Icon size={18} strokeWidth={1.85} absoluteStrokeWidth />
+                  <Icon size={17} strokeWidth={1.85} absoluteStrokeWidth />
                 </div>
 
-                <div className="flex-1 min-w-0">
-                  <span className="block text-sm font-semibold text-[#18332f] dark:text-[#f0ede6]">
-                    {option.label}
-                  </span>
-                  <span className="block text-xs text-[#5d726c] dark:text-[#a6b7b1] truncate">
-                    {option.description}
-                  </span>
-                </div>
+                <span className="flex-1 min-w-0 text-sm font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                  {option.label}
+                </span>
 
                 {isSelected && (
                   <span className="text-[#0e5146] dark:text-[#edbd79] shrink-0">
