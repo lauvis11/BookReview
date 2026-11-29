@@ -39,7 +39,7 @@ export default function UserProfile() {
       <span className="material-symbols-outlined text-6xl text-outline-variant block mb-4">link_off</span>
       <p className="font-headline text-2xl text-on-surface-variant mb-2">Enlace inválido</p>
       <p className="font-body text-outline mb-6">El perfil de este usuario no está disponible.</p>
-      <Link to="/" className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-label text-xs uppercase tracking-widest rounded shadow-lg hover:bg-primary-container transition-all">
+      <Link to="/" className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white dark:text-[#161618] font-label text-xs uppercase tracking-widest rounded shadow-lg hover:bg-primary-container transition-all">
         <span className="material-symbols-outlined text-sm">arrow_back</span>
         Volver al inicio
       </Link>
@@ -188,8 +188,8 @@ export default function UserProfile() {
       activities.push({
         type: 'reading',
         icon: 'auto_stories',
-        color: 'text-primary dark:text-[#d6e8b5]',
-        bgColor: 'bg-primary-fixed',
+        color: 'text-primary dark:text-[#edbd79]',
+        bgColor: 'bg-primary-fixed dark:bg-[#0e5146]',
         message: 'Está leyendo',
         book: book.title,
         bookId: book.id
@@ -214,8 +214,8 @@ export default function UserProfile() {
       activities.push({
         type: 'completed',
         icon: 'check_circle',
-        color: 'text-primary-container dark:text-[#d6e8b5]',
-        bgColor: 'bg-primary-fixed/80',
+        color: 'text-primary-container dark:text-[#edbd79]',
+        bgColor: 'bg-primary-fixed/80 dark:bg-[#0e5146]',
         message: 'Completó',
         book: book.title,
         bookId: book.id
@@ -283,7 +283,7 @@ export default function UserProfile() {
       <span className="material-symbols-outlined text-6xl text-outline-variant block mb-4">person_off</span>
       <p className="font-headline text-2xl text-on-surface-variant mb-2">Usuario no encontrado</p>
       <p className="font-body text-outline mb-6">Este perfil no existe o no está disponible.</p>
-      <Link to="/" className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-label text-xs uppercase tracking-widest rounded shadow-lg hover:bg-primary-container transition-all">
+      <Link to="/" className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white dark:text-[#161618] font-label text-xs uppercase tracking-widest rounded shadow-lg hover:bg-primary-container transition-all">
         <span className="material-symbols-outlined text-sm">arrow_back</span>
         Volver al inicio
       </Link>
@@ -305,7 +305,7 @@ export default function UserProfile() {
               {profile.profile_img ? (
                 <img alt={profile.name} className="w-full h-full object-cover bg-surface-container-high" src={profile.profile_img} />
               ) : (
-                <div className="w-full h-full bg-primary flex items-center justify-center text-secondary-light font-headline text-4xl md:text-6xl font-black">
+                <div className="w-full h-full bg-primary dark:bg-[#0e5146] flex items-center justify-center text-secondary-light dark:text-[#edbd79] font-headline text-4xl md:text-6xl font-black">
                   {profile.name?.charAt(0)?.toUpperCase()}
                 </div>
               )}
@@ -316,7 +316,7 @@ export default function UserProfile() {
           <div className="flex-1 text-center md:text-left">
             <div className="mb-3 md:mb-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
-                <h1 className="text-3xl md:text-4xl lg:text-5xl font-headline font-black text-primary dark:text-[#e8e3d6] tracking-tight leading-none">
+                <h1 className="text-3xl md:text-4xl lg:text-5xl font-headline font-black text-primary dark:text-[#f3f2ee] tracking-tight leading-none">
                   {profile.name}
                 </h1>
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mt-3">
@@ -369,15 +369,15 @@ export default function UserProfile() {
           {/* Modal Content */}
           <div className="relative bg-surface-container-lowest dark:border dark:border-outline-variant rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             {/* Header */}
-            <div className="bg-primary px-6 py-4 flex items-center justify-between">
+            <div className="bg-primary dark:bg-[#1b1b1f] dark:border-b dark:border-white/[0.08] px-6 py-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-secondary-light">manage_accounts</span>
+                <span className="material-symbols-outlined text-secondary-light dark:text-[#edbd79]">manage_accounts</span>
                 <div>
-                  <h3 className="font-headline text-xl font-bold text-white">
+                  <h3 className="font-headline text-xl font-bold text-white dark:text-[#f3f2ee]">
                     {requireProfileName ? 'Completá tu perfil' : 'Editar Perfil'}
                   </h3>
                   {requireProfileName && (
-                    <p className="font-body text-xs text-forest-muted">
+                    <p className="font-body text-xs text-forest-muted dark:text-[#a1a1aa]">
                       Elegí tu nombre de perfil para empezar a usar BookReview.
                     </p>
                   )}
@@ -386,7 +386,7 @@ export default function UserProfile() {
               {!requireProfileName && (
                 <button 
                   onClick={() => setEditing(false)}
-                  className="text-forest-muted hover:text-white transition-colors cursor-pointer"
+                  className="text-forest-muted dark:text-[#a1a1aa] hover:text-white dark:hover:text-[#edbd79] transition-colors cursor-pointer"
                 >
                   <span className="material-symbols-outlined">close</span>
                 </button>
@@ -445,7 +445,7 @@ export default function UserProfile() {
                       <img src={avatar} alt={`Avatar ${index + 1}`} className="w-full h-full rounded-full object-cover bg-surface-container-high" />
                       {profileImg === avatar && (
                         <div className="absolute -bottom-1 -right-1 bg-primary w-5 h-5 rounded-full flex items-center justify-center shadow-sm">
-                          <span className="material-symbols-outlined text-secondary-light text-[12px] font-bold">check</span>
+                          <span className="material-symbols-outlined text-secondary-light dark:text-[#161618] text-[12px] font-bold">check</span>
                         </div>
                       )}
                     </button>
@@ -528,8 +528,8 @@ export default function UserProfile() {
         <section className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           {/* Top Genres */}
           <div className="bg-white dark:bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/30 dark:border-outline-variant">
-            <h3 className="font-headline text-lg font-bold text-primary dark:text-[#e8e3d6] mb-6 flex items-center gap-2">
-              <span className="material-symbols-outlined text-secondary-dark">category</span>
+            <h3 className="font-headline text-lg font-bold text-primary dark:text-[#f3f2ee] mb-6 flex items-center gap-2">
+              <span className="material-symbols-outlined text-secondary-dark dark:text-[#edbd79]">category</span>
               Géneros Favoritos
             </h3>
             
@@ -538,12 +538,12 @@ export default function UserProfile() {
                 {topGenres.map((genre) => (
                   <div key={genre.name} className="space-y-1">
                     <div className="flex justify-between items-center">
-                      <span className="font-body text-sm text-primary dark:text-[#e8e3d6] font-medium">{genre.name}</span>
+                      <span className="font-body text-sm text-primary dark:text-[#f3f2ee] font-medium">{genre.name}</span>
                       <span className="font-label text-[10px] text-outline">{genre.count} libros</span>
                     </div>
                     <div className="h-2 w-full bg-surface-container-low dark:bg-surface-container rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-primary dark:bg-secondary rounded-full transition-all duration-500"
+                        className="h-full bg-primary dark:bg-[#0e5146] rounded-full transition-all duration-500"
                         style={{ width: `${genre.percentage}%` }}
                       />
                     </div>
@@ -559,8 +559,8 @@ export default function UserProfile() {
 
           {/* Activity Feed */}
           <div className="bg-white dark:bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/30 dark:border-outline-variant">
-            <h3 className="font-headline text-lg font-bold text-primary dark:text-[#e8e3d6] mb-6 flex items-center gap-2">
-              <span className="material-symbols-outlined text-secondary-dark">timeline</span>
+            <h3 className="font-headline text-lg font-bold text-primary dark:text-[#f3f2ee] mb-6 flex items-center gap-2">
+              <span className="material-symbols-outlined text-secondary-dark dark:text-[#edbd79]">timeline</span>
               Actividad Reciente
             </h3>
             
@@ -578,7 +578,7 @@ export default function UserProfile() {
                     <div className="flex-1 min-w-0">
                       <p className="font-body text-sm text-on-surface-variant">
                         <span className="text-outline">{activity.message}</span>{' '}
-                        <span className="font-medium text-primary dark:text-[#e8e3d6] group-hover:text-secondary-dark transition-colors truncate block">
+                        <span className="font-medium text-primary dark:text-[#f3f2ee] group-hover:text-secondary-dark transition-colors truncate block">
                           "{activity.book}"
                         </span>
                       </p>
@@ -606,14 +606,14 @@ export default function UserProfile() {
                 onClick={() => { setActiveTab(tab.id); setCurrentPage(1); }}
                 className={`flex items-center gap-2 px-5 py-3 rounded-full font-label text-xs uppercase tracking-wider whitespace-nowrap transition-all duration-300 cursor-pointer ${
                   activeTab === tab.id
-                    ? 'bg-primary text-white shadow-lg'
-                    : 'bg-white dark:bg-surface-container-low text-on-surface-variant hover:bg-primary-fixed/60 dark:hover:bg-surface-container hover:text-primary dark:hover:text-[#e8e3d6] dark:border dark:border-outline-variant/70'
+                    ? 'bg-primary text-white dark:text-[#161618] shadow-lg'
+                    : 'bg-white dark:bg-surface-container-low text-on-surface-variant hover:bg-primary-fixed/60 dark:hover:bg-surface-container hover:text-primary dark:hover:text-[#f3f2ee] dark:border dark:border-outline-variant/70'
                 }`}
               >
                 <span className="material-symbols-outlined text-sm">{tab.icon}</span>
                 <span>{tab.label}</span>
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                  activeTab === tab.id ? 'bg-secondary text-on-secondary' : 'bg-surface-container-low dark:bg-surface-container-high'
+                  activeTab === tab.id ? 'bg-secondary text-on-secondary dark:bg-[#161618]/18 dark:text-[#161618]' : 'bg-surface-container-low dark:bg-surface-container-high'
                 }`}>
                   {tab.count}
                 </span>
@@ -640,7 +640,7 @@ export default function UserProfile() {
                         </div>
                       )}
                     </div>
-                    <h4 className="font-headline font-bold text-sm text-primary dark:text-[#e8e3d6] group-hover:text-secondary-dark line-clamp-2 transition-colors">
+                    <h4 className="font-headline font-bold text-sm text-primary dark:text-[#f3f2ee] group-hover:text-secondary-dark line-clamp-2 transition-colors">
                       {book.title}
                     </h4>
                     <p className="font-body text-xs text-outline mt-1 truncate">
@@ -656,7 +656,7 @@ export default function UserProfile() {
                   <button 
                     onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
-                    className="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-primary dark:text-[#e8e3d6] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-surface-container-low transition-colors cursor-pointer"
+                    className="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-primary dark:text-[#f3f2ee] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-surface-container-low transition-colors cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-sm">chevron_left</span>
                   </button>
@@ -668,7 +668,7 @@ export default function UserProfile() {
                         onClick={() => setCurrentPage(i + 1)}
                         className={`w-8 h-8 rounded-full font-label text-xs font-bold transition-colors cursor-pointer ${
                           currentPage === i + 1 
-                            ? 'bg-primary text-white' 
+                            ? 'bg-primary text-white dark:text-[#161618]' 
                             : 'text-outline hover:bg-surface-container-low'
                         }`}
                       >
@@ -680,7 +680,7 @@ export default function UserProfile() {
                   <button 
                     onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
-                    className="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-primary dark:text-[#e8e3d6] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-surface-container-low transition-colors cursor-pointer"
+                    className="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-primary dark:text-[#f3f2ee] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-surface-container-low transition-colors cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-sm">chevron_right</span>
                   </button>
@@ -712,7 +712,7 @@ export default function UserProfile() {
               {isOwn && (
                 <Link 
                   to="/catalog" 
-                  className="inline-flex items-center gap-2 mt-4 text-primary dark:text-[#d6e8b5] font-label text-xs uppercase tracking-wider font-bold hover:text-secondary-dark transition-colors"
+                  className="inline-flex items-center gap-2 mt-4 text-primary dark:text-[#edbd79] font-label text-xs uppercase tracking-wider font-bold hover:text-secondary-dark dark:hover:text-[#f3cc90] transition-colors"
                 >
                   <span className="material-symbols-outlined text-sm">explore</span>
                   Explorar catálogo

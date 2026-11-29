@@ -140,11 +140,11 @@ export default function MonthlyStatsSection({
         <div>
           <h2
             id="monthly-stats-heading"
-            className="font-hero-display text-[24px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#152e29] dark:text-[#f0ede6] leading-tight capitalize"
+            className="font-hero-display text-[24px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#152e29] dark:text-[#f3f2ee] leading-tight capitalize"
           >
             {stats.monthLabel}
           </h2>
-          <p className="mt-0.5 font-hero-sans text-[13px] text-[#5c726c] dark:text-[#a6b7b1] leading-snug">
+          <p className="mt-0.5 font-hero-sans text-[13px] text-[#5c726c] dark:text-[#a1a1aa] leading-snug">
             {isCurrentMonth && readingCount > 0
               ? `${formatNumber(readingCount)} ${readingCount === 1 ? 'lectura en curso' : 'lecturas en curso'} · Resumen del período`
               : `Resumen de lectura correspondiente a ${stats.monthLabel}`}
@@ -154,7 +154,7 @@ export default function MonthlyStatsSection({
         {/* Selector mensual concéntrico (12px exterior = 8px interior + 4px padding) */}
         <nav
           aria-label="Selector de mes"
-          className="inline-flex items-center self-start sm:self-auto gap-1 rounded-[12px] bg-white dark:bg-[#131f1c] border border-black/[0.08] dark:border-white/[0.08] p-1 shadow-[0_1px_2px_rgba(16,42,36,0.04)] dark:shadow-none"
+          className="inline-flex items-center self-start sm:self-auto gap-1 rounded-[12px] bg-white dark:bg-[#18181b] border border-black/[0.08] dark:border-white/[0.08] p-1 shadow-[0_1px_2px_rgba(16,42,36,0.04)] dark:shadow-none"
         >
           <button
             type="button"
@@ -165,12 +165,12 @@ export default function MonthlyStatsSection({
                 ? `Mes anterior: ${formatMonthLabel(prevMonth)}`
                 : 'No hay un mes anterior con registros'
             }
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#152e29] dark:text-[#f0ede6] hover:bg-[#f4f2eb] dark:hover:bg-[#192824] disabled:text-[#8fa39d]/45 dark:disabled:text-[#657b75]/45 disabled:hover:bg-transparent disabled:cursor-not-allowed cursor-pointer transition-[background-color,color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#4fb39d]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#152e29] dark:text-[#f3f2ee] hover:bg-[#f4f2eb] dark:hover:bg-[#252529] disabled:text-[#8fa39d]/45 dark:disabled:text-[#71717a]/45 disabled:hover:bg-transparent disabled:cursor-not-allowed cursor-pointer transition-[background-color,color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
           >
             <ChevronLeft size={16} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
           </button>
 
-          <span className="min-w-[136px] sm:min-w-[152px] px-2 text-center font-hero-sans text-[13px] font-semibold text-[#152e29] dark:text-[#f0ede6] tabular-nums select-none capitalize">
+          <span className="min-w-[136px] sm:min-w-[152px] px-2 text-center font-hero-sans text-[13px] font-semibold text-[#152e29] dark:text-[#f3f2ee] tabular-nums select-none capitalize">
             {stats.monthLabel}
           </span>
 
@@ -183,7 +183,7 @@ export default function MonthlyStatsSection({
                 ? `Mes siguiente: ${formatMonthLabel(nextMonth)}`
                 : 'Estás viendo el último mes disponible'
             }
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#152e29] dark:text-[#f0ede6] hover:bg-[#f4f2eb] dark:hover:bg-[#192824] disabled:text-[#8fa39d]/45 dark:disabled:text-[#657b75]/45 disabled:hover:bg-transparent disabled:cursor-not-allowed cursor-pointer transition-[background-color,color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#4fb39d]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#152e29] dark:text-[#f3f2ee] hover:bg-[#f4f2eb] dark:hover:bg-[#252529] disabled:text-[#8fa39d]/45 dark:disabled:text-[#71717a]/45 disabled:hover:bg-transparent disabled:cursor-not-allowed cursor-pointer transition-[background-color,color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
           >
             <ChevronRight size={16} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
           </button>
@@ -191,39 +191,39 @@ export default function MonthlyStatsSection({
       </div>
 
       {/* 4 KPIs mensuales en superficie unificada dividida por hairlines */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-white dark:bg-[#131f1c] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] overflow-hidden shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.06)] dark:shadow-none">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-white dark:bg-[#18181b] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] overflow-hidden shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.06)] dark:shadow-none">
         {/* KPI 1: Libros leídos en el mes */}
         <div className="p-5 flex flex-col justify-between gap-2.5 border-b border-black/[0.06] dark:border-white/[0.07] sm:border-r lg:border-b-0">
-          <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a6b7b1]">
+          <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a1a1aa]">
             Libros completados
           </span>
           <div className="flex items-baseline gap-1.5 tabular-nums">
-            <span className="font-hero-display text-[34px] sm:text-[38px] font-semibold leading-none tracking-[-0.025em] text-[#152e29] dark:text-[#f0ede6]">
+            <span className="font-hero-display text-[34px] sm:text-[38px] font-semibold leading-none tracking-[-0.025em] text-[#152e29] dark:text-[#f3f2ee]">
               {formatNumber(stats.booksCompletedInMonth)}
             </span>
-            <span className="font-hero-sans text-[13px] font-medium text-[#647a74] dark:text-[#869b94]">
+            <span className="font-hero-sans text-[13px] font-medium text-[#647a74] dark:text-[#71717a]">
               {booksUnit}
             </span>
           </div>
-          <p className="font-hero-sans text-[12px] text-[#647a74] dark:text-[#869b94] leading-snug">
+          <p className="font-hero-sans text-[12px] text-[#647a74] dark:text-[#71717a] leading-snug">
             {getBooksSubtitle(stats)}
           </p>
         </div>
 
         {/* KPI 2: Páginas del mes */}
         <div className="p-5 flex flex-col justify-between gap-2.5 border-b border-black/[0.06] dark:border-white/[0.07] lg:border-b-0 lg:border-r">
-          <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a6b7b1]">
+          <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a1a1aa]">
             Páginas leídas
           </span>
           <div className="flex items-baseline gap-1.5 tabular-nums">
-            <span className="font-hero-display text-[34px] sm:text-[38px] font-semibold leading-none tracking-[-0.025em] text-[#152e29] dark:text-[#f0ede6]">
+            <span className="font-hero-display text-[34px] sm:text-[38px] font-semibold leading-none tracking-[-0.025em] text-[#152e29] dark:text-[#f3f2ee]">
               {formatNumber(stats.pagesReadInMonth)}
             </span>
-            <span className="font-hero-sans text-[13px] font-medium text-[#647a74] dark:text-[#869b94]">
+            <span className="font-hero-sans text-[13px] font-medium text-[#647a74] dark:text-[#71717a]">
               págs.
             </span>
           </div>
-          <p className="font-hero-sans text-[12px] text-[#647a74] dark:text-[#869b94] leading-snug tabular-nums">
+          <p className="font-hero-sans text-[12px] text-[#647a74] dark:text-[#71717a] leading-snug tabular-nums">
             {stats.activeDaysInMonth > 0
               ? `Promedio: ${formatNumber(stats.averagePagesPerActiveDay)} págs./día activo`
               : 'Sin registros aún'}
@@ -232,24 +232,24 @@ export default function MonthlyStatsSection({
 
         {/* KPI 3: Tiempo de lectura mensual */}
         <div className="p-5 flex flex-col justify-between gap-2.5 border-b border-black/[0.06] dark:border-white/[0.07] sm:border-b-0 sm:border-r">
-          <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a6b7b1]">
+          <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a1a1aa]">
             Tiempo de lectura
           </span>
           <div className="flex items-baseline flex-wrap gap-x-1.5 gap-y-0.5 tabular-nums">
             {durationParts.hours > 0 ? (
               <>
-                <span className="font-hero-display text-[34px] sm:text-[38px] font-semibold leading-none tracking-[-0.025em] text-[#152e29] dark:text-[#f0ede6]">
+                <span className="font-hero-display text-[34px] sm:text-[38px] font-semibold leading-none tracking-[-0.025em] text-[#152e29] dark:text-[#f3f2ee]">
                   {formatNumber(durationParts.hours)}
                 </span>
-                <span className="font-hero-sans text-[13px] font-medium text-[#647a74] dark:text-[#869b94]">
+                <span className="font-hero-sans text-[13px] font-medium text-[#647a74] dark:text-[#71717a]">
                   h
                 </span>
                 {durationParts.mins > 0 && (
                   <>
-                    <span className="font-hero-display text-[34px] sm:text-[38px] font-semibold leading-none tracking-[-0.025em] text-[#152e29] dark:text-[#f0ede6] ml-0.5">
+                    <span className="font-hero-display text-[34px] sm:text-[38px] font-semibold leading-none tracking-[-0.025em] text-[#152e29] dark:text-[#f3f2ee] ml-0.5">
                       {durationParts.mins}
                     </span>
-                    <span className="font-hero-sans text-[13px] font-medium text-[#647a74] dark:text-[#869b94]">
+                    <span className="font-hero-sans text-[13px] font-medium text-[#647a74] dark:text-[#71717a]">
                       min
                     </span>
                   </>
@@ -257,34 +257,34 @@ export default function MonthlyStatsSection({
               </>
             ) : (
               <>
-                <span className="font-hero-display text-[34px] sm:text-[38px] font-semibold leading-none tracking-[-0.025em] text-[#152e29] dark:text-[#f0ede6]">
+                <span className="font-hero-display text-[34px] sm:text-[38px] font-semibold leading-none tracking-[-0.025em] text-[#152e29] dark:text-[#f3f2ee]">
                   {durationParts.mins}
                 </span>
-                <span className="font-hero-sans text-[13px] font-medium text-[#647a74] dark:text-[#869b94]">
+                <span className="font-hero-sans text-[13px] font-medium text-[#647a74] dark:text-[#71717a]">
                   min
                 </span>
               </>
             )}
           </div>
-          <p className="font-hero-sans text-[12px] text-[#647a74] dark:text-[#869b94] leading-snug tabular-nums">
+          <p className="font-hero-sans text-[12px] text-[#647a74] dark:text-[#71717a] leading-snug tabular-nums">
             {paceSubtitle}
           </p>
         </div>
 
         {/* KPI 4: Mayor racha del mes */}
         <div className="p-5 flex flex-col justify-between gap-2.5">
-          <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a6b7b1]">
+          <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a1a1aa]">
             Mayor racha del mes
           </span>
           <div className="flex items-baseline gap-1.5 tabular-nums">
-            <span className="font-hero-display text-[34px] sm:text-[38px] font-semibold leading-none tracking-[-0.025em] text-[#152e29] dark:text-[#f0ede6]">
+            <span className="font-hero-display text-[34px] sm:text-[38px] font-semibold leading-none tracking-[-0.025em] text-[#152e29] dark:text-[#f3f2ee]">
               {formatNumber(stats.bestStreakInMonth)}
             </span>
-            <span className="font-hero-sans text-[13px] font-medium text-[#647a74] dark:text-[#869b94]">
+            <span className="font-hero-sans text-[13px] font-medium text-[#647a74] dark:text-[#71717a]">
               {streakUnit}
             </span>
           </div>
-          <p className="font-hero-sans text-[12px] text-[#647a74] dark:text-[#869b94] leading-snug tabular-nums">
+          <p className="font-hero-sans text-[12px] text-[#647a74] dark:text-[#71717a] leading-snug tabular-nums">
             {formatNumber(stats.activeDaysInMonth)}{' '}
             {stats.activeDaysInMonth === 1 ? 'día activo' : 'días activos'} en el mes
           </p>
@@ -292,13 +292,13 @@ export default function MonthlyStatsSection({
       </div>
 
       {/* Gráfica de constancia diaria estilo Apple Health / Fitness */}
-      <div className="bg-white dark:bg-[#131f1c] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.06)] dark:shadow-none">
+      <div className="bg-white dark:bg-[#18181b] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.06)] dark:shadow-none">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
-            <h3 className="font-hero-display text-[22px] font-semibold tracking-[-0.015em] text-[#152e29] dark:text-[#f0ede6] leading-tight">
+            <h3 className="font-hero-display text-[22px] font-semibold tracking-[-0.015em] text-[#152e29] dark:text-[#f3f2ee] leading-tight">
               Constancia diaria
             </h3>
-            <p className="mt-0.5 font-hero-sans text-[12.5px] text-[#5c726c] dark:text-[#a6b7b1]">
+            <p className="mt-0.5 font-hero-sans text-[12.5px] text-[#5c726c] dark:text-[#a1a1aa]">
               Páginas registradas por día en {stats.monthLabel}
             </p>
           </div>
@@ -306,7 +306,7 @@ export default function MonthlyStatsSection({
           {/* Readout interactivo del día inspeccionado */}
           <div
             aria-live="polite"
-            className="inline-flex flex-wrap items-center gap-2 rounded-[12px] bg-[#f6f4ee] dark:bg-[#192824] border border-black/[0.05] dark:border-white/[0.06] px-3.5 py-2 font-hero-sans text-[12.5px] tabular-nums"
+            className="inline-flex flex-wrap items-center gap-2 rounded-[12px] bg-[#f6f4ee] dark:bg-[#1e1e22] border border-black/[0.05] dark:border-white/[0.06] px-3.5 py-2 font-hero-sans text-[12.5px] tabular-nums"
           >
             <span
               aria-hidden="true"
@@ -314,24 +314,24 @@ export default function MonthlyStatsSection({
                 inspectedDay && inspectedDay.pages > 0
                   ? peakDay && inspectedDay.date === peakDay.date
                     ? 'bg-[#c9833b] dark:bg-[#edbd79]'
-                    : 'bg-[#0e5146] dark:bg-[#4fb39d]'
-                  : 'bg-[#c5cfc9] dark:bg-[#3a4f49]'
+                    : 'bg-[#0e5146] dark:bg-[#0e5146]'
+                  : 'bg-[#c5cfc9] dark:bg-[#36363c]'
               }`}
               style={{ borderRadius: '9999px' }}
             />
             {inspectedDay ? (
               <>
-                <span className="font-semibold text-[#152e29] dark:text-[#f0ede6]">
+                <span className="font-semibold text-[#152e29] dark:text-[#f3f2ee]">
                   Día {inspectedDay.dayNumber} ({inspectedDay.weekdayLabel}):
                 </span>
                 {inspectedDay.pages > 0 ? (
-                  <span className="text-[#5c726c] dark:text-[#a6b7b1]">
+                  <span className="text-[#5c726c] dark:text-[#a1a1aa]">
                     {formatNumber(inspectedDay.pages)} págs. · ~
                     {formatDurationText(inspectedDay.minutes)} · {inspectedDay.booksTouched}{' '}
                     {inspectedDay.booksTouched === 1 ? 'libro' : 'libros'}
                   </span>
                 ) : (
-                  <span className="text-[#5c726c] dark:text-[#a6b7b1]">Sin lectura registrada</span>
+                  <span className="text-[#5c726c] dark:text-[#a1a1aa]">Sin lectura registrada</span>
                 )}
                 {peakDay && inspectedDay.date === peakDay.date && (
                   <span
@@ -343,7 +343,7 @@ export default function MonthlyStatsSection({
                 )}
               </>
             ) : (
-              <span className="text-[#5c726c] dark:text-[#a6b7b1]">
+              <span className="text-[#5c726c] dark:text-[#a1a1aa]">
                 Sin lectura registrada en {stats.monthLabel}
               </span>
             )}
@@ -356,7 +356,7 @@ export default function MonthlyStatsSection({
             {/* Eje Y */}
             <div
               aria-hidden="true"
-              className="w-8 sm:w-10 shrink-0 flex flex-col justify-between items-end pr-2.5 pt-3 pb-0.5 font-hero-sans text-[11px] text-[#738781] dark:text-[#7f948e] tabular-nums select-none"
+              className="w-8 sm:w-10 shrink-0 flex flex-col justify-between items-end pr-2.5 pt-3 pb-0.5 font-hero-sans text-[11px] text-[#738781] dark:text-[#71717a] tabular-nums select-none"
             >
               <span>{maxPagesInMonth > 0 ? formatNumber(maxPagesInMonth) : '—'}</span>
               {maxPagesInMonth >= 2 ? (
@@ -404,7 +404,7 @@ export default function MonthlyStatsSection({
                         ? `Día ${day.dayNumber} (${day.weekdayLabel}): ${day.pages} páginas, aproximadamente ${formatDurationText(day.minutes)}, ${day.booksTouched} ${day.booksTouched === 1 ? 'libro' : 'libros'}`
                         : `Día ${day.dayNumber} (${day.weekdayLabel}): Sin lectura registrada`
                     }
-                    className={`group relative flex-1 min-w-0 h-full flex flex-col items-center rounded-[6px] px-[0.5px] cursor-pointer transition-[background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#4fb39d] [-webkit-tap-highlight-color:transparent] ${
+                    className={`group relative flex-1 min-w-0 h-full flex flex-col items-center rounded-[6px] px-[0.5px] cursor-pointer transition-[background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] [-webkit-tap-highlight-color:transparent] ${
                       isInspected
                         ? 'bg-[#0e5146]/[0.06] dark:bg-white/[0.06]'
                         : 'hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
@@ -429,10 +429,10 @@ export default function MonthlyStatsSection({
                           day.pages > 0
                             ? isPeak
                               ? 'bg-[#c9833b] dark:bg-[#edbd79]'
-                              : 'bg-[#0e5146] dark:bg-[#4fb39d] group-hover:opacity-100'
+                              : 'bg-[#0e5146] dark:bg-[#0e5146] group-hover:opacity-100'
                             : isInspected
                               ? 'bg-[#c9833b]/55 dark:bg-[#edbd79]/55'
-                              : 'bg-[#e7e4dc] dark:bg-[#223530] group-hover:bg-[#d5d1c6] dark:group-hover:bg-[#2d453f]'
+                              : 'bg-[#e7e4dc] dark:bg-[#252529] group-hover:bg-[#d5d1c6] dark:group-hover:bg-[#323238]'
                         }`}
                         style={{
                           height: day.pages > 0 ? `${heightPct}%` : '4px',
@@ -474,8 +474,8 @@ export default function MonthlyStatsSection({
                               : 'left-1/2 -translate-x-1/2'
                         } ${
                           isToday
-                            ? 'font-semibold text-[#0e5146] dark:text-[#4fb39d]'
-                            : 'text-[#738781] dark:text-[#7f948e]'
+                            ? 'font-semibold text-[#0e5146] dark:text-[#edbd79]'
+                            : 'text-[#738781] dark:text-[#71717a]'
                         }`}
                       >
                         {day.dayNumber}
@@ -489,12 +489,12 @@ export default function MonthlyStatsSection({
         </div>
 
         {/* Pie del gráfico */}
-        <div className="mt-4 pt-3.5 border-t border-black/[0.06] dark:border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] font-hero-sans text-[#647a74] dark:text-[#869b94]">
+        <div className="mt-4 pt-3.5 border-t border-black/[0.06] dark:border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] font-hero-sans text-[#647a74] dark:text-[#71717a]">
           {stats.pagesReadInMonth > 0 ? (
             <>
               <span>Pasá el cursor o tocá cualquier día para inspeccionar tu actividad.</span>
               {peakDay && (
-                <span className="inline-flex items-center gap-1.5 tabular-nums text-[#152e29] dark:text-[#f0ede6] font-medium">
+                <span className="inline-flex items-center gap-1.5 tabular-nums text-[#152e29] dark:text-[#f3f2ee] font-medium">
                   <span
                     aria-hidden="true"
                     className="size-2 bg-[#c9833b] dark:bg-[#edbd79]"
@@ -513,7 +513,7 @@ export default function MonthlyStatsSection({
                 <button
                   type="button"
                   onClick={() => onRequestLogPages?.()}
-                  className="self-start sm:self-auto inline-flex items-center gap-1.5 ps-3 pe-3.5 h-8 rounded-[10px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#166e5e] dark:hover:bg-[#1d8572] text-white font-semibold cursor-pointer transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#4fb39d]"
+                  className="self-start sm:self-auto inline-flex items-center gap-1.5 ps-3 pe-3.5 h-8 rounded-[10px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-semibold cursor-pointer transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                 >
                   <Plus size={14} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
                   <span>Registrar páginas hoy</span>
@@ -525,36 +525,36 @@ export default function MonthlyStatsSection({
       </div>
 
       {/* Desglose de Libros del Mes */}
-      <div className="bg-white dark:bg-[#131f1c] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.06)] dark:shadow-none">
+      <div className="bg-white dark:bg-[#18181b] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.06)] dark:shadow-none">
         <div className="flex items-baseline justify-between gap-3">
           <div>
-            <h3 className="font-hero-display text-[22px] font-semibold tracking-[-0.015em] text-[#152e29] dark:text-[#f0ede6] leading-tight">
+            <h3 className="font-hero-display text-[22px] font-semibold tracking-[-0.015em] text-[#152e29] dark:text-[#f3f2ee] leading-tight">
               Desglose de libros del mes
             </h3>
-            <p className="mt-0.5 font-hero-sans text-[12.5px] text-[#5c726c] dark:text-[#a6b7b1]">
+            <p className="mt-0.5 font-hero-sans text-[12.5px] text-[#5c726c] dark:text-[#a1a1aa]">
               Títulos con avance o cierre registrado durante {stats.monthLabel}
             </p>
           </div>
 
-          <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a6b7b1] tabular-nums shrink-0">
+          <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a1a1aa] tabular-nums shrink-0">
             {formatNumber(stats.monthBooks.length)}{' '}
             {stats.monthBooks.length === 1 ? 'título' : 'títulos'}
           </span>
         </div>
 
         {stats.pagesReadInMonth === 0 && stats.monthBooks.length === 0 ? (
-          <div className="mt-5 rounded-[14px] bg-[#f6f4ee] dark:bg-[#192824] border border-black/[0.05] dark:border-white/[0.06] px-5 py-8 text-center">
+          <div className="mt-5 rounded-[14px] bg-[#f6f4ee] dark:bg-[#1e1e22] border border-black/[0.05] dark:border-white/[0.06] px-5 py-8 text-center">
             <BookOpen
               size={22}
               strokeWidth={1.7}
               absoluteStrokeWidth
               aria-hidden="true"
-              className="mx-auto text-[#0e5146]/70 dark:text-[#4fb39d]/80"
+              className="mx-auto text-[#0e5146]/70 dark:text-[#edbd79]"
             />
-            <p className="mt-3 font-hero-display text-[22px] font-semibold text-[#152e29] dark:text-[#f0ede6]">
+            <p className="mt-3 font-hero-display text-[22px] font-semibold text-[#152e29] dark:text-[#f3f2ee]">
               Sin lecturas registradas en {stats.monthLabel}
             </p>
-            <p className="mt-1.5 max-w-md mx-auto font-hero-sans text-[13.5px] text-[#5c726c] dark:text-[#a6b7b1] leading-relaxed">
+            <p className="mt-1.5 max-w-md mx-auto font-hero-sans text-[13.5px] text-[#5c726c] dark:text-[#a1a1aa] leading-relaxed">
               {isCurrentMonth && readingCount > 0
                 ? `Tenés ${formatNumber(readingCount)} ${readingCount === 1 ? 'libro marcado como leyendo' : 'libros marcados como leyendo'}. Sumá tus páginas de hoy para seguir tu progreso mensual.`
                 : 'Cuando registres páginas leídas, cada libro aparecerá aquí con su avance y tiempo dedicado.'}
@@ -562,14 +562,14 @@ export default function MonthlyStatsSection({
             <button
               type="button"
               onClick={() => onRequestLogPages?.()}
-              className="mt-5 inline-flex items-center justify-center gap-2 h-10 ps-4 pe-4.5 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#166e5e] dark:hover:bg-[#1d8572] text-white font-hero-sans text-[13px] font-semibold cursor-pointer transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#4fb39d]"
+              className="mt-5 inline-flex items-center justify-center gap-2 h-10 ps-4 pe-4.5 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-hero-sans text-[13px] font-semibold cursor-pointer transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
             >
               <Plus size={15} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
               <span>Registrar páginas hoy</span>
             </button>
           </div>
         ) : stats.monthBooks.length === 0 ? (
-          <p className="mt-4 font-hero-sans text-[13.5px] text-[#5c726c] dark:text-[#a6b7b1]">
+          <p className="mt-4 font-hero-sans text-[13.5px] text-[#5c726c] dark:text-[#a1a1aa]">
             Se registraron páginas en {stats.monthLabel}, pero no hay títulos asociados en el desglose.
           </p>
         ) : (
@@ -587,7 +587,7 @@ export default function MonthlyStatsSection({
                     to={bookHref}
                     tabIndex={-1}
                     aria-hidden="true"
-                    className="relative aspect-[2/3] w-11 sm:w-12 shrink-0 overflow-hidden rounded-[6px] bg-[#f0eee6] dark:bg-[#192824] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 focus-visible:outline-none"
+                    className="relative aspect-[2/3] w-11 sm:w-12 shrink-0 overflow-hidden rounded-[6px] bg-[#f0eee6] dark:bg-[#1e1e22] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 focus-visible:outline-none"
                   >
                     {showCover ? (
                       <img
@@ -598,7 +598,7 @@ export default function MonthlyStatsSection({
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <span className="flex h-full w-full items-center justify-center text-[#0e5146]/40 dark:text-[#4fb39d]/40">
+                      <span className="flex h-full w-full items-center justify-center text-[#0e5146]/40 dark:text-[#edbd79]/40">
                         <BookOpen size={16} strokeWidth={1.65} absoluteStrokeWidth aria-hidden="true" />
                       </span>
                     )}
@@ -613,11 +613,11 @@ export default function MonthlyStatsSection({
                       <div className="min-w-0">
                         <Link
                           to={bookHref}
-                          className="font-hero-sans text-[14px] sm:text-[15px] font-semibold text-[#152e29] hover:text-[#0e5146] dark:text-[#f0ede6] dark:hover:text-[#4fb39d] transition-[color] duration-150 ease-out line-clamp-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#4fb39d] rounded-sm"
+                          className="font-hero-sans text-[14px] sm:text-[15px] font-semibold text-[#152e29] hover:text-[#0e5146] dark:text-[#f3f2ee] dark:hover:text-[#edbd79] transition-[color] duration-150 ease-out line-clamp-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] rounded-sm"
                         >
                           {book.title}
                         </Link>
-                        <p className="mt-0.5 font-hero-sans text-[12.5px] text-[#5c726c] dark:text-[#a6b7b1] line-clamp-1">
+                        <p className="mt-0.5 font-hero-sans text-[12.5px] text-[#5c726c] dark:text-[#a1a1aa] line-clamp-1">
                           {book.author || 'Autor desconocido'}
                         </p>
                       </div>
@@ -626,10 +626,10 @@ export default function MonthlyStatsSection({
                         <div className="text-left sm:text-right font-hero-sans text-[12px] tabular-nums">
                           {book.pagesReadInMonth > 0 ? (
                             <>
-                              <p className="font-semibold text-[#0e5146] dark:text-[#4fb39d]">
+                              <p className="font-semibold text-[#0e5146] dark:text-[#edbd79]">
                                 +{formatNumber(book.pagesReadInMonth)} págs. este mes
                               </p>
-                              <p className="text-[#5c726c] dark:text-[#a6b7b1]">
+                              <p className="text-[#5c726c] dark:text-[#a1a1aa]">
                                 ~{formatDurationText(book.minutesInMonth)}
                                 {book.totalPages > 0 && (
                                   <span className="hidden sm:inline">
@@ -641,11 +641,11 @@ export default function MonthlyStatsSection({
                               </p>
                             </>
                           ) : book.completedViaLibraryOnly ? (
-                            <p className="text-[#5c726c] dark:text-[#a6b7b1]">
+                            <p className="text-[#5c726c] dark:text-[#a1a1aa]">
                               Completado en Biblioteca (sin sesiones)
                             </p>
                           ) : (
-                            <p className="text-[#5c726c] dark:text-[#a6b7b1]">
+                            <p className="text-[#5c726c] dark:text-[#a1a1aa]">
                               Completado este mes
                               {book.totalPages > 0 &&
                                 ` · ${formatNumber(book.totalPages)} págs.`}
@@ -655,7 +655,7 @@ export default function MonthlyStatsSection({
 
                         {book.isCompleted ? (
                           <span
-                            className="inline-flex items-center gap-1 px-2.5 py-1 font-hero-sans text-[11.5px] font-semibold whitespace-nowrap shrink-0 bg-[#f7e4cd] dark:bg-[#edbd79]/15 text-[#7a4d16] dark:text-[#edbd79]"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 font-hero-sans text-[11.5px] font-semibold whitespace-nowrap shrink-0 bg-[#f7e4cd] dark:bg-[#0e5146] text-[#7a4d16] dark:text-[#f3f2ee] dark:border-transparent"
                             style={{ borderRadius: '9999px' }}
                           >
                             <Check size={12} strokeWidth={2.25} absoluteStrokeWidth aria-hidden="true" />
@@ -663,7 +663,7 @@ export default function MonthlyStatsSection({
                           </span>
                         ) : (
                           <span
-                            className="inline-flex items-center px-2.5 py-1 font-hero-sans text-[11.5px] font-semibold whitespace-nowrap shrink-0 tabular-nums bg-[#0e5146]/[0.09] dark:bg-[#4fb39d]/[0.14] text-[#0e5146] dark:text-[#4fb39d]"
+                            className="inline-flex items-center px-2.5 py-1 font-hero-sans text-[11.5px] font-semibold whitespace-nowrap shrink-0 tabular-nums bg-[#0e5146]/[0.09] dark:bg-[#edbd79]/[0.14] text-[#0e5146] dark:text-[#edbd79]"
                             style={{ borderRadius: '9999px' }}
                           >
                             {book.percentage}% completado

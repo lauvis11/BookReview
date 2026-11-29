@@ -116,8 +116,8 @@ export default function Auth() {
 
     return (
       <div
-        className={`relative flex items-center justify-center w-full h-full bg-primary p-10 sm:p-12 lg:p-14 overflow-hidden select-none ${
-          isFront ? 'border-r-[3px] border-[#dfd6c5] dark:border-[#213a34]' : 'border-l-[3px] border-[#dfd6c5] dark:border-[#213a34]'
+        className={`relative flex items-center justify-center w-full h-full bg-primary dark:bg-[#1a1a1e] p-10 sm:p-12 lg:p-14 overflow-hidden select-none ${
+          isFront ? 'border-r-[3px] border-[#dfd6c5] dark:border-[#2e2e34]' : 'border-l-[3px] border-[#dfd6c5] dark:border-[#2e2e34]'
         }`}
       >
         {/* Sombreado natural del giro de hoja 3D */}
@@ -353,7 +353,7 @@ export default function Auth() {
                 <li
                   className={`flex items-center gap-2 font-body text-xs transition-colors duration-150 ${
                     isEmailValid
-                      ? 'text-primary dark:text-[#d6e8b5] font-medium'
+                      ? 'text-primary dark:text-[#edbd79] font-medium'
                       : isEmailInvalid
                       ? 'text-error'
                       : 'text-on-surface-variant/80'
@@ -362,7 +362,7 @@ export default function Auth() {
                   <span
                     className={`inline-flex size-4 items-center justify-center rounded-full border transition-colors duration-150 ${
                       isEmailValid
-                        ? 'bg-primary border-primary text-white'
+                        ? 'bg-primary border-primary dark:bg-[#0e5146] dark:border-[#0e5146] text-white'
                         : isEmailInvalid
                         ? 'border-error text-error'
                         : 'border-outline-variant text-transparent'
@@ -375,7 +375,7 @@ export default function Auth() {
                 <li
                   className={`flex items-center gap-2 font-body text-xs transition-colors duration-150 ${
                     isPasswordValid
-                      ? 'text-primary dark:text-[#d6e8b5] font-medium'
+                      ? 'text-primary dark:text-[#edbd79] font-medium'
                       : isPasswordInvalid
                       ? 'text-error'
                       : 'text-on-surface-variant/80'
@@ -384,7 +384,7 @@ export default function Auth() {
                   <span
                     className={`inline-flex size-4 items-center justify-center rounded-full border transition-colors duration-150 ${
                       isPasswordValid
-                        ? 'bg-primary border-primary text-white'
+                        ? 'bg-primary border-primary dark:bg-[#0e5146] dark:border-[#0e5146] text-white'
                         : isPasswordInvalid
                         ? 'border-error text-error'
                         : 'border-outline-variant text-transparent'
@@ -403,7 +403,7 @@ export default function Auth() {
                 type="submit"
                 disabled={loading}
                 tabIndex={isActive ? 0 : -1}
-                className="group w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#19826f] text-white font-body text-sm font-semibold shadow-[0_2px_6px_rgba(14,81,70,0.22)] hover:shadow-[0_6px_16px_rgba(14,81,70,0.28)] transition-[background-color,box-shadow,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="group w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-body text-sm font-semibold shadow-[0_2px_6px_rgba(14,81,70,0.22)] dark:shadow-[0_2px_10px_rgba(237,189,121,0.18)] hover:shadow-[0_6px_16px_rgba(14,81,70,0.28)] dark:hover:shadow-[0_6px_18px_rgba(237,189,121,0.26)] transition-[background-color,box-shadow,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 {loading ? (
                   <>
@@ -431,7 +431,7 @@ export default function Auth() {
                 <Link
                   to="/recuperar-contraseña"
                   tabIndex={isActive ? 0 : -1}
-                  className="font-body text-xs font-semibold text-primary dark:text-[#d6e8b5] hover:text-[#166e5e] dark:hover:text-[#edbd79] underline underline-offset-4 decoration-primary/70 dark:decoration-[#d6e8b5]/60 hover:decoration-[#166e5e] dark:hover:decoration-[#edbd79] transition-[color,text-decoration-color,transform] duration-150 ease-out active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-xs"
+                  className="font-body text-xs font-semibold text-primary dark:text-[#edbd79] hover:text-[#166e5e] dark:hover:text-[#f3cc90] underline underline-offset-4 decoration-primary/70 dark:decoration-[#edbd79]/60 hover:decoration-[#166e5e] dark:hover:decoration-[#f3cc90] transition-[color,text-decoration-color,transform] duration-150 ease-out active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-xs"
                 >
                   Recuperar contraseña
                 </Link>
@@ -464,14 +464,14 @@ export default function Auth() {
       {/* Atmósfera editorial sutil de fondo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(14,81,70,0.06),transparent_45%),radial-gradient(circle_at_85%_80%,rgba(237,189,121,0.12),transparent_50%)] dark:bg-[radial-gradient(circle_at_15%_20%,rgba(20,108,92,0.18),transparent_45%),radial-gradient(circle_at_85%_80%,rgba(237,189,121,0.08),transparent_50%)]"
+        className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(14,81,70,0.06),transparent_45%),radial-gradient(circle_at_85%_80%,rgba(237,189,121,0.12),transparent_50%)] dark:bg-none"
       />
 
       {/* Barra superior minimalista sin bordes ni fondo para acceder sin cuenta */}
       <div className="relative z-10 w-full max-w-4xl mb-3 flex items-center justify-between">
         <Link
           to="/"
-          className="group inline-flex items-center gap-1 py-1 font-body text-sm font-medium text-primary dark:text-[#d6e8b5] hover:text-outline dark:hover:text-[#edbd79] transition-[color,transform] duration-150 ease-out active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-xs"
+          className="group inline-flex items-center gap-1 py-1 font-body text-sm font-medium text-primary dark:text-[#edbd79] hover:text-outline dark:hover:text-[#f3cc90] transition-[color,transform] duration-150 ease-out active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-xs"
         >
           <ChevronLeft
             size={16}
@@ -485,7 +485,7 @@ export default function Auth() {
       </div>
 
       {/* Cubierta exterior de tapa dura (Concentric radius: outer 22px = inner 11px + 10px p-2.5 + 1px border) */}
-      <div className="relative z-10 w-full max-w-4xl rounded-[22px] bg-[#0b3b33] dark:bg-[#071f1a] p-2 sm:p-2.5 shadow-[0_32px_70px_-15px_rgba(7,35,30,0.42)] dark:shadow-[0_36px_80px_-15px_rgba(0,0,0,0.75)] border border-secondary/25 dark:border-secondary/35">
+      <div className="relative z-10 w-full max-w-4xl rounded-[22px] bg-[#0b3b33] dark:bg-[#0c0c0e] p-2 sm:p-2.5 shadow-[0_32px_70px_-15px_rgba(7,35,30,0.42)] dark:shadow-[0_36px_80px_-15px_rgba(0,0,0,0.75)] border border-secondary/25 dark:border-secondary/35">
         {/* Cinta marcapáginas dorada en el lomo superior */}
         <div
           aria-hidden="true"
@@ -527,7 +527,7 @@ export default function Auth() {
           {/* Hoja en reposo 100% plana y continua (sin pliegues visibles antes de empezar ni al terminar) */}
           <div
             aria-hidden="true"
-            className={`hidden md:block pointer-events-none absolute top-0 bottom-0 w-1/2 z-30 overflow-hidden shadow-[0_18px_42px_rgba(7,35,30,0.32)] ${
+            className={`hidden md:block pointer-events-none absolute top-0 bottom-0 w-1/2 z-30 overflow-hidden shadow-[0_18px_42px_rgba(7,35,30,0.32)] dark:shadow-[0_18px_42px_rgba(0,0,0,0.65)] ${
               isLogin ? 'left-0 rounded-l-[11px]' : 'left-1/2 rounded-r-[11px]'
             } ${isTurning ? 'opacity-0' : 'opacity-100'}`}
           >
@@ -556,7 +556,7 @@ export default function Auth() {
           />
           <div
             aria-hidden="true"
-            className="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 w-px bg-gradient-to-b from-secondary/40 via-[#07231e]/45 to-secondary/40 z-40"
+            className="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 w-px bg-gradient-to-b from-secondary/40 via-[#07231e]/45 dark:via-black/55 to-secondary/40 z-40"
           />
         </div>
       </div>

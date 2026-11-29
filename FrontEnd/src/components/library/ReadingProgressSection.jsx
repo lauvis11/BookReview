@@ -332,17 +332,17 @@ function LogPagesModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="log-pages-modal-title"
-        className="relative z-10 w-full max-w-[500px] max-h-[90vh] overflow-y-auto overscroll-contain bg-white dark:bg-[#131f1c] border border-black/[0.08] dark:border-white/[0.1] rounded-[24px] shadow-[0_24px_64px_-16px_rgba(12,20,18,0.28)] dark:shadow-[0_24px_64px_-12px_rgba(0,0,0,0.65)] p-6 sm:p-7"
+        className="relative z-10 w-full max-w-[500px] max-h-[90vh] overflow-y-auto overscroll-contain bg-white dark:bg-[#18181b] border border-black/[0.08] dark:border-white/[0.1] rounded-[24px] shadow-[0_24px_64px_-16px_rgba(12,20,18,0.28)] dark:shadow-[0_24px_64px_-12px_rgba(0,0,0,0.65)] p-6 sm:p-7"
       >
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-black/[0.07] dark:border-white/[0.08]">
           <div>
             <h3
               id="log-pages-modal-title"
-              className="font-hero-display text-[26px] sm:text-[28px] font-semibold tracking-[-0.02em] text-[#152e29] dark:text-[#f0ede6] leading-tight"
+              className="font-hero-display text-[26px] sm:text-[28px] font-semibold tracking-[-0.02em] text-[#152e29] dark:text-[#f3f2ee] leading-tight"
             >
               Registrar páginas leídas
             </h3>
-            <p className="mt-1 font-hero-sans text-[13px] text-[#5c726c] dark:text-[#a6b7b1]">
+            <p className="mt-1 font-hero-sans text-[13px] text-[#5c726c] dark:text-[#a1a1aa]">
               Sumá tu lectura de hoy para actualizar el avance y tu racha.
             </p>
           </div>
@@ -353,7 +353,7 @@ function LogPagesModal({
             disabled={submitting}
             aria-label="Cerrar ventana"
             style={{ borderRadius: '9999px' }}
-            className="size-8 flex items-center justify-center shrink-0 text-[#5c726c] hover:text-[#152e29] hover:bg-black/[0.05] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] dark:hover:bg-white/[0.08] transition-[background-color,color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#4fb39d]"
+            className="size-8 flex items-center justify-center shrink-0 text-[#5c726c] hover:text-[#152e29] hover:bg-black/[0.05] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee] dark:hover:bg-white/[0.08] transition-[background-color,color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
           >
             <X size={17} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
           </button>
@@ -365,7 +365,7 @@ function LogPagesModal({
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <label
                 htmlFor="tracker-book-select"
-                className="font-hero-sans text-[13px] font-medium text-[#152e29] dark:text-[#f0ede6]"
+                className="font-hero-sans text-[13px] font-medium text-[#152e29] dark:text-[#f3f2ee]"
               >
                 Libro
               </label>
@@ -374,7 +374,7 @@ function LogPagesModal({
                   type="button"
                   onClick={handleLoadMoreFromCatalog}
                   disabled={loadingCatalog}
-                  className="font-hero-sans text-[12px] font-semibold text-[#0e5146] hover:text-[#166e5e] dark:text-[#4fb39d] dark:hover:text-[#73cbb8] transition-[color] duration-150 cursor-pointer"
+                  className="font-hero-sans text-[12px] font-semibold text-[#0e5146] hover:text-[#166e5e] dark:text-[#edbd79] dark:hover:text-[#f3cc90] transition-[color] duration-150 cursor-pointer"
                 >
                   {loadingCatalog ? 'Cargando catálogo...' : '+ Incluir catálogo'}
                 </button>
@@ -386,10 +386,10 @@ function LogPagesModal({
               value={selectedBookId}
               onChange={(e) => handleSelectBookChange(e.target.value)}
               disabled={loadingCatalog && allOptions.length === 0}
-              className="w-full h-11 px-3.5 rounded-[12px] bg-[#f8f7f2] dark:bg-[#192824] border border-black/[0.12] dark:border-white/[0.12] font-hero-sans text-[14px] text-[#152e29] dark:text-[#f0ede6] focus:outline-none focus:border-[#0e5146] dark:focus:border-[#4fb39d] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#4fb39d]/20"
+              className="w-full h-11 px-3.5 rounded-[12px] bg-[#f8f7f2] dark:bg-[#1e1e22] border border-black/[0.12] dark:border-white/[0.12] font-hero-sans text-[14px] text-[#152e29] dark:text-[#f3f2ee] focus:outline-none focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#edbd79]/20"
             >
               {allOptions.length === 0 ? (
-                <option value="" className="bg-white dark:bg-[#131f1c]">
+                <option value="" className="bg-white dark:bg-[#18181b]">
                   {loadingCatalog ? 'Buscando libros...' : 'No hay libros disponibles'}
                 </option>
               ) : (
@@ -399,7 +399,7 @@ function LogPagesModal({
                     <option
                       key={book.bookId}
                       value={book.bookId}
-                      className="bg-white dark:bg-[#131f1c] text-[#152e29] dark:text-[#f0ede6]"
+                      className="bg-white dark:bg-[#18181b] text-[#152e29] dark:text-[#f3f2ee]"
                     >
                       {book.title} ({prog.percentage}% · {book.sourceLabel})
                     </option>
@@ -411,8 +411,8 @@ function LogPagesModal({
 
           {/* Vista previa del libro elegido (radios concéntricos: 14px contenedor, 3.5px/6px portada) */}
           {selectedBook && (
-            <div className="rounded-[14px] bg-[#f6f4ee] dark:bg-[#192824] border border-black/[0.06] dark:border-white/[0.07] p-3.5 flex items-center gap-3.5">
-              <div className="w-11 aspect-[2/3] rounded-[6px] overflow-hidden shrink-0 bg-[#eae6da] dark:bg-[#223530] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
+            <div className="rounded-[14px] bg-[#f6f4ee] dark:bg-[#1e1e22] border border-black/[0.06] dark:border-white/[0.07] p-3.5 flex items-center gap-3.5">
+              <div className="w-11 aspect-[2/3] rounded-[6px] overflow-hidden shrink-0 bg-[#eae6da] dark:bg-[#252529] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
                 {selectedBook.img ? (
                   <img
                     src={selectedBook.img}
@@ -420,26 +420,26 @@ function LogPagesModal({
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[#0e5146]/40 dark:text-[#4fb39d]/40">
+                  <div className="w-full h-full flex items-center justify-center text-[#0e5146]/40 dark:text-[#edbd79]/40">
                     <BookOpen size={17} strokeWidth={1.75} absoluteStrokeWidth aria-hidden="true" />
                   </div>
                 )}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-hero-sans text-[14px] font-semibold text-[#152e29] dark:text-[#f0ede6] truncate">
+                <p className="font-hero-sans text-[14px] font-semibold text-[#152e29] dark:text-[#f3f2ee] truncate">
                   {selectedBook.title}
                 </p>
-                <p className="font-hero-sans text-[12px] text-[#5c726c] dark:text-[#a6b7b1] truncate">
+                <p className="font-hero-sans text-[12px] text-[#5c726c] dark:text-[#a1a1aa] truncate">
                   {selectedBook.author}
                 </p>
                 <div className="mt-2 flex items-center justify-between text-[12px] font-hero-sans tabular-nums">
-                  <span className="text-[#5c726c] dark:text-[#a6b7b1]">
-                    <strong className="text-[#152e29] dark:text-[#f0ede6] font-semibold">
+                  <span className="text-[#5c726c] dark:text-[#a1a1aa]">
+                    <strong className="text-[#152e29] dark:text-[#f3f2ee] font-semibold">
                       {currentProgress.pagesRead}
                     </strong>{' '}
                     / {currentProgress.totalPages} págs.
                   </span>
-                  <span className="font-semibold text-[#0e5146] dark:text-[#4fb39d]">
+                  <span className="font-semibold text-[#0e5146] dark:text-[#edbd79]">
                     {currentProgress.remainingPages} rest. · {currentProgress.percentage}%
                   </span>
                 </div>
@@ -448,7 +448,7 @@ function LogPagesModal({
                   style={{ borderRadius: '9999px' }}
                 >
                   <div
-                    className="h-full bg-[#0e5146] dark:bg-[#4fb39d] transition-[width] duration-300 ease-out"
+                    className="h-full bg-[#0e5146] dark:bg-[#0e5146] transition-[width] duration-300 ease-out"
                     style={{
                       width: `${currentProgress.percentage}%`,
                       borderRadius: '9999px',
@@ -461,14 +461,14 @@ function LogPagesModal({
 
           {/* Control segmentado estilo Apple (12px exterior = 8px interior + 4px padding) */}
           <div>
-            <div className="grid grid-cols-2 gap-1 p-1 rounded-[12px] bg-[#f0eee6] dark:bg-[#192824] border border-black/[0.05] dark:border-white/[0.06]">
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-[12px] bg-[#f0eee6] dark:bg-[#1e1e22] border border-black/[0.05] dark:border-white/[0.06]">
               <button
                 type="button"
                 onClick={() => handleSwitchMode('add')}
                 className={`h-9 px-3 rounded-[8px] font-hero-sans text-[13px] transition-[background-color,color,box-shadow,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer ${
                   mode === 'add'
-                    ? 'bg-white dark:bg-[#243832] text-[#152e29] dark:text-[#f0ede6] font-semibold shadow-[0_1px_3px_rgba(12,20,18,0.08)] dark:shadow-none'
-                    : 'text-[#5c726c] hover:text-[#152e29] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] font-medium'
+                    ? 'bg-white dark:bg-[#2c2c32] text-[#152e29] dark:text-[#f3f2ee] font-semibold shadow-[0_1px_3px_rgba(12,20,18,0.08)] dark:shadow-none'
+                    : 'text-[#5c726c] hover:text-[#152e29] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee] font-medium'
                 }`}
               >
                 Sumar páginas
@@ -478,8 +478,8 @@ function LogPagesModal({
                 onClick={() => handleSwitchMode('set')}
                 className={`h-9 px-3 rounded-[8px] font-hero-sans text-[13px] transition-[background-color,color,box-shadow,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer ${
                   mode === 'set'
-                    ? 'bg-white dark:bg-[#243832] text-[#152e29] dark:text-[#f0ede6] font-semibold shadow-[0_1px_3px_rgba(12,20,18,0.08)] dark:shadow-none'
-                    : 'text-[#5c726c] hover:text-[#152e29] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] font-medium'
+                    ? 'bg-white dark:bg-[#2c2c32] text-[#152e29] dark:text-[#f3f2ee] font-semibold shadow-[0_1px_3px_rgba(12,20,18,0.08)] dark:shadow-none'
+                    : 'text-[#5c726c] hover:text-[#152e29] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee] font-medium'
                 }`}
               >
                 Página actual
@@ -504,8 +504,8 @@ function LogPagesModal({
                         style={{ borderRadius: '9999px' }}
                         className={`px-3.5 h-8 font-hero-sans text-[12px] font-semibold tabular-nums border transition-[background-color,border-color,color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
                           isSelected
-                            ? 'bg-[#0e5146] dark:bg-[#166e5e] text-white border-[#0e5146] dark:border-[#166e5e]'
-                            : 'bg-white dark:bg-[#192824] text-[#152e29] dark:text-[#f0ede6] border-black/[0.1] dark:border-white/[0.1] hover:border-[#0e5146]/45 dark:hover:border-[#4fb39d]/50'
+                            ? 'bg-[#0e5146] dark:bg-[#edbd79] text-white dark:text-[#161618] border-[#0e5146] dark:border-[#edbd79]'
+                            : 'bg-white dark:bg-[#1e1e22] text-[#152e29] dark:text-[#f3f2ee] border-black/[0.1] dark:border-white/[0.1] hover:border-[#0e5146]/45 dark:hover:border-[#edbd79]/50'
                         }`}
                       >
                         +{amount} págs.
@@ -517,7 +517,7 @@ function LogPagesModal({
                 <div>
                   <label
                     htmlFor="tracker-pages-add-input"
-                    className="block font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a6b7b1] mb-1.5"
+                    className="block font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a1a1aa] mb-1.5"
                   >
                     ¿Cuántas páginas leíste en esta sesión?
                   </label>
@@ -529,7 +529,7 @@ function LogPagesModal({
                     value={pagesInput}
                     disabled={currentProgress.isCompleted}
                     onChange={(e) => setPagesInput(e.target.value)}
-                    className="w-full h-11 px-3.5 rounded-[12px] bg-[#f8f7f2] dark:bg-[#192824] border border-black/[0.12] dark:border-white/[0.12] font-hero-sans text-[15px] font-semibold tabular-nums text-[#152e29] dark:text-[#f0ede6] focus:outline-none focus:border-[#0e5146] dark:focus:border-[#4fb39d] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#4fb39d]/20 disabled:opacity-50"
+                    className="w-full h-11 px-3.5 rounded-[12px] bg-[#f8f7f2] dark:bg-[#1e1e22] border border-black/[0.12] dark:border-white/[0.12] font-hero-sans text-[15px] font-semibold tabular-nums text-[#152e29] dark:text-[#f3f2ee] focus:outline-none focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#edbd79]/20 disabled:opacity-50"
                   />
                 </div>
               </div>
@@ -537,7 +537,7 @@ function LogPagesModal({
               <div className="mt-3.5">
                 <label
                   htmlFor="tracker-pages-set-input"
-                  className="block font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a6b7b1] mb-1.5"
+                  className="block font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a1a1aa] mb-1.5"
                 >
                   ¿En qué página te quedaste? (actual: {currentProgress.pagesRead} de{' '}
                   {currentProgress.totalPages})
@@ -550,29 +550,29 @@ function LogPagesModal({
                   value={pagesInput}
                   disabled={currentProgress.isCompleted}
                   onChange={(e) => setPagesInput(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-[12px] bg-[#f8f7f2] dark:bg-[#192824] border border-black/[0.12] dark:border-white/[0.12] font-hero-sans text-[15px] font-semibold tabular-nums text-[#152e29] dark:text-[#f0ede6] focus:outline-none focus:border-[#0e5146] dark:focus:border-[#4fb39d] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#4fb39d]/20 disabled:opacity-50"
+                  className="w-full h-11 px-3.5 rounded-[12px] bg-[#f8f7f2] dark:bg-[#1e1e22] border border-black/[0.12] dark:border-white/[0.12] font-hero-sans text-[15px] font-semibold tabular-nums text-[#152e29] dark:text-[#f3f2ee] focus:outline-none focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#edbd79]/20 disabled:opacity-50"
                 />
               </div>
             )}
 
             {/* Resumen del cálculo */}
             {selectedBook && (
-              <div className="mt-3 rounded-[12px] bg-[#f6f4ee] dark:bg-[#192824] border border-black/[0.05] dark:border-white/[0.06] px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12.5px] font-hero-sans">
+              <div className="mt-3 rounded-[12px] bg-[#f6f4ee] dark:bg-[#1e1e22] border border-black/[0.05] dark:border-white/[0.06] px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12.5px] font-hero-sans">
                 {currentProgress.isCompleted ? (
                   <span className="text-[#8d571b] dark:text-[#edbd79] font-medium">
                     Este libro ya está completado al 100%. Elegí otro libro para seguir sumando páginas.
                   </span>
                 ) : previewDelta > 0 ? (
                   <>
-                    <span className="text-[#5c726c] dark:text-[#a6b7b1]">
+                    <span className="text-[#5c726c] dark:text-[#a1a1aa]">
                       Nuevo avance:{' '}
-                      <strong className="text-[#152e29] dark:text-[#f0ede6] tabular-nums font-semibold">
+                      <strong className="text-[#152e29] dark:text-[#f3f2ee] tabular-nums font-semibold">
                         {nextPagesRead} / {currentProgress.totalPages} págs. ({previewPercentage}%)
                       </strong>
                     </span>
                     <span
                       style={{ borderRadius: '9999px' }}
-                      className="px-2.5 py-0.5 bg-[#0e5146]/10 dark:bg-[#4fb39d]/15 text-[#0e5146] dark:text-[#4fb39d] font-semibold tabular-nums shrink-0"
+                      className="px-2.5 py-0.5 bg-[#0e5146]/10 dark:bg-[#0e5146] text-[#0e5146] dark:text-[#f3f2ee] dark:border-transparent font-semibold tabular-nums shrink-0"
                     >
                       +{previewDelta} págs.
                     </span>
@@ -590,7 +590,7 @@ function LogPagesModal({
           <div>
             <label
               htmlFor="tracker-minutes-input"
-              className="block font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a6b7b1] mb-1.5"
+              className="block font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a1a1aa] mb-1.5"
             >
               Tiempo dedicado (opcional, en minutos)
             </label>
@@ -606,7 +606,7 @@ function LogPagesModal({
                   ? `Estimado automático: ~${estimatedMinutes} min`
                   : 'Se calcula automáticamente si lo dejás vacío'
               }
-              className="w-full h-10 px-3.5 rounded-[12px] bg-[#f8f7f2] dark:bg-[#192824] border border-black/[0.12] dark:border-white/[0.12] font-hero-sans text-[14px] text-[#152e29] dark:text-[#f0ede6] placeholder:text-[#7c908a] dark:placeholder:text-[#738882] focus:outline-none focus:border-[#0e5146] dark:focus:border-[#4fb39d] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#4fb39d]/20"
+              className="w-full h-10 px-3.5 rounded-[12px] bg-[#f8f7f2] dark:bg-[#1e1e22] border border-black/[0.12] dark:border-white/[0.12] font-hero-sans text-[14px] text-[#152e29] dark:text-[#f3f2ee] placeholder:text-[#7c908a] dark:placeholder:text-[#71717a] focus:outline-none focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-2 focus:ring-[#0e5146]/15 dark:focus:ring-[#edbd79]/20"
             />
           </div>
 
@@ -621,14 +621,14 @@ function LogPagesModal({
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="h-10 px-4 rounded-[12px] border border-black/[0.1] dark:border-white/[0.12] bg-white hover:bg-[#f4f2eb] dark:bg-[#192824] dark:hover:bg-[#223530] text-[#4a615b] hover:text-[#152e29] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] font-hero-sans text-[13px] font-semibold transition-[background-color,color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer"
+              className="h-10 px-4 rounded-[12px] border border-black/[0.1] dark:border-white/[0.12] bg-white hover:bg-[#f4f2eb] dark:bg-[#1e1e22] dark:hover:bg-[#252529] text-[#4a615b] hover:text-[#152e29] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee] font-hero-sans text-[13px] font-semibold transition-[background-color,color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={!canSubmit}
-              className="h-10 ps-4 pe-4.5 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#166e5e] dark:hover:bg-[#1d8572] text-white font-hero-sans text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-[background-color,transform,opacity] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+              className="h-10 ps-4 pe-4.5 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-hero-sans text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-[background-color,transform,opacity] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
             >
               <Flame size={15} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
               <span>{submitting ? 'Guardando...' : 'Guardar avance'}</span>
@@ -815,10 +815,10 @@ export default function ReadingProgressSection({
       {/* Cabecera editorial limpia */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-black/[0.07] dark:border-white/[0.08]">
         <div className="min-w-0">
-          <h1 className="font-hero-display text-[32px] sm:text-[38px] font-semibold tracking-[-0.025em] text-[#152e29] dark:text-[#f0ede6] leading-[1.08]">
+          <h1 className="font-hero-display text-[32px] sm:text-[38px] font-semibold tracking-[-0.025em] text-[#152e29] dark:text-[#f3f2ee] leading-[1.08]">
             Progreso de lectura
           </h1>
-          <p className="mt-1.5 font-hero-sans text-[14px] text-[#566d67] dark:text-[#a6b7b1] max-w-2xl leading-relaxed">
+          <p className="mt-1.5 font-hero-sans text-[14px] text-[#566d67] dark:text-[#a1a1aa] max-w-2xl leading-relaxed">
             Registrá tus páginas cada día para sostener tu racha y seguir el avance real de cada libro.
           </p>
         </div>
@@ -826,7 +826,7 @@ export default function ReadingProgressSection({
         <button
           type="button"
           onClick={() => openModal()}
-          className="h-10 ps-3.5 pe-4 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#166e5e] dark:hover:bg-[#1d8572] text-white font-hero-sans text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer shrink-0 self-start sm:self-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#4fb39d]"
+          className="h-10 ps-3.5 pe-4 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-hero-sans text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer shrink-0 self-start sm:self-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
         >
           <Plus size={15} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
           <span>Registrar páginas</span>
@@ -839,8 +839,8 @@ export default function ReadingProgressSection({
           role="status"
           className={`rounded-[16px] px-4 py-3 border flex items-center justify-between gap-3 ${
             feedback.type === 'completed'
-              ? 'bg-[#f7e4cd]/75 dark:bg-[#edbd79]/[0.12] border-[#c9833b]/30 dark:border-[#edbd79]/25 text-[#7a4d16] dark:text-[#edbd79]'
-              : 'bg-[#0e5146]/[0.07] dark:bg-[#4fb39d]/[0.12] border-[#0e5146]/20 dark:border-[#4fb39d]/25 text-[#0e5146] dark:text-[#a3e3d3]'
+              ? 'bg-[#f7e4cd]/75 dark:bg-[#0e5146] border-[#c9833b]/30 dark:border-transparent text-[#7a4d16] dark:text-[#f3f2ee]'
+              : 'bg-[#0e5146]/[0.07] dark:bg-[#edbd79]/[0.12] border-[#0e5146]/20 dark:border-[#edbd79]/30 text-[#0e5146] dark:text-[#f5d39d]'
           }`}
         >
           <div className="flex items-center gap-2.5 min-w-0">
@@ -868,7 +868,7 @@ export default function ReadingProgressSection({
       {/* A. Tarjeta principal de Racha Diaria + Actividad de 7 días (Apple Health / Books) */}
       <section
         aria-label="Racha diaria de lectura"
-        className="bg-white dark:bg-[#131f1c] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] p-5 sm:p-7 shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.06)] dark:shadow-none"
+        className="bg-white dark:bg-[#18181b] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] p-5 sm:p-7 shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.06)] dark:shadow-none"
       >
         {/* Estado de hoy + KPIs de racha */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -878,16 +878,16 @@ export default function ReadingProgressSection({
                 style={{ borderRadius: '9999px' }}
                 className={`inline-flex items-center gap-2 px-3 py-1 text-[12px] font-hero-sans font-medium ${
                   streakStats.isActiveToday
-                    ? 'bg-[#0e5146]/[0.09] text-[#0e5146] dark:bg-[#4fb39d]/[0.14] dark:text-[#4fb39d]'
-                    : 'bg-[#c9833b]/[0.12] text-[#8d571b] dark:bg-[#edbd79]/[0.14] dark:text-[#edbd79]'
+                    ? 'bg-[#0e5146]/[0.09] text-[#0e5146] dark:bg-[#0e5146] dark:text-[#f3f2ee] dark:border-transparent'
+                    : 'bg-[#c9833b]/[0.12] text-[#8d571b] dark:bg-white/[0.07] dark:text-[#a1a1aa]'
                 }`}
               >
                 <span
                   style={{ borderRadius: '9999px' }}
                   className={`size-1.5 shrink-0 ${
                     streakStats.isActiveToday
-                      ? 'bg-[#0e5146] dark:bg-[#4fb39d]'
-                      : 'bg-[#c9833b] dark:bg-[#edbd79]'
+                      ? 'bg-[#0e5146] dark:bg-[#edbd79]'
+                      : 'bg-[#c9833b] dark:bg-[#71717a]'
                   }`}
                   aria-hidden="true"
                 />
@@ -908,15 +908,15 @@ export default function ReadingProgressSection({
                   className={
                     streakStats.isActiveToday
                       ? 'text-[#c9833b] dark:text-[#edbd79] shrink-0'
-                      : 'text-[#879b95] dark:text-[#657b75] shrink-0'
+                      : 'text-[#879b95] dark:text-[#71717a] shrink-0'
                   }
                   aria-hidden="true"
                 />
-                <span className="font-hero-display text-[48px] sm:text-[54px] font-semibold text-[#152e29] dark:text-[#f0ede6] tabular-nums leading-none tracking-[-0.03em]">
+                <span className="font-hero-display text-[48px] sm:text-[54px] font-semibold text-[#152e29] dark:text-[#f3f2ee] tabular-nums leading-none tracking-[-0.03em]">
                   {streakStats.currentStreak}
                 </span>
               </div>
-              <span className="font-hero-sans text-[16px] sm:text-[17px] font-medium text-[#5c726c] dark:text-[#a6b7b1]">
+              <span className="font-hero-sans text-[16px] sm:text-[17px] font-medium text-[#5c726c] dark:text-[#a1a1aa]">
                 {streakStats.currentStreak === 1 ? 'día de racha' : 'días de racha'}
               </span>
             </div>
@@ -925,12 +925,12 @@ export default function ReadingProgressSection({
           {/* Métricas secundarias alineadas con divisores finos */}
           <div className="flex items-center gap-6 sm:gap-8 pt-4 md:pt-0 border-t md:border-t-0 border-black/[0.06] dark:border-white/[0.07]">
             <div>
-              <p className="font-hero-sans text-[12px] font-medium text-[#647a74] dark:text-[#869b94]">
+              <p className="font-hero-sans text-[12px] font-medium text-[#647a74] dark:text-[#71717a]">
                 Mejor racha
               </p>
-              <p className="mt-1 font-hero-display text-[26px] sm:text-[28px] font-semibold text-[#152e29] dark:text-[#f0ede6] tabular-nums leading-none">
+              <p className="mt-1 font-hero-display text-[26px] sm:text-[28px] font-semibold text-[#152e29] dark:text-[#f3f2ee] tabular-nums leading-none">
                 {streakStats.bestStreak}{' '}
-                <span className="font-hero-sans text-[13px] font-normal text-[#5c726c] dark:text-[#a6b7b1]">
+                <span className="font-hero-sans text-[13px] font-normal text-[#5c726c] dark:text-[#a1a1aa]">
                   {streakStats.bestStreak === 1 ? 'día' : 'días'}
                 </span>
               </p>
@@ -939,12 +939,12 @@ export default function ReadingProgressSection({
             <div className="h-9 w-px bg-black/[0.07] dark:bg-white/[0.08]" aria-hidden="true" />
 
             <div>
-              <p className="font-hero-sans text-[12px] font-medium text-[#647a74] dark:text-[#869b94]">
+              <p className="font-hero-sans text-[12px] font-medium text-[#647a74] dark:text-[#71717a]">
                 Días con lectura
               </p>
-              <p className="mt-1 font-hero-display text-[26px] sm:text-[28px] font-semibold text-[#152e29] dark:text-[#f0ede6] tabular-nums leading-none">
+              <p className="mt-1 font-hero-display text-[26px] sm:text-[28px] font-semibold text-[#152e29] dark:text-[#f3f2ee] tabular-nums leading-none">
                 {streakStats.totalActiveDays}{' '}
-                <span className="font-hero-sans text-[13px] font-normal text-[#5c726c] dark:text-[#a6b7b1]">
+                <span className="font-hero-sans text-[13px] font-normal text-[#5c726c] dark:text-[#a1a1aa]">
                   {streakStats.totalActiveDays === 1 ? 'día' : 'días'}
                 </span>
               </p>
@@ -955,10 +955,10 @@ export default function ReadingProgressSection({
         {/* Tira semanal estilo Apple Fitness: 7 anillos respirables sin tarjetas anidadas */}
         <div className="mt-6 pt-5 border-t border-black/[0.06] dark:border-white/[0.07]">
           <div className="flex items-center justify-between gap-2 mb-4">
-            <span className="font-hero-sans text-[13px] font-semibold text-[#152e29] dark:text-[#f0ede6]">
+            <span className="font-hero-sans text-[13px] font-semibold text-[#152e29] dark:text-[#f3f2ee]">
               Últimos 7 días
             </span>
-            <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a6b7b1] tabular-nums">
+            <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a1a1aa] tabular-nums">
               {activeLast7Count} de 7 días activos
             </span>
           </div>
@@ -974,15 +974,15 @@ export default function ReadingProgressSection({
                   title={titleText}
                   className={`rounded-[14px] py-2.5 px-1 flex flex-col items-center gap-2 transition-[background-color] duration-150 ${
                     day.isToday
-                      ? 'bg-[#f4f2eb] dark:bg-[#192824]'
+                      ? 'bg-[#f4f2eb] dark:bg-[#1e1e22]'
                       : 'bg-transparent'
                   }`}
                 >
                   <span
                     className={`font-hero-sans text-[11.5px] font-medium ${
                       day.isToday
-                        ? 'text-[#0e5146] dark:text-[#4fb39d] font-semibold'
-                        : 'text-[#647a74] dark:text-[#869b94]'
+                        ? 'text-[#0e5146] dark:text-[#edbd79] font-semibold'
+                        : 'text-[#647a74] dark:text-[#71717a]'
                     }`}
                   >
                     {day.shortLabel}
@@ -993,11 +993,11 @@ export default function ReadingProgressSection({
                     className={`size-8 sm:size-9 flex items-center justify-center transition-[background-color,border-color] duration-150 ${
                       day.active
                         ? day.isToday
-                          ? 'bg-[#0e5146] dark:bg-[#4fb39d] text-white dark:text-[#0c1412] ring-2 ring-offset-2 ring-[#c9833b]/70 dark:ring-[#edbd79]/80 dark:ring-offset-[#192824]'
-                          : 'bg-[#0e5146] dark:bg-[#166e5e] text-white'
+                          ? 'bg-[#0e5146] dark:bg-[#edbd79] text-white dark:text-[#161618] ring-2 ring-offset-2 ring-[#c9833b]/70 dark:ring-[#f5d39d]/80 dark:ring-offset-[#1e1e22]'
+                          : 'bg-[#0e5146] dark:bg-[#0e5146] text-white dark:text-[#f3f2ee] dark:border-transparent'
                         : day.isToday
                         ? 'bg-[#f7e4cd]/70 dark:bg-[#edbd79]/15 border border-[#c9833b]/50 dark:border-[#edbd79]/45 text-[#8d571b] dark:text-[#edbd79]'
-                        : 'bg-[#f4f2eb] dark:bg-[#192824] border border-black/[0.07] dark:border-white/[0.08] text-[#6d827c] dark:text-[#7f948e]'
+                        : 'bg-[#f4f2eb] dark:bg-[#1e1e22] border border-black/[0.07] dark:border-white/[0.08] text-[#6d827c] dark:text-[#71717a]'
                     }`}
                   >
                     {day.active ? (
@@ -1012,10 +1012,10 @@ export default function ReadingProgressSection({
                   <span
                     className={`font-hero-sans text-[11px] tabular-nums ${
                       day.active
-                        ? 'font-semibold text-[#152e29] dark:text-[#f0ede6]'
+                        ? 'font-semibold text-[#152e29] dark:text-[#f3f2ee]'
                         : day.isToday
                         ? 'font-medium text-[#8d571b] dark:text-[#edbd79]'
-                        : 'text-[#879b95] dark:text-[#657b75]'
+                        : 'text-[#879b95] dark:text-[#71717a]'
                     }`}
                   >
                     {day.active ? `${day.pages}p` : day.isToday ? 'Hoy' : '—'}
@@ -1031,51 +1031,51 @@ export default function ReadingProgressSection({
       <section aria-label="Libros en progreso" className="space-y-3.5">
         <div className="flex items-baseline justify-between gap-4 px-0.5">
           <div>
-            <h2 className="font-hero-display text-[24px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#152e29] dark:text-[#f0ede6] leading-tight">
+            <h2 className="font-hero-display text-[24px] sm:text-[26px] font-semibold tracking-[-0.02em] text-[#152e29] dark:text-[#f3f2ee] leading-tight">
               Libros en progreso
             </h2>
-            <p className="mt-0.5 font-hero-sans text-[13px] text-[#5c726c] dark:text-[#a6b7b1]">
+            <p className="mt-0.5 font-hero-sans text-[13px] text-[#5c726c] dark:text-[#a1a1aa]">
               Avance actual, páginas leídas y páginas faltantes por cada obra.
             </p>
           </div>
-          <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a6b7b1] tabular-nums shrink-0">
+          <span className="font-hero-sans text-[12.5px] font-medium text-[#5c726c] dark:text-[#a1a1aa] tabular-nums shrink-0">
             {inProgressBooks.length} {inProgressBooks.length === 1 ? 'libro' : 'libros'}
           </span>
         </div>
 
         {inProgressBooks.length === 0 ? (
-          <div className="bg-white dark:bg-[#131f1c] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] p-8 sm:p-10 text-center shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.05)] dark:shadow-none">
+          <div className="bg-white dark:bg-[#18181b] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] p-8 sm:p-10 text-center shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.05)] dark:shadow-none">
             <div
               style={{ borderRadius: '9999px' }}
-              className="mx-auto size-12 bg-[#f4f2eb] dark:bg-[#192824] border border-black/[0.06] dark:border-white/[0.08] flex items-center justify-center text-[#0e5146] dark:text-[#4fb39d] mb-4"
+              className="mx-auto size-12 bg-[#f4f2eb] dark:bg-[#1e1e22] border border-black/[0.06] dark:border-white/[0.08] flex items-center justify-center text-[#0e5146] dark:text-[#edbd79] mb-4"
             >
               <BookOpen size={21} strokeWidth={1.75} absoluteStrokeWidth aria-hidden="true" />
             </div>
-            <h3 className="font-hero-display text-[24px] sm:text-[26px] font-semibold text-[#152e29] dark:text-[#f0ede6]">
+            <h3 className="font-hero-display text-[24px] sm:text-[26px] font-semibold text-[#152e29] dark:text-[#f3f2ee]">
               No tenés libros en curso todavía
             </h3>
-            <p className="mt-1.5 font-hero-sans text-[14px] text-[#5c726c] dark:text-[#a6b7b1] max-w-md mx-auto leading-relaxed">
+            <p className="mt-1.5 font-hero-sans text-[14px] text-[#5c726c] dark:text-[#a1a1aa] max-w-md mx-auto leading-relaxed">
               Registrá tus primeras páginas desde cualquier libro del catálogo o de tu lista &ldquo;Por leer&rdquo; para ver tu avance acá.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
               <button
                 type="button"
                 onClick={() => openModal()}
-                className="h-10 ps-4 pe-4.5 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#166e5e] dark:hover:bg-[#1d8572] text-white font-hero-sans text-[13px] font-semibold inline-flex items-center gap-2 transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer"
+                className="h-10 ps-4 pe-4.5 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-hero-sans text-[13px] font-semibold inline-flex items-center gap-2 transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer"
               >
                 <Plus size={15} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
                 <span>Registrar páginas</span>
               </button>
               <Link
                 to="/catalog"
-                className="h-10 px-4 rounded-[12px] bg-[#f4f2eb] hover:bg-[#eae6da] dark:bg-[#192824] dark:hover:bg-[#223530] border border-black/[0.06] dark:border-white/[0.08] text-[#152e29] dark:text-[#f0ede6] font-hero-sans text-[13px] font-semibold inline-flex items-center transition-[background-color,transform] duration-150 ease-out motion-safe:active:scale-[0.96] [-webkit-tap-highlight-color:transparent]"
+                className="h-10 px-4 rounded-[12px] bg-[#f4f2eb] hover:bg-[#eae6da] dark:bg-[#1e1e22] dark:hover:bg-[#252529] border border-black/[0.06] dark:border-white/[0.08] text-[#152e29] dark:text-[#f3f2ee] font-hero-sans text-[13px] font-semibold inline-flex items-center transition-[background-color,transform] duration-150 ease-out motion-safe:active:scale-[0.96] [-webkit-tap-highlight-color:transparent]"
               >
                 Explorar catálogo
               </Link>
             </div>
           </div>
         ) : (
-          <div className="bg-white dark:bg-[#131f1c] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] divide-y divide-black/[0.06] dark:divide-white/[0.07] shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.06)] dark:shadow-none">
+          <div className="bg-white dark:bg-[#18181b] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] divide-y divide-black/[0.06] dark:divide-white/[0.07] shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.06)] dark:shadow-none">
             {inProgressBooks.map((item) => {
               const { progress } = item
               return (
@@ -1085,7 +1085,7 @@ export default function ReadingProgressSection({
                 >
                   <Link
                     to={`/books/${item.bookId}`}
-                    className="w-[58px] sm:w-[66px] aspect-[2/3] rounded-[6px] overflow-hidden shrink-0 bg-[#f0eee6] dark:bg-[#192824] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 relative block"
+                    className="w-[58px] sm:w-[66px] aspect-[2/3] rounded-[6px] overflow-hidden shrink-0 bg-[#f0eee6] dark:bg-[#1e1e22] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 relative block"
                   >
                     {item.img ? (
                       <img
@@ -1095,7 +1095,7 @@ export default function ReadingProgressSection({
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[#0e5146]/35 dark:text-[#4fb39d]/35">
+                      <div className="w-full h-full flex items-center justify-center text-[#0e5146]/35 dark:text-[#edbd79]/40">
                         <BookOpen size={19} strokeWidth={1.6} absoluteStrokeWidth aria-hidden="true" />
                       </div>
                     )}
@@ -1111,26 +1111,26 @@ export default function ReadingProgressSection({
                         <div className="flex flex-wrap items-center gap-2">
                           <Link
                             to={`/books/${item.bookId}`}
-                            className="font-hero-sans text-[15px] sm:text-[16px] font-semibold text-[#152e29] hover:text-[#0e5146] dark:text-[#f0ede6] dark:hover:text-[#4fb39d] transition-[color] duration-150 line-clamp-1"
+                            className="font-hero-sans text-[15px] sm:text-[16px] font-semibold text-[#152e29] hover:text-[#0e5146] dark:text-[#f3f2ee] dark:hover:text-[#edbd79] transition-[color] duration-150 line-clamp-1"
                           >
                             {item.title}
                           </Link>
                           {item.completedToday && (
                             <span
                               style={{ borderRadius: '9999px' }}
-                              className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[#f7e4cd] dark:bg-[#edbd79]/15 text-[#7a4d16] dark:text-[#edbd79] font-hero-sans text-[11px] font-semibold"
+                              className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[#f7e4cd] dark:bg-[#0e5146] text-[#7a4d16] dark:text-[#f3f2ee] dark:border-transparent font-hero-sans text-[11px] font-semibold"
                             >
                               <CheckCircle2 size={12} strokeWidth={2.1} absoluteStrokeWidth aria-hidden="true" />
                               Completado hoy
                             </span>
                           )}
                         </div>
-                        <p className="font-hero-sans text-[12.5px] sm:text-[13px] text-[#5c726c] dark:text-[#a6b7b1] line-clamp-1 mt-0.5">
+                        <p className="font-hero-sans text-[12.5px] sm:text-[13px] text-[#5c726c] dark:text-[#a1a1aa] line-clamp-1 mt-0.5">
                           {item.author}
                         </p>
                       </div>
 
-                      <span className="font-hero-display text-[26px] sm:text-[30px] font-semibold text-[#152e29] dark:text-[#f0ede6] tabular-nums leading-none shrink-0">
+                      <span className="font-hero-display text-[26px] sm:text-[30px] font-semibold text-[#152e29] dark:text-[#f3f2ee] tabular-nums leading-none shrink-0">
                         {progress.percentage}%
                       </span>
                     </div>
@@ -1142,14 +1142,14 @@ export default function ReadingProgressSection({
                       aria-valuemin={0}
                       aria-valuemax={100}
                       aria-label={`Progreso de ${item.title}: ${progress.percentage}%`}
-                      className="mt-3 h-2 w-full bg-[#efede6] dark:bg-[#1f312c] overflow-hidden"
+                      className="mt-3 h-2 w-full bg-[#efede6] dark:bg-[#252529] overflow-hidden"
                       style={{ borderRadius: '9999px' }}
                     >
                       <div
                         className={`h-full transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           progress.isCompleted
-                            ? 'bg-[#c9833b] dark:bg-[#edbd79]'
-                            : 'bg-[#0e5146] dark:bg-[#4fb39d]'
+                            ? 'bg-[#c9833b] dark:bg-[#0e5146]'
+                            : 'bg-[#0e5146] dark:bg-[#0e5146]'
                         }`}
                         style={{
                           width: `${progress.percentage}%`,
@@ -1159,22 +1159,22 @@ export default function ReadingProgressSection({
                     </div>
 
                     {/* Metadatos de páginas y fecha */}
-                    <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-hero-sans text-[12px] text-[#5c726c] dark:text-[#a6b7b1]">
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-hero-sans text-[12px] text-[#5c726c] dark:text-[#a1a1aa]">
                       <p className="tabular-nums">
-                        <strong className="font-semibold text-[#152e29] dark:text-[#f0ede6]">
+                        <strong className="font-semibold text-[#152e29] dark:text-[#f3f2ee]">
                           {progress.pagesRead}
                         </strong>{' '}
                         leídas ·{' '}
-                        <strong className="font-semibold text-[#152e29] dark:text-[#f0ede6]">
+                        <strong className="font-semibold text-[#152e29] dark:text-[#f3f2ee]">
                           {progress.remainingPages}
                         </strong>{' '}
                         restantes{' '}
-                        <span className="text-[#7c908a] dark:text-[#7f948e]">
+                        <span className="text-[#7c908a] dark:text-[#71717a]">
                           de {progress.totalPages} págs.
                         </span>
                       </p>
                       {progress.lastReadDate && (
-                        <span className="text-[11.5px] text-[#7c908a] dark:text-[#7f948e]">
+                        <span className="text-[11.5px] text-[#7c908a] dark:text-[#71717a]">
                           Último registro: {formatLogDate(progress.lastReadDate, todayStr)}
                         </span>
                       )}
@@ -1193,7 +1193,7 @@ export default function ReadingProgressSection({
                       <button
                         type="button"
                         onClick={() => openModal(item.bookId)}
-                        className="w-full sm:w-auto h-9 ps-3 pe-3.5 rounded-[10px] bg-[#f4f2eb] hover:bg-[#0e5146] dark:bg-[#192824] dark:hover:bg-[#166e5e] text-[#152e29] hover:text-white dark:text-[#f0ede6] border border-black/[0.07] hover:border-[#0e5146] dark:border-white/[0.08] dark:hover:border-[#166e5e] font-hero-sans text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer"
+                        className="w-full sm:w-auto h-9 ps-3 pe-3.5 rounded-[10px] bg-[#f4f2eb] hover:bg-[#0e5146] dark:bg-[#1e1e22] dark:hover:bg-[#edbd79] text-[#152e29] hover:text-white dark:text-[#f3f2ee] dark:hover:text-[#161618] border border-black/[0.07] hover:border-[#0e5146] dark:border-white/[0.08] dark:hover:border-[#edbd79] font-hero-sans text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer"
                       >
                         <Plus size={14} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
                         <span>Sumar páginas</span>
@@ -1215,21 +1215,21 @@ export default function ReadingProgressSection({
               size={17}
               strokeWidth={1.85}
               absoluteStrokeWidth
-              className="text-[#5c726c] dark:text-[#8ea39c]"
+              className="text-[#5c726c] dark:text-[#edbd79]"
               aria-hidden="true"
             />
-            <h2 className="font-hero-display text-[22px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#152e29] dark:text-[#f0ede6]">
+            <h2 className="font-hero-display text-[22px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#152e29] dark:text-[#f3f2ee]">
               Historial reciente
             </h2>
           </div>
-          <span className="font-hero-sans text-[12.5px] text-[#5c726c] dark:text-[#a6b7b1] tabular-nums">
+          <span className="font-hero-sans text-[12.5px] text-[#5c726c] dark:text-[#a1a1aa] tabular-nums">
             Últimas {recentLogs.length} {recentLogs.length === 1 ? 'sesión' : 'sesiones'}
           </span>
         </div>
 
-        <div className="bg-white dark:bg-[#131f1c] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.05)] dark:shadow-none">
+        <div className="bg-white dark:bg-[#18181b] border border-black/[0.07] dark:border-white/[0.08] rounded-[20px] shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.05)] dark:shadow-none">
           {recentLogs.length === 0 ? (
-            <p className="font-hero-sans text-[13.5px] text-[#5c726c] dark:text-[#a6b7b1] px-5 py-6">
+            <p className="font-hero-sans text-[13.5px] text-[#5c726c] dark:text-[#a1a1aa] px-5 py-6">
               Todavía no registraste sesiones de lectura. Cuando sumes páginas, verás acá tu actividad más reciente.
             </p>
           ) : (
@@ -1242,20 +1242,20 @@ export default function ReadingProgressSection({
                   <div className="flex items-center gap-3 min-w-0">
                     <span
                       style={{ borderRadius: '9999px' }}
-                      className="px-2.5 py-0.5 bg-[#f4f2eb] dark:bg-[#192824] text-[#485f59] dark:text-[#a6b7b1] font-hero-sans text-[11.5px] font-medium shrink-0 tabular-nums"
+                      className="px-2.5 py-0.5 bg-[#f4f2eb] dark:bg-[#1e1e22] text-[#485f59] dark:text-[#a1a1aa] font-hero-sans text-[11.5px] font-medium shrink-0 tabular-nums"
                     >
                       {formatLogDate(entry.date, todayStr)}
                     </span>
                     <Link
                       to={`/books/${entry.bookId}`}
-                      className="font-hero-sans text-[13.5px] sm:text-[14px] font-semibold text-[#152e29] hover:text-[#0e5146] dark:text-[#f0ede6] dark:hover:text-[#4fb39d] transition-[color] duration-150 truncate"
+                      className="font-hero-sans text-[13.5px] sm:text-[14px] font-semibold text-[#152e29] hover:text-[#0e5146] dark:text-[#f3f2ee] dark:hover:text-[#edbd79] transition-[color] duration-150 truncate"
                     >
                       {entry.bookTitle || 'Libro'}
                     </Link>
                     {entry.completedBook && (
                       <span
                         style={{ borderRadius: '9999px' }}
-                        className="hidden sm:inline-flex items-center px-2 py-0.5 bg-[#f7e4cd] dark:bg-[#edbd79]/15 text-[#7a4d16] dark:text-[#edbd79] font-hero-sans text-[11px] font-semibold shrink-0"
+                        className="hidden sm:inline-flex items-center px-2 py-0.5 bg-[#f7e4cd] dark:bg-[#0e5146] text-[#7a4d16] dark:text-[#f3f2ee] dark:border-transparent font-hero-sans text-[11px] font-semibold shrink-0"
                       >
                         Completado
                       </span>
@@ -1263,10 +1263,10 @@ export default function ReadingProgressSection({
                   </div>
 
                   <div className="flex items-center gap-3.5 shrink-0 font-hero-sans tabular-nums">
-                    <span className="text-[13px] sm:text-[13.5px] font-semibold text-[#0e5146] dark:text-[#4fb39d]">
+                    <span className="text-[13px] sm:text-[13.5px] font-semibold text-[#0e5146] dark:text-[#edbd79]">
                       +{entry.pagesDelta} págs.
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[12px] text-[#647a74] dark:text-[#869b94]">
+                    <span className="inline-flex items-center gap-1 text-[12px] text-[#647a74] dark:text-[#71717a]">
                       <Clock size={12.5} strokeWidth={1.85} absoluteStrokeWidth aria-hidden="true" />
                       ~{entry.minutesSpent} min
                     </span>

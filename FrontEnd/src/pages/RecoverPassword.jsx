@@ -214,14 +214,14 @@ export default function RecoverPassword() {
       {/* Atmósfera editorial sutil de fondo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(14,81,70,0.06),transparent_45%),radial-gradient(circle_at_85%_80%,rgba(237,189,121,0.12),transparent_50%)] dark:bg-[radial-gradient(circle_at_15%_20%,rgba(20,108,92,0.18),transparent_45%),radial-gradient(circle_at_85%_80%,rgba(237,189,121,0.08),transparent_50%)]"
+        className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(14,81,70,0.06),transparent_45%),radial-gradient(circle_at_85%_80%,rgba(237,189,121,0.12),transparent_50%)] dark:bg-none"
       />
 
       {/* Enlace superior minimalista para volver a iniciar sesión */}
       <div className="relative z-10 w-full max-w-[440px] mb-3 flex items-center justify-between">
         <Link
           to="/auth"
-          className="group inline-flex items-center gap-1 py-1 font-body text-sm font-medium text-primary dark:text-[#d6e8b5] hover:text-outline dark:hover:text-[#edbd79] transition-[color,transform] duration-150 ease-out active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-xs"
+          className="group inline-flex items-center gap-1 py-1 font-body text-sm font-medium text-primary dark:text-[#edbd79] hover:text-outline dark:hover:text-[#f3cc90] transition-[color,transform] duration-150 ease-out active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-xs"
         >
           <ChevronLeft
             size={16}
@@ -256,9 +256,9 @@ export default function RecoverPassword() {
                     key={idx}
                     className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ease-out ${
                       idx === stepIndex
-                        ? 'w-7 bg-primary dark:bg-secondary'
+                        ? 'w-7 bg-primary dark:bg-[#edbd79]'
                         : idx < stepIndex
-                        ? 'w-3 bg-secondary dark:bg-primary'
+                        ? 'w-3 bg-secondary dark:bg-[#0e5146]'
                         : 'w-3 bg-outline-variant/60'
                     }`}
                   />
@@ -287,7 +287,7 @@ export default function RecoverPassword() {
                       setError('')
                       setInfo('')
                     }}
-                    className="font-semibold text-primary dark:text-[#d6e8b5] hover:text-[#166e5e] dark:hover:text-[#edbd79] underline underline-offset-2 cursor-pointer"
+                    className="font-semibold text-primary dark:text-[#edbd79] hover:text-[#166e5e] dark:hover:text-[#f3cc90] underline underline-offset-2 cursor-pointer"
                   >
                     Cambiar
                   </button>
@@ -372,7 +372,7 @@ export default function RecoverPassword() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#19826f] text-white font-body text-sm font-semibold shadow-[0_2px_6px_rgba(14,81,70,0.22)] hover:shadow-[0_6px_16px_rgba(14,81,70,0.28)] transition-[background-color,box-shadow,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-body text-sm font-semibold shadow-[0_2px_6px_rgba(14,81,70,0.22)] dark:shadow-[0_2px_10px_rgba(237,189,121,0.18)] hover:shadow-[0_6px_16px_rgba(14,81,70,0.28)] dark:hover:shadow-[0_6px_18px_rgba(237,189,121,0.26)] transition-[background-color,box-shadow,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {loading ? (
                       <>
@@ -407,7 +407,7 @@ export default function RecoverPassword() {
                     <button
                       type="button"
                       onClick={handleResendCode}
-                      className="font-body text-xs font-semibold text-primary dark:text-[#d6e8b5] hover:text-[#166e5e] dark:hover:text-[#edbd79] underline underline-offset-4 decoration-primary/70 dark:decoration-[#d6e8b5]/60 transition-colors duration-150 cursor-pointer"
+                      className="font-body text-xs font-semibold text-primary dark:text-[#edbd79] hover:text-[#166e5e] dark:hover:text-[#f3cc90] underline underline-offset-4 decoration-primary/70 dark:decoration-[#edbd79]/60 hover:decoration-[#166e5e] dark:hover:decoration-[#f3cc90] transition-colors duration-150 cursor-pointer"
                     >
                       Reenviar código
                     </button>
@@ -439,7 +439,7 @@ export default function RecoverPassword() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#19826f] text-white font-body text-sm font-semibold shadow-[0_2px_6px_rgba(14,81,70,0.22)] hover:shadow-[0_6px_16px_rgba(14,81,70,0.28)] transition-[background-color,box-shadow,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-body text-sm font-semibold shadow-[0_2px_6px_rgba(14,81,70,0.22)] dark:shadow-[0_2px_10px_rgba(237,189,121,0.18)] hover:shadow-[0_6px_16px_rgba(14,81,70,0.28)] dark:hover:shadow-[0_6px_18px_rgba(237,189,121,0.26)] transition-[background-color,box-shadow,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {loading ? (
                       <>
@@ -564,7 +564,7 @@ export default function RecoverPassword() {
                   <li
                     className={`flex items-center gap-2 font-body text-xs transition-colors duration-150 ${
                       isPasswordFormatValid
-                        ? 'text-primary dark:text-[#d6e8b5] font-medium'
+                        ? 'text-primary dark:text-[#edbd79] font-medium'
                         : isPasswordFormatInvalid
                         ? 'text-error'
                         : 'text-on-surface-variant/80'
@@ -573,7 +573,7 @@ export default function RecoverPassword() {
                     <span
                       className={`inline-flex size-4 items-center justify-center rounded-full border transition-colors duration-150 ${
                         isPasswordFormatValid
-                          ? 'bg-primary border-primary text-white'
+                          ? 'bg-primary border-primary dark:bg-[#0e5146] dark:border-[#0e5146] text-white'
                           : isPasswordFormatInvalid
                           ? 'border-error text-error'
                           : 'border-outline-variant text-transparent'
@@ -586,7 +586,7 @@ export default function RecoverPassword() {
                   <li
                     className={`flex items-center gap-2 font-body text-xs transition-colors duration-150 ${
                       doPasswordsMatch
-                        ? 'text-primary dark:text-[#d6e8b5] font-medium'
+                        ? 'text-primary dark:text-[#edbd79] font-medium'
                         : isConfirmInvalid
                         ? 'text-error'
                         : 'text-on-surface-variant/80'
@@ -595,7 +595,7 @@ export default function RecoverPassword() {
                     <span
                       className={`inline-flex size-4 items-center justify-center rounded-full border transition-colors duration-150 ${
                         doPasswordsMatch
-                          ? 'bg-primary border-primary text-white'
+                          ? 'bg-primary border-primary dark:bg-[#0e5146] dark:border-[#0e5146] text-white'
                           : isConfirmInvalid
                           ? 'border-error text-error'
                           : 'border-outline-variant text-transparent'
@@ -611,7 +611,7 @@ export default function RecoverPassword() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#19826f] text-white font-body text-sm font-semibold shadow-[0_2px_6px_rgba(14,81,70,0.22)] hover:shadow-[0_6px_16px_rgba(14,81,70,0.28)] transition-[background-color,box-shadow,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-body text-sm font-semibold shadow-[0_2px_6px_rgba(14,81,70,0.22)] dark:shadow-[0_2px_10px_rgba(237,189,121,0.18)] hover:shadow-[0_6px_16px_rgba(14,81,70,0.28)] dark:hover:shadow-[0_6px_18px_rgba(237,189,121,0.26)] transition-[background-color,box-shadow,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {loading ? (
                       <>
@@ -639,10 +639,10 @@ export default function RecoverPassword() {
                   {/* Halo expansivo sutil */}
                   <span
                     aria-hidden="true"
-                    className="animate-ui-check-ring absolute inset-0 rounded-full bg-primary/18"
+                    className="animate-ui-check-ring absolute inset-0 rounded-full bg-primary/18 dark:bg-[#edbd79]/20"
                   />
                   {/* Círculo con spring.checkPop (scale 0.5 -> 1.13 -> 1) */}
-                  <div className="animate-ui-check-badge relative size-16 rounded-full bg-primary text-secondary flex items-center justify-center shadow-[0_8px_24px_rgba(14,81,70,0.28)]">
+                  <div className="animate-ui-check-badge relative size-16 rounded-full bg-primary dark:bg-[#0e5146] text-secondary dark:text-[#edbd79] dark:ring-1 dark:ring-[#edbd79]/30 flex items-center justify-center shadow-[0_8px_24px_rgba(14,81,70,0.28)] dark:shadow-[0_8px_24px_rgba(14,81,70,0.38)]">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -669,7 +669,7 @@ export default function RecoverPassword() {
                 <button
                   type="button"
                   onClick={() => navigate('/auth')}
-                  className="w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#19826f] text-white font-body text-sm font-semibold shadow-[0_2px_6px_rgba(14,81,70,0.22)] hover:shadow-[0_6px_16px_rgba(14,81,70,0.28)] transition-[background-color,box-shadow,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="w-full h-11 inline-flex items-center justify-center gap-2 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-body text-sm font-semibold shadow-[0_2px_6px_rgba(14,81,70,0.22)] dark:shadow-[0_2px_10px_rgba(237,189,121,0.18)] hover:shadow-[0_6px_16px_rgba(14,81,70,0.28)] dark:hover:shadow-[0_6px_18px_rgba(237,189,121,0.26)] transition-[background-color,box-shadow,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span>Iniciar sesión</span>
                 </button>
