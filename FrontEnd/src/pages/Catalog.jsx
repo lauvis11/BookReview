@@ -238,12 +238,12 @@ export default function Catalog() {
   const pageItems = buildPageNumbers(page, totalPages)
 
   return (
-    <main className="pt-28 md:pt-36 pb-16 md:pb-24 max-w-[1440px] mx-auto px-6 md:px-12 min-h-screen">
+    <main className="pt-24 sm:pt-28 md:pt-36 pb-16 md:pb-24 max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12 min-h-screen">
       <section>
         {/* Cabecera editorial: Título dinámico a la izquierda + Buscador universal en la misma línea a la derecha */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8 pb-6 border-b border-outline-variant/50 dark:border-[#2e2e34]">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 sm:gap-5 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-outline-variant/50 dark:border-[#2e2e34]">
           <div className="min-w-0">
-            <h1 className="font-hero-display text-4xl sm:text-5xl font-semibold tracking-[-0.02em] text-primary dark:text-[#f3f2ee] leading-[1.04]">
+            <h1 className="font-hero-display text-[32px] sm:text-4xl md:text-5xl font-semibold tracking-[-0.02em] text-primary dark:text-[#f3f2ee] leading-[1.06]">
               {genre ? (
                 <>
                   Libros de{' '}
@@ -261,7 +261,7 @@ export default function Catalog() {
                 </>
               )}
             </h1>
-            <p className="mt-2 font-hero-sans text-[15px] leading-relaxed text-on-surface-variant dark:text-[#a1a1aa] max-w-xl">
+            <p className="mt-1.5 sm:mt-2 font-hero-sans text-[13.5px] sm:text-[15px] leading-relaxed text-on-surface-variant dark:text-[#a1a1aa] max-w-xl">
               Explorá toda la colección y filtrá por género o buscá directamente por libro, autor o editorial.
             </p>
           </div>
@@ -277,7 +277,7 @@ export default function Catalog() {
         </div>
 
         {/* Layout de 2 columnas: Sidebar izquierdo sticky + Grilla de libros a la derecha */}
-        <div className="flex flex-col lg:flex-row items-start gap-7 xl:gap-10">
+        <div className="flex flex-col lg:flex-row items-start gap-5 sm:gap-7 xl:gap-10">
           <CatalogGenreSidebar
             activeGenre={genre}
             onSelectAll={handleSelectAll}
@@ -292,6 +292,7 @@ export default function Catalog() {
                 activeGenre={genre}
                 isOpen={mobileDrawerOpen}
                 onOpen={() => setMobileDrawerOpen(true)}
+                onClearGenre={handleClearGenre}
               />
             </div>
 
@@ -333,32 +334,32 @@ export default function Catalog() {
               />
             </Motion.div>
 
-            {/* Paginación numerada (1 2 3 4 5 … N) sobre LIMIT y OFFSET */}
+            {/* Paginación numerada en una sola línea (1 2 3 4 5 … N) sobre LIMIT y OFFSET */}
             {showPagination && (
               <nav
                 aria-label="Paginación del catálogo"
-                className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mt-14 md:mt-16"
+                className="flex flex-nowrap items-center justify-center gap-1 sm:gap-2 mt-12 sm:mt-14 md:mt-16 overflow-x-auto hide-scrollbar py-1"
               >
                 <button
                   type="button"
                   onClick={() => handlePageChange(page - 1)}
                   disabled={page === 1}
                   aria-label="Página anterior"
-                  className="inline-flex items-center justify-center gap-1.5 h-10 px-3 sm:pl-3 sm:pr-4 rounded-[10px] border border-outline-variant/80 dark:border-[#2e2e34] bg-white dark:bg-[#18181b] hover:border-primary/40 dark:hover:border-[#edbd79]/55 hover:bg-surface-container-low/60 dark:hover:bg-[#252529] text-primary dark:text-[#f3f2ee] dark:hover:text-[#edbd79] font-hero-sans text-xs font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out enabled:active:scale-[0.96] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer [-webkit-tap-highlight-color:transparent]"
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 size-8 sm:w-auto sm:h-10 sm:pl-3 sm:pr-4 rounded-[9px] sm:rounded-[10px] border border-outline-variant/80 dark:border-[#2e2e34] bg-white dark:bg-[#18181b] hover:border-primary/40 dark:hover:border-[#edbd79]/55 hover:bg-surface-container-low/60 dark:hover:bg-[#252529] text-primary dark:text-[#f3f2ee] dark:hover:text-[#edbd79] font-hero-sans text-xs font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out enabled:active:scale-[0.96] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer [-webkit-tap-highlight-color:transparent]"
                 >
-                  <ChevronLeft size={15} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
+                  <ChevronLeft size={14} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
                   <span className="hidden sm:inline">Anterior</span>
                 </button>
 
                 <LayoutGroup id="catalog-pagination">
-                  <div className="flex items-center gap-1 sm:gap-1.5">
+                  <div className="flex flex-nowrap items-center gap-[3px] sm:gap-1.5 shrink-0">
                     {pageItems.map((item) => {
                       if (typeof item !== 'number') {
                         return (
                           <span
                             key={item}
                             aria-hidden="true"
-                            className="inline-flex items-center justify-center w-8 h-10 font-hero-sans text-xs font-medium text-on-surface-variant dark:text-[#71717a] select-none"
+                            className="shrink-0 inline-flex items-center justify-center w-3.5 sm:w-7 h-8 sm:h-10 font-hero-sans text-[11px] sm:text-xs font-medium text-on-surface-variant dark:text-[#71717a] select-none"
                           >
                             …
                           </span>
@@ -373,7 +374,7 @@ export default function Catalog() {
                           onClick={() => handlePageChange(item)}
                           aria-label={`Ir a página ${item}`}
                           aria-current={isCurrent ? 'page' : undefined}
-                          className={`relative inline-flex items-center justify-center min-w-10 h-10 px-2.5 rounded-[10px] font-hero-sans text-xs font-semibold tabular-nums transition-[color,background-color,border-color,transform] duration-150 ease-out enabled:active:scale-[0.96] cursor-pointer [-webkit-tap-highlight-color:transparent] ${
+                          className={`relative shrink-0 inline-flex items-center justify-center min-w-[27px] sm:min-w-10 h-8 sm:h-10 px-1 sm:px-2.5 rounded-[9px] sm:rounded-[10px] font-hero-sans text-[11px] sm:text-xs font-semibold tabular-nums transition-[color,background-color,border-color,transform] duration-150 ease-out enabled:active:scale-[0.96] cursor-pointer [-webkit-tap-highlight-color:transparent] ${
                             isCurrent
                               ? 'text-white dark:text-[#161618]'
                               : 'border border-outline-variant/70 dark:border-[#2e2e34] bg-white dark:bg-[#18181b] text-primary dark:text-[#f3f2ee] hover:border-primary/40 dark:hover:border-[#edbd79]/55 hover:bg-surface-container-low/60 dark:hover:bg-[#252529] dark:hover:text-[#edbd79]'
@@ -384,7 +385,7 @@ export default function Catalog() {
                               layoutId="catalog-pagination-active"
                               aria-hidden="true"
                               transition={spring.selection}
-                              className="absolute inset-0 rounded-[10px] bg-primary dark:bg-[#edbd79] shadow-[0_4px_12px_-3px_rgba(14,81,70,0.32)] dark:shadow-[0_6px_16px_-4px_rgba(0,0,0,0.52)]"
+                              className="absolute inset-0 rounded-[9px] sm:rounded-[10px] bg-primary dark:bg-[#edbd79] shadow-[0_4px_12px_-3px_rgba(14,81,70,0.32)] dark:shadow-[0_6px_16px_-4px_rgba(0,0,0,0.52)]"
                             />
                           )}
                           <span className="relative z-10">{item}</span>
@@ -399,10 +400,10 @@ export default function Catalog() {
                   onClick={() => handlePageChange(page + 1)}
                   disabled={page >= totalPages}
                   aria-label="Página siguiente"
-                  className="inline-flex items-center justify-center gap-1.5 h-10 px-3 sm:pl-4 sm:pr-3 rounded-[10px] border border-outline-variant/80 dark:border-[#2e2e34] bg-white dark:bg-[#18181b] hover:border-primary/40 dark:hover:border-[#edbd79]/55 hover:bg-surface-container-low/60 dark:hover:bg-[#252529] text-primary dark:text-[#f3f2ee] dark:hover:text-[#edbd79] font-hero-sans text-xs font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out enabled:active:scale-[0.96] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer [-webkit-tap-highlight-color:transparent]"
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 size-8 sm:w-auto sm:h-10 sm:pl-4 sm:pr-3 rounded-[9px] sm:rounded-[10px] border border-outline-variant/80 dark:border-[#2e2e34] bg-white dark:bg-[#18181b] hover:border-primary/40 dark:hover:border-[#edbd79]/55 hover:bg-surface-container-low/60 dark:hover:bg-[#252529] text-primary dark:text-[#f3f2ee] dark:hover:text-[#edbd79] font-hero-sans text-xs font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out enabled:active:scale-[0.96] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer [-webkit-tap-highlight-color:transparent]"
                 >
                   <span className="hidden sm:inline">Siguiente</span>
-                  <ChevronRight size={15} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
+                  <ChevronRight size={14} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
                 </button>
               </nav>
             )}

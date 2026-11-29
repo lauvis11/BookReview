@@ -277,6 +277,7 @@ export function CatalogGenreMobileTrigger({
   activeGenre,
   isOpen,
   onOpen,
+  onClearGenre,
 }) {
   const matchedGenre = findGenreOption(activeGenre)
   const activeLabel = matchedGenre
@@ -286,35 +287,48 @@ export function CatalogGenreMobileTrigger({
     : 'Todo el catálogo'
 
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-expanded={isOpen}
-      aria-haspopup="dialog"
-      className="lg:hidden inline-flex items-center justify-between gap-2.5 w-full sm:w-auto h-11 pl-3.5 pr-3 rounded-xl border border-outline-variant/80 dark:border-[#2e2e34] bg-white dark:bg-[#18181b] hover:border-primary/40 dark:hover:border-[#edbd79]/55 hover:bg-surface-container-low/50 dark:hover:bg-[#252529] text-primary dark:text-[#f3f2ee] font-hero-sans text-xs font-semibold shadow-[0_4px_14px_-6px_rgba(14,81,70,0.08)] dark:shadow-[0_6px_18px_-6px_rgba(0,0,0,0.45)] transition-[background-color,border-color,color,transform] duration-150 ease-out enabled:active:scale-[0.96] cursor-pointer [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-[#edbd79]"
-    >
-      <span className="inline-flex items-center gap-2 min-w-0">
-        <SlidersHorizontal
-          size={15}
-          strokeWidth={1.9}
-          absoluteStrokeWidth
-          aria-hidden="true"
-          className="text-primary dark:text-[#edbd79] shrink-0"
-        />
-        <span className="whitespace-nowrap">Géneros</span>
-      </span>
-
-      <span
-        style={{ borderRadius: '9999px' }}
-        className={`inline-flex items-center px-2.5 py-0.5 text-[11px] font-semibold max-w-[150px] truncate ${
-          activeGenre
-            ? 'bg-primary dark:bg-[#0e5146] text-white dark:text-[#edbd79]'
-            : 'bg-[#eae6da] dark:bg-[#252529] text-on-surface-variant dark:text-[#a1a1aa]'
-        }`}
+    <div className="lg:hidden flex items-center gap-2 w-full sm:w-auto">
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-expanded={isOpen}
+        aria-haspopup="dialog"
+        className="flex-1 sm:flex-none inline-flex items-center justify-between gap-2.5 h-10 pl-3.5 pr-2.5 rounded-xl border border-outline-variant/80 dark:border-[#2e2e34] bg-white dark:bg-[#18181b] hover:border-primary/40 dark:hover:border-[#edbd79]/55 hover:bg-surface-container-low/50 dark:hover:bg-[#252529] text-primary dark:text-[#f3f2ee] font-hero-sans text-xs font-semibold shadow-[0_4px_14px_-6px_rgba(14,81,70,0.08)] dark:shadow-[0_6px_18px_-6px_rgba(0,0,0,0.45)] transition-[background-color,border-color,color,transform] duration-150 ease-out enabled:active:scale-[0.96] cursor-pointer [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-[#edbd79]"
       >
-        {activeLabel}
-      </span>
-    </button>
+        <span className="inline-flex items-center gap-2 min-w-0">
+          <SlidersHorizontal
+            size={14.5}
+            strokeWidth={1.9}
+            absoluteStrokeWidth
+            aria-hidden="true"
+            className="text-primary dark:text-[#edbd79] shrink-0"
+          />
+          <span className="whitespace-nowrap">Géneros</span>
+        </span>
+
+        <span
+          style={{ borderRadius: '9999px' }}
+          className={`inline-flex items-center px-2.5 py-0.5 text-[11px] font-semibold max-w-[165px] truncate ${
+            activeGenre
+              ? 'bg-primary dark:bg-[#0e5146] text-white dark:text-[#edbd79]'
+              : 'bg-[#eae6da] dark:bg-[#252529] text-on-surface-variant dark:text-[#a1a1aa]'
+          }`}
+        >
+          {activeLabel}
+        </span>
+      </button>
+
+      {activeGenre && onClearGenre && (
+        <button
+          type="button"
+          onClick={onClearGenre}
+          aria-label={`Quitar filtro de género ${activeLabel}`}
+          className="size-10 shrink-0 inline-flex items-center justify-center rounded-xl border border-outline-variant/80 dark:border-[#2e2e34] bg-white dark:bg-[#18181b] hover:border-primary/40 dark:hover:border-[#edbd79]/55 text-on-surface-variant dark:text-[#a1a1aa] hover:text-primary dark:hover:text-[#edbd79] transition-[background-color,border-color,color,transform] duration-150 ease-out enabled:active:scale-[0.96] cursor-pointer [-webkit-tap-highlight-color:transparent]"
+        >
+          <X size={15} strokeWidth={2.1} absoluteStrokeWidth aria-hidden="true" />
+        </button>
+      )}
+    </div>
   )
 }
 
@@ -370,13 +384,13 @@ export function CatalogGenreMobileDrawer({
             className="fixed inset-0 bg-[#18332f]/35 dark:bg-black/65 backdrop-blur-[2px]"
           />
 
-          {/* Panel lateral deslizable */}
+          {/* Panel lateral deslizable desde la derecha hacia la izquierda (diferenciado del menú izquierdo del Nav) */}
           <Motion.div
-            initial={{ x: '-100%' }}
+            initial={{ x: '100%' }}
             animate={{ x: 0 }}
-            exit={{ x: '-100%', transition: motionTransition.drawerOut }}
+            exit={{ x: '100%', transition: motionTransition.drawerOut }}
             transition={motionTransition.sheet}
-            className="fixed inset-y-0 left-0 w-[min(316px,86vw)] bg-white dark:bg-[#18181b] border-r border-outline-variant/65 dark:border-[#2e2e34] shadow-[16px_0_48px_rgba(14,81,70,0.18)] dark:shadow-[18px_0_52px_rgba(0,0,0,0.72)] flex flex-col"
+            className="fixed inset-y-0 right-0 w-[min(316px,86vw)] bg-white dark:bg-[#18181b] border-l border-outline-variant/65 dark:border-[#2e2e34] shadow-[-16px_0_48px_rgba(14,81,70,0.18)] dark:shadow-[-18px_0_52px_rgba(0,0,0,0.72)] flex flex-col"
           >
             {/* Header del drawer */}
             <div className="flex items-center justify-between gap-3 px-4 py-4 border-b border-outline-variant/50 dark:border-[#2e2e34]">
