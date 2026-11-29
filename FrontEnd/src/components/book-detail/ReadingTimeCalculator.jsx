@@ -191,7 +191,7 @@ export default function ReadingTimeCalculator({ book }) {
                   whileTap={pressTap}
                   transition={pressSpring}
                   style={{ borderRadius: '9999px' }}
-                  className="px-3.5 py-1.5 text-xs font-medium tabular-nums bg-[#f5f3ed] hover:bg-[#e9e4d9] dark:bg-[#192824] dark:hover:bg-[#223631] text-[#18332f] dark:text-[#f0ede6] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                  className="min-h-[38px] px-3.5 py-2 text-xs font-medium tabular-nums bg-[#f5f3ed] hover:bg-[#e9e4d9] dark:bg-[#192824] dark:hover:bg-[#223631] text-[#18332f] dark:text-[#f0ede6] transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
                 >
                   {preset} min
                 </Motion.button>
@@ -227,7 +227,7 @@ export default function ReadingTimeCalculator({ book }) {
                 whileTap={!isDraftValid ? undefined : pressTap}
                 transition={pressSpring}
                 style={{ borderRadius: '9999px' }}
-                className="px-4 py-1.5 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-xs font-medium transition-colors duration-150 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                className="min-h-[40px] px-5 py-2 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-xs sm:text-sm font-medium transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
               >
                 Calcular duración
               </Motion.button>
@@ -304,7 +304,7 @@ export default function ReadingTimeCalculator({ book }) {
                 onClick={handleReset}
                 whileTap={pressTap}
                 transition={pressSpring}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0e5146] dark:text-[#edbd79] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded"
+                className="inline-flex items-center gap-1.5 py-1.5 text-xs font-semibold text-[#0e5146] dark:text-[#edbd79] hover:underline [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded"
               >
                 <RotateCcw size={13} strokeWidth={1.9} absoluteStrokeWidth />
                 <span>Cambiar minutos</span>

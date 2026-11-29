@@ -559,37 +559,39 @@ function BookDetailContent() {
   const titleLength = book?.title?.trim().length || 0
   const titleSizeClass =
     titleLength > 80
-      ? 'text-2xl sm:text-3xl lg:text-[34px] leading-[1.12]'
+      ? 'text-[26px] sm:text-3xl lg:text-[34px] leading-[1.12]'
       : titleLength > 45
-        ? 'text-3xl sm:text-4xl lg:text-[42px] leading-[1.08]'
-        : 'text-4xl sm:text-[44px] lg:text-[50px] leading-[1.05]'
+        ? 'text-[30px] sm:text-4xl lg:text-[42px] leading-[1.08]'
+        : 'text-[34px] sm:text-[42px] lg:text-[50px] leading-[1.05]'
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#f3efe7] dark:bg-[#0c1412] pt-24 pb-20 px-4 sm:px-8">
+      <main className="min-h-screen bg-[#f3efe7] dark:bg-[#0c1412] pt-20 sm:pt-24 pb-16 sm:pb-20 px-0 sm:px-5 md:px-6 lg:px-8">
         <div className="max-w-[1080px] mx-auto animate-pulse">
-          <div className="h-4 w-36 rounded bg-[#18332f]/[0.08] dark:bg-white/[0.06] mb-10" />
-          <div className="grid grid-cols-1 md:grid-cols-[3.5rem_315px_minmax(0,1fr)_3.5rem] lg:grid-cols-[3.5rem_355px_minmax(0,1fr)_3.5rem]">
+          <div className="px-5 sm:px-2 mb-6 sm:mb-8 md:mb-10">
+            <div className="h-4 w-36 rounded bg-[#18332f]/[0.08] dark:bg-white/[0.06]" />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-[2rem_220px_minmax(0,1fr)_2rem] lg:grid-cols-[3.5rem_320px_minmax(0,1fr)_3.5rem] xl:grid-cols-[3.5rem_355px_minmax(0,1fr)_3.5rem]">
             <div
               aria-hidden="true"
               className="hidden md:block md:col-start-1 md:col-span-4 md:row-start-2 bg-white dark:bg-[#131f1c]"
             />
-            <div className="md:col-start-2 md:row-start-1 md:row-span-2 z-10 flex justify-center md:justify-end mb-6 md:mb-0">
-              <div className="aspect-[2/3] w-[210px] md:w-[250px] lg:w-[265px] rounded bg-[#18332f]/[0.1] dark:bg-white/[0.08]" />
+            <div className="md:col-start-2 md:row-start-1 md:row-span-2 z-10 flex justify-center md:justify-end mb-5 sm:mb-6 md:mb-0">
+              <div className="aspect-[2/3] w-[178px] sm:w-[208px] md:w-[210px] lg:w-[255px] xl:w-[265px] rounded bg-[#18332f]/[0.1] dark:bg-white/[0.08]" />
             </div>
-            <div className="md:col-start-3 md:row-start-1 z-10 md:pl-16 lg:pl-20 pb-8 md:min-h-[150px] space-y-3">
-              <div className="h-11 w-4/5 rounded-lg bg-[#18332f]/[0.08] dark:bg-white/[0.06]" />
+            <div className="md:col-start-3 md:row-start-1 z-10 px-5 sm:px-8 md:px-0 md:pl-10 lg:pl-16 xl:pl-20 pb-6 sm:pb-7 md:pb-8 md:min-h-[140px] lg:min-h-[150px] space-y-3 flex flex-col items-center md:items-start">
+              <div className="h-10 sm:h-11 w-4/5 rounded-lg bg-[#18332f]/[0.08] dark:bg-white/[0.06]" />
               <div className="h-5 w-40 rounded bg-[#18332f]/[0.07] dark:bg-white/[0.06]" />
             </div>
-            <div className="md:col-start-3 md:row-start-2 z-10 bg-white dark:bg-[#131f1c] md:bg-transparent px-6 py-8 md:p-0 md:pl-16 lg:pl-20 md:pt-8 space-y-6">
+            <div className="md:col-start-3 md:row-start-2 z-10 bg-white dark:bg-[#131f1c] md:bg-transparent rounded-t-[24px] md:rounded-none px-5 sm:px-8 py-7 md:p-0 md:pl-10 lg:pl-16 xl:pl-20 md:pt-8 space-y-6">
               <div className="flex gap-3">
                 <div
                   style={{ borderRadius: '9999px' }}
-                  className="h-11 w-48 bg-[#18332f]/[0.1] dark:bg-white/[0.08]"
+                  className="h-11 flex-1 sm:flex-none sm:w-48 bg-[#18332f]/[0.1] dark:bg-white/[0.08]"
                 />
                 <div
                   style={{ borderRadius: '9999px' }}
-                  className="h-11 w-11 bg-[#18332f]/[0.06] dark:bg-white/[0.06]"
+                  className="h-11 w-11 shrink-0 bg-[#18332f]/[0.06] dark:bg-white/[0.06]"
                 />
               </div>
               <div className="h-px bg-[#18332f]/[0.08] dark:bg-white/[0.08]" />
@@ -633,13 +635,13 @@ function BookDetailContent() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f3efe7] dark:bg-[#0c1412] text-[#18332f] dark:text-[#f0ede6] font-hero-sans pt-24 md:pt-28 pb-20 md:pb-28">
-      <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
+    <main className="min-h-screen bg-[#f3efe7] dark:bg-[#0c1412] text-[#18332f] dark:text-[#f0ede6] font-hero-sans pt-20 sm:pt-24 md:pt-28 pb-16 sm:pb-20 md:pb-28">
+      <div className="max-w-[1080px] mx-auto px-0 sm:px-5 md:px-6 lg:px-8">
         {/* Subtle Back Link */}
-        <nav aria-label="Navegación de retorno" className="mb-8 md:mb-10 px-2 sm:px-4">
+        <nav aria-label="Navegación de retorno" className="mb-5 sm:mb-7 md:mb-10 px-5 sm:px-2 md:px-3">
           <Link
             to="/catalog"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#5d726c] hover:text-[#18332f] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e5146] rounded"
+            className="inline-flex items-center gap-2 py-1.5 -ml-1.5 px-1.5 text-xs sm:text-sm font-medium text-[#5d726c] hover:text-[#18332f] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] transition-colors duration-150 [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e5146] rounded"
           >
             <ArrowLeft size={15} strokeWidth={1.75} absoluteStrokeWidth />
             <span>Volver al catálogo</span>
@@ -650,7 +652,7 @@ function BookDetailContent() {
         {/* Single CSS Grid locks the top of the Title to the exact top edge of the Book Cover regardless of title line count */}
         <section
           aria-labelledby="book-title-heading"
-          className="relative grid grid-cols-1 md:grid-cols-[3.5rem_315px_minmax(0,1fr)_3.5rem] lg:grid-cols-[3.5rem_355px_minmax(0,1fr)_3.5rem] items-start"
+          className="relative grid grid-cols-1 md:grid-cols-[2rem_220px_minmax(0,1fr)_2rem] lg:grid-cols-[3.5rem_320px_minmax(0,1fr)_3.5rem] xl:grid-cols-[3.5rem_355px_minmax(0,1fr)_3.5rem] items-start"
         >
           {/* Full-width white sheet backdrop for Row 2 on md+ (automatically begins right below Title+Author) */}
           <div
@@ -659,7 +661,7 @@ function BookDetailContent() {
           />
 
           {/* Book Cover: spans Row 1 & Row 2 on md+, anchored cleanly to the top edge of Row 1 */}
-          <div className="md:col-start-2 md:row-start-1 md:row-span-2 z-10 self-start flex justify-center md:justify-end mb-7 md:mb-0 md:pb-2">
+          <div className="md:col-start-2 md:row-start-1 md:row-span-2 z-10 self-start flex justify-center md:justify-end mb-5 sm:mb-6 md:mb-0 md:pb-2">
             <Motion.div
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, filter: blur.surface }}
               animate={{
@@ -670,9 +672,9 @@ function BookDetailContent() {
                   ? motionTransition.fade
                   : { ...spring.entrance, opacity: motionTransition.reveal },
               }}
-              className="w-[210px] sm:w-[235px] md:w-[250px] lg:w-[265px]"
+              className="w-[178px] sm:w-[208px] md:w-[210px] lg:w-[255px] xl:w-[265px]"
             >
-              <div className="relative aspect-[2/3] w-full rounded-[3px] overflow-hidden bg-[#e7e2d7] dark:bg-[#192824] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 shadow-[-16px_26px_44px_-12px_rgba(24,51,47,0.34),0_10px_22px_-8px_rgba(24,51,47,0.18)] dark:shadow-[-18px_28px_52px_-12px_rgba(0,0,0,0.8)]">
+              <div className="relative aspect-[2/3] w-full rounded-[3px] overflow-hidden bg-[#e7e2d7] dark:bg-[#192824] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 shadow-[-12px_20px_36px_-10px_rgba(24,51,47,0.32),0_8px_18px_-6px_rgba(24,51,47,0.16)] md:shadow-[-16px_26px_44px_-12px_rgba(24,51,47,0.34),0_10px_22px_-8px_rgba(24,51,47,0.18)] dark:shadow-[-18px_28px_52px_-12px_rgba(0,0,0,0.8)]">
                 {book.img ? (
                   <img
                     src={book.img}
@@ -702,9 +704,9 @@ function BookDetailContent() {
             </Motion.div>
           </div>
 
-          {/* Row 1 Right: Title & Author — ALWAYS starts on the exact same top line as the Book Cover */}
-          <div className="md:col-start-3 md:row-start-1 z-10 self-start px-2 sm:px-6 md:px-0 md:pl-16 lg:pl-20 pb-7 md:pb-8 md:min-h-[150px] min-w-0">
-            <div className="space-y-2.5 max-w-[520px]">
+          {/* Row 1 Right: Title & Author — centered on mobile below cover, top-aligned with cover on md+ */}
+          <div className="md:col-start-3 md:row-start-1 z-10 self-start px-5 sm:px-8 md:px-0 md:pl-10 lg:pl-16 xl:pl-20 pb-6 sm:pb-7 md:pb-8 md:min-h-[140px] lg:min-h-[150px] min-w-0 text-center md:text-left">
+            <div className="space-y-2 sm:space-y-2.5 max-w-[520px] mx-auto md:mx-0">
               <h1
                 id="book-title-heading"
                 className={`font-hero-display ${titleSizeClass} font-medium text-[#18332f] dark:text-[#f0ede6] tracking-[-0.015em] text-balance break-words`}
@@ -713,7 +715,7 @@ function BookDetailContent() {
               </h1>
 
               {authorsText && (
-                <p className="text-[15px] sm:text-base font-semibold text-[#4a615b] dark:text-[#a6b7b1] pt-0.5">
+                <p className="text-[14.5px] sm:text-base font-semibold text-[#4a615b] dark:text-[#a6b7b1] pt-0.5">
                   {authorsText}
                 </p>
               )}
@@ -721,11 +723,11 @@ function BookDetailContent() {
           </div>
 
           {/* Row 2 Right: Actions + Hairline + Valoración & Páginas + Tu calificación */}
-          <div className="md:col-start-3 md:row-start-2 z-10 bg-white dark:bg-[#131f1c] md:bg-transparent px-6 sm:px-10 md:px-0 md:pl-16 lg:pl-20 pt-7 md:pt-8 pb-2 space-y-6 min-w-0">
-              {/* Action Row */}
+          <div className="md:col-start-3 md:row-start-2 z-10 bg-white dark:bg-[#131f1c] md:bg-transparent rounded-t-[24px] md:rounded-none px-5 sm:px-8 md:px-0 md:pl-10 lg:pl-16 xl:pl-20 pt-7 md:pt-8 pb-2 space-y-6 min-w-0">
+              {/* Action Row — always single line with sleek mobile sizing & breathing room */}
               {isAuthenticated ? (
-                <div className="flex flex-wrap items-center gap-3">
-                  {/* Primary Status Pill (no arrow icon) */}
+                <div className="flex flex-nowrap items-center justify-between sm:justify-start gap-3 sm:gap-3.5">
+                  {/* Primary Status Pill */}
                   <Motion.button
                     ref={statusTriggerRef}
                     type="button"
@@ -735,7 +737,7 @@ function BookDetailContent() {
                     aria-haspopup="dialog"
                     aria-expanded={statusModalOpen}
                     style={{ borderRadius: '9999px' }}
-                    className="inline-flex items-center justify-center gap-2.5 ps-5 pe-6 py-3 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-sm font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                    className="shrink-0 min-h-[40px] sm:min-h-[44px] inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 sm:ps-5 sm:pe-6 py-2 sm:py-2.5 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-[13px] sm:text-sm font-medium transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
                   >
                     <span className="relative inline-flex items-center justify-center w-4 h-4">
                       <AnimatePresence mode="popLayout" initial={false}>
@@ -760,7 +762,7 @@ function BookDetailContent() {
                             transition: swapTransition,
                           }}
                         >
-                          <StatusButtonIcon size={16} strokeWidth={1.85} absoluteStrokeWidth />
+                          <StatusButtonIcon size={15} strokeWidth={1.85} absoluteStrokeWidth />
                         </Motion.span>
                       </AnimatePresence>
                     </span>
@@ -800,7 +802,7 @@ function BookDetailContent() {
                   </Motion.button>
 
                   {/* Circular Utility Actions: Favorite + Ask Lib */}
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-3 shrink-0">
                     <Motion.button
                       type="button"
                       onClick={handleFavorite}
@@ -810,7 +812,7 @@ function BookDetailContent() {
                       whileTap={pressTap}
                       transition={pressTransition}
                       style={{ borderRadius: '9999px' }}
-                      className={`w-11 h-11 flex items-center justify-center transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] ${
+                      className={`w-10 h-10 sm:w-11 sm:h-11 shrink-0 flex items-center justify-center transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] ${
                         isFavorite
                           ? 'bg-[#f7e4cd]/85 dark:bg-[#3a2b17] text-[#a35e18] dark:text-[#edbd79]'
                           : 'bg-[#f5f3ed] hover:bg-[#ebe7dd] dark:bg-[#192824] dark:hover:bg-[#223631] text-[#18332f] dark:text-[#f0ede6]'
@@ -840,7 +842,7 @@ function BookDetailContent() {
                             }}
                           >
                             <Heart
-                              size={17}
+                              size={16}
                               strokeWidth={1.75}
                               absoluteStrokeWidth
                               className={isFavorite ? 'fill-current' : ''}
@@ -858,18 +860,18 @@ function BookDetailContent() {
                       whileTap={pressTap}
                       transition={pressTransition}
                       style={{ borderRadius: '9999px' }}
-                      className="w-11 h-11 flex items-center justify-center bg-gradient-to-br from-[#0e5b4f] to-[#0e5146] dark:from-[#19826f] dark:to-[#146c5c] text-white border border-transparent dark:border-[#edbd79]/30 shadow-[0_6px_20px_rgba(14,81,70,0.38),0_2px_6px_rgba(24,51,47,0.14)] hover:shadow-[0_10px_24px_rgba(14,81,70,0.48),0_0_0_5px_rgba(14,91,79,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.52),0_2px_8px_rgba(20,108,92,0.32)] dark:hover:shadow-[0_10px_26px_rgba(0,0,0,0.6),0_0_0_5px_rgba(237,189,121,0.14)] transition-shadow duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
+                      className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 flex items-center justify-center bg-gradient-to-br from-[#0e5b4f] to-[#0e5146] dark:from-[#19826f] dark:to-[#146c5c] text-white border border-transparent dark:border-[#edbd79]/30 shadow-[0_6px_20px_rgba(14,81,70,0.38),0_2px_6px_rgba(24,51,47,0.14)] hover:shadow-[0_10px_24px_rgba(14,81,70,0.48),0_0_0_5px_rgba(14,91,79,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.52),0_2px_8px_rgba(20,108,92,0.32)] dark:hover:shadow-[0_10px_26px_rgba(0,0,0,0.6),0_0_0_5px_rgba(237,189,121,0.14)] transition-shadow duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                     >
-                      <AiSparkleIcon size={19} />
+                      <AiSparkleIcon size={18} />
                     </Motion.button>
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-nowrap items-center justify-between sm:justify-start gap-3 sm:gap-3.5">
                   <Link
                     to="/auth"
                     style={{ borderRadius: '9999px' }}
-                    className="inline-flex items-center px-6 py-3 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                    className="shrink-0 min-h-[40px] sm:min-h-[44px] inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-2.5 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-[13px] sm:text-sm font-medium transition-colors duration-150 [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
                   >
                     <span>Iniciar sesión para guardar</span>
                   </Link>
@@ -882,9 +884,9 @@ function BookDetailContent() {
                     whileTap={pressTap}
                     transition={pressTransition}
                     style={{ borderRadius: '9999px' }}
-                    className="w-11 h-11 flex items-center justify-center bg-gradient-to-br from-[#0e5b4f] to-[#0e5146] dark:from-[#19826f] dark:to-[#146c5c] text-white border border-transparent dark:border-[#edbd79]/30 shadow-[0_6px_20px_rgba(14,81,70,0.38),0_2px_6px_rgba(24,51,47,0.14)] hover:shadow-[0_10px_24px_rgba(14,81,70,0.48),0_0_0_5px_rgba(14,91,79,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.52),0_2px_8px_rgba(20,108,92,0.32)] dark:hover:shadow-[0_10px_26px_rgba(0,0,0,0.6),0_0_0_5px_rgba(237,189,121,0.14)] transition-shadow duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
+                    className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 flex items-center justify-center bg-gradient-to-br from-[#0e5b4f] to-[#0e5146] dark:from-[#19826f] dark:to-[#146c5c] text-white border border-transparent dark:border-[#edbd79]/30 shadow-[0_6px_20px_rgba(14,81,70,0.38),0_2px_6px_rgba(24,51,47,0.14)] hover:shadow-[0_10px_24px_rgba(14,81,70,0.48),0_0_0_5px_rgba(14,91,79,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.52),0_2px_8px_rgba(20,108,92,0.32)] dark:hover:shadow-[0_10px_26px_rgba(0,0,0,0.6),0_0_0_5px_rgba(237,189,121,0.14)] transition-shadow duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                   >
-                    <AiSparkleIcon size={19} />
+                    <AiSparkleIcon size={18} />
                   </Motion.button>
                 </div>
               )}
@@ -895,7 +897,7 @@ function BookDetailContent() {
               {/* Minimalist Borderless Ranking & Pages Stack */}
               <div className="space-y-5">
                 {/* Row 1: Valoración (same-size aligned X / 5) + Páginas side by side */}
-                <div className="flex flex-wrap items-start gap-x-12 gap-y-4">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-start gap-x-6 sm:gap-x-12 gap-y-4">
                   <div>
                     <span className="block text-[13px] font-semibold text-[#5d726c] dark:text-[#a6b7b1]">
                       Valoración
@@ -950,11 +952,11 @@ function BookDetailContent() {
                       ) : null}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <div className="flex flex-wrap items-center gap-x-3.5 sm:gap-x-4 gap-y-2">
                       <div
                         role="radiogroup"
                         aria-label="Calificar este libro de 1 a 5 estrellas"
-                        className="flex items-center -ml-1.5"
+                        className="flex items-center -ml-2 sm:-ml-1.5"
                         onMouseLeave={canHover ? () => setHoveredStar(0) : undefined}
                       >
                         {[1, 2, 3, 4, 5].map((starValue) => {
@@ -973,7 +975,7 @@ function BookDetailContent() {
                               onMouseEnter={canHover ? () => setHoveredStar(starValue) : undefined}
                               whileTap={pressTap}
                               transition={pressTransition}
-                              className={`p-1.5 rounded-lg cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] disabled:opacity-60 ${
+                              className={`min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 sm:p-1.5 rounded-lg [-webkit-tap-highlight-color:transparent] cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] disabled:opacity-60 ${
                                 isFilled
                                   ? 'text-[#c9833b] dark:text-[#edbd79]'
                                   : 'text-[#18332f]/20 dark:text-white/20 hover:text-[#c9833b]/70 dark:hover:text-[#edbd79]/70'
@@ -1001,11 +1003,11 @@ function BookDetailContent() {
         </section>
 
         {/* ==================== WHITE SHEET CONTINUATION: SINOPSIS, CALCULADORA, METADATA & RESEÑAS ==================== */}
-        <div className="bg-white dark:bg-[#131f1c] px-6 sm:px-10 md:px-14 pt-10 md:pt-12 pb-12 md:pb-16 shadow-[0_1px_0_rgba(24,51,47,0.04)] dark:shadow-none">
-          {/* LOWER ROW: Left = Sinopsis + Simplified Calculator | Right = Clean Editorial Details */}
-          <div className="pt-10 border-t border-[#18332f]/[0.07] dark:border-white/[0.08] grid grid-cols-1 md:grid-cols-[1.12fr_0.88fr] gap-10 md:gap-12 lg:gap-14 items-start">
-            {/* ==================== LEFT COLUMN: SINOPSIS + CALCULADORA ==================== */}
-            <div className="min-w-0 space-y-10">
+        <div className="bg-white dark:bg-[#131f1c] sm:rounded-b-[24px] md:rounded-none px-5 sm:px-8 lg:px-14 pt-8 sm:pt-10 md:pt-12 pb-12 md:pb-16 shadow-[0_1px_0_rgba(24,51,47,0.04)] dark:shadow-none">
+          {/* LOWER ROW: Mobile order = Sinopsis -> Detalles -> Calculadora | Desktop = Left (Sinopsis + Calculadora), Right (Detalles) */}
+          <div className="pt-8 sm:pt-10 border-t border-[#18332f]/[0.07] dark:border-white/[0.08] grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] lg:grid-cols-[1.12fr_0.88fr] gap-y-8 md:gap-y-10 md:gap-x-10 lg:gap-x-14 items-start">
+            {/* 1. SINOPSIS */}
+            <div className="order-1 md:col-start-1 md:row-start-1 min-w-0">
               {synopsisText ? (
                 <section aria-labelledby="synopsis-heading">
                   <h2
@@ -1041,68 +1043,71 @@ function BookDetailContent() {
                   Este libro todavía no tiene sinopsis cargada.
                 </p>
               )}
-
-              {/* Simplified 2-Step Reading Time Calculator right under Sinopsis */}
-              <ReadingTimeCalculator key={book.id || id} book={book} />
             </div>
 
-            {/* ==================== RIGHT COLUMN: CLEAN EDITORIAL METADATA ==================== */}
-            <aside aria-label="Detalles de la edición" className="space-y-7 min-w-0">
-              {/* Autor */}
-              {authorsText && (
-                <div>
-                  <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
-                    Autor
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1]">
-                    {authorsText}
-                  </p>
-                </div>
-              )}
-
-              {/* Editorial */}
-              <div>
-                <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
-                  Editorial
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1]">
-                  {book.editorial || 'Edición independiente'}
-                </p>
-              </div>
-
-              {/* Publicación */}
-              {book.year && (
-                <div>
-                  <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
-                    Publicación
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1] tabular-nums">
-                    {book.year}
-                  </p>
-                </div>
-              )}
-
-              {/* Géneros */}
-              {genresList.length > 0 && (
-                <div>
-                  <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
-                    Géneros
-                  </h3>
-                  <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1 text-sm text-[#4a615b] dark:text-[#a6b7b1]">
-                    {genresList.map((genre, idx) => (
-                      <span key={genre} className="inline-flex items-center">
-                        <Link
-                          to={`/catalog?genre=${encodeURIComponent(genre)}`}
-                          className="hover:text-[#0e5146] dark:hover:text-[#edbd79] hover:underline transition-colors duration-150"
-                        >
-                          {genre}
-                        </Link>
-                        {idx < genresList.length - 1 && <span aria-hidden="true">,</span>}
-                      </span>
-                    ))}
+            {/* 2. DETALLES (Autor, Editorial, etc.) — 2nd on mobile, right column on md+ */}
+            <aside
+              aria-label="Detalles de la edición"
+              className="order-2 md:col-start-2 md:row-start-1 md:row-span-2 pt-8 border-t border-[#18332f]/[0.07] dark:border-white/[0.08] md:pt-0 md:border-t-0 space-y-6 md:space-y-7 min-w-0"
+            >
+              {/* Compact 2-column grid on mobile, single editorial stack on md+ */}
+              <div className="grid grid-cols-2 md:grid-cols-1 gap-x-6 gap-y-5 md:gap-y-7">
+                {/* Autor */}
+                {authorsText && (
+                  <div className="min-w-0">
+                    <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                      Autor
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1] break-words">
+                      {authorsText}
+                    </p>
                   </div>
+                )}
+
+                {/* Editorial */}
+                <div className="min-w-0">
+                  <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                    Editorial
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1] break-words">
+                    {book.editorial || 'Edición independiente'}
+                  </p>
                 </div>
-              )}
+
+                {/* Publicación */}
+                {book.year && (
+                  <div className="min-w-0">
+                    <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                      Publicación
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1] tabular-nums">
+                      {book.year}
+                    </p>
+                  </div>
+                )}
+
+                {/* Géneros */}
+                {genresList.length > 0 && (
+                  <div className="min-w-0">
+                    <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                      Géneros
+                    </h3>
+                    <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1 text-sm text-[#4a615b] dark:text-[#a6b7b1]">
+                      {genresList.map((genre, idx) => (
+                        <span key={genre} className="inline-flex items-center">
+                          <Link
+                            to={`/catalog?genre=${encodeURIComponent(genre)}`}
+                            className="hover:text-[#0e5146] dark:hover:text-[#edbd79] hover:underline transition-colors duration-150"
+                          >
+                            {genre}
+                          </Link>
+                          {idx < genresList.length - 1 && <span aria-hidden="true">,</span>}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
 
               {/* Minimalist Reading Progress (only when user has pages logged) */}
               {bookProgress && (
@@ -1161,7 +1166,7 @@ function BookDetailContent() {
                     whileTap={pressTap}
                     transition={pressTransition}
                     style={{ borderRadius: '9999px' }}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#0e5146] hover:bg-[#146c5c] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-xs sm:text-sm font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#0e5146] hover:bg-[#146c5c] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-xs sm:text-sm font-medium transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
                   >
                     <AiSparkleIcon size={14} className="text-[#edbd79]" />
                     <span>Preguntar a Lib</span>
@@ -1170,11 +1175,16 @@ function BookDetailContent() {
                 </div>
               </div>
             </aside>
+
+            {/* 3. CALCULADORA — after Autor/Editorial/etc. on mobile, below Sinopsis on md+ */}
+            <div className="order-3 md:col-start-1 md:row-start-2 min-w-0">
+              <ReadingTimeCalculator key={book.id || id} book={book} />
+            </div>
           </div>
           {/* ==================== REVIEWS SECTION INSIDE WHITE SHEET (SEPARATED BY SUBTLE BORDER) ==================== */}
           <section
             aria-labelledby="reviews-heading"
-            className="mt-14 md:mt-16 -mx-6 sm:-mx-10 md:-mx-14 px-6 sm:px-10 md:px-14 pt-10 md:pt-12 border-t border-[#18332f]/[0.11] dark:border-white/[0.1]"
+            className="mt-12 md:mt-16 -mx-5 sm:-mx-8 lg:-mx-14 px-5 sm:px-8 lg:px-14 pt-9 sm:pt-10 md:pt-12 border-t border-[#18332f]/[0.11] dark:border-white/[0.1]"
           >
             <div className="max-w-[740px] space-y-8">
               <div className="flex items-baseline justify-between gap-4">
@@ -1430,7 +1440,7 @@ function BookDetailContent() {
                                   transition={disclosureTransition}
                                   style={{ overflow: 'hidden' }}
                                 >
-                                  <div className="mt-4 pl-4 border-l border-[#18332f]/[0.12] dark:border-white/[0.12] space-y-3.5">
+                                  <div className="mt-4 pl-3 sm:pl-4 border-l border-[#18332f]/[0.12] dark:border-white/[0.12] space-y-3.5">
                                     {loadingReplies[comment.id] ? (
                                       <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1]">
                                         Cargando respuestas...
@@ -1681,7 +1691,7 @@ function StatusModal({ currentStatus, onClose, onSelect, onRemove }) {
           ...hidden,
           transition: dismissTransition,
         }}
-        className="w-full max-w-sm bg-white dark:bg-[#131f1c] border border-[#18332f]/[0.1] dark:border-white/[0.1] rounded-[20px] shadow-[0_24px_64px_-16px_rgba(12,20,18,0.38)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.8)] overflow-hidden overscroll-contain"
+        className="w-full max-w-sm max-h-[85dvh] overflow-y-auto bg-white dark:bg-[#131f1c] border border-[#18332f]/[0.1] dark:border-white/[0.1] rounded-[20px] shadow-[0_24px_64px_-16px_rgba(12,20,18,0.38)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.8)] overscroll-contain"
       >
         <div className="px-5 py-4 border-b border-[#18332f]/[0.08] dark:border-white/[0.08] flex items-center justify-between gap-3">
           <h3
@@ -1713,7 +1723,7 @@ function StatusModal({ currentStatus, onClose, onSelect, onRemove }) {
                 onClick={() => onSelect(option.id)}
                 whileTap={reduce ? undefined : { transform: `scale(${scale.choice})` }}
                 transition={pressTransition}
-                className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl border text-left transition-[background-color,border-color] duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] ${
+                className={`w-full min-h-[48px] flex items-center gap-3.5 px-3 py-2.5 rounded-xl border text-left transition-[background-color,border-color] duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] ${
                   isSelected
                     ? 'bg-[#f2f5f0] dark:bg-[#192824] border-[#0e5146]/30 dark:border-[#edbd79]/35'
                     : 'border-transparent hover:bg-[#f8f7f2] dark:hover:bg-white/[0.04]'
