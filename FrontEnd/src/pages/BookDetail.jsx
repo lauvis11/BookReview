@@ -40,6 +40,13 @@ import { getUserRating, saveRating } from '../api/rating'
 import { deleteStatus, getByStatus, saveStatus } from '../api/status'
 import ReadingTimeCalculator from '../components/book-detail/ReadingTimeCalculator'
 import AiSparkleIcon from '../components/ui/AiSparkleIcon'
+import ScrollReveal from '../components/ui/ScrollReveal'
+import {
+  REVEAL_EASE_EXPO,
+  REVEAL_EASE_OUT,
+  getRevealStyle,
+  useMountReveal,
+} from '../utils/revealMotion'
 import { useAuth } from '../context/AuthContext'
 import { useSEO } from '../hooks/useSEO'
 import {
@@ -131,6 +138,7 @@ function BookDetailContent() {
 
   const [book, setBook] = useState(null)
   const [loading, setLoading] = useState(true)
+  const heroRevealed = useMountReveal(!loading && Boolean(book))
   const [myRating, setMyRating] = useState(null)
   const [hoveredStar, setHoveredStar] = useState(0)
   const [ratingBusy, setRatingBusy] = useState(false)
@@ -638,7 +646,16 @@ function BookDetailContent() {
     <main className="min-h-screen bg-[#f3efe7] dark:bg-[#0c1412] text-[#18332f] dark:text-[#f0ede6] font-hero-sans pt-20 sm:pt-24 md:pt-28 pb-16 sm:pb-20 md:pb-28">
       <div className="max-w-[1080px] mx-auto px-0 sm:px-5 md:px-6 lg:px-8">
         {/* Subtle Back Link */}
-        <nav aria-label="Navegación de retorno" className="mb-5 sm:mb-7 md:mb-10 px-5 sm:px-2 md:px-3">
+        <nav
+          aria-label="Navegación de retorno"
+          className="mb-5 sm:mb-7 md:mb-10 px-5 sm:px-2 md:px-3"
+          style={getRevealStyle(heroRevealed, {
+            delay: 0,
+            duration: 380,
+            distance: 8,
+            ease: REVEAL_EASE_OUT,
+          })}
+        >
           <Link
             to="/catalog"
             className="inline-flex items-center gap-2 py-1.5 -ml-1.5 px-1.5 text-xs sm:text-sm font-medium text-[#5d726c] hover:text-[#18332f] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] transition-colors duration-150 [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e5146] rounded"
@@ -660,18 +677,16 @@ function BookDetailContent() {
             className="hidden md:block md:col-start-1 md:col-span-4 md:row-start-2 self-stretch bg-white dark:bg-[#131f1c] pointer-events-none"
           />
 
-          {/* Book Cover: spans Row 1 & Row 2 on md+, anchored cleanly to the top edge of Row 1 */}
+          {/* Book Cover: spans Row 1 & Row 2 on md+, GPU-composited entrance (no filter blur) */}
           <div className="md:col-start-2 md:row-start-1 md:row-span-2 z-10 self-start flex justify-center md:justify-end mb-5 sm:mb-6 md:mb-0 md:pb-2">
-            <Motion.div
-              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, filter: blur.surface }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                filter: 'blur(0px)',
-                transition: reduce
-                  ? motionTransition.fade
-                  : { ...spring.entrance, opacity: motionTransition.reveal },
-              }}
+            <div
+              style={getRevealStyle(heroRevealed, {
+                delay: 40,
+                duration: 520,
+                distance: 16,
+                scaleFrom: 0.985,
+                ease: REVEAL_EASE_EXPO,
+              })}
               className="w-[178px] sm:w-[208px] md:w-[210px] lg:w-[255px] xl:w-[265px]"
             >
               <div className="relative aspect-[2/3] w-full rounded-[3px] overflow-hidden bg-[#e7e2d7] dark:bg-[#192824] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 shadow-[-12px_20px_36px_-10px_rgba(24,51,47,0.32),0_8px_18px_-6px_rgba(24,51,47,0.16)] md:shadow-[-16px_26px_44px_-12px_rgba(24,51,47,0.34),0_10px_22px_-8px_rgba(24,51,47,0.18)] dark:shadow-[-18px_28px_52px_-12px_rgba(0,0,0,0.8)]">
@@ -701,11 +716,19 @@ function BookDetailContent() {
                   className="pointer-events-none absolute inset-y-0 left-[12px] w-px bg-white/25"
                 />
               </div>
-            </Motion.div>
+            </div>
           </div>
 
           {/* Row 1 Right: Title & Author — centered on mobile below cover, top-aligned with cover on md+ */}
-          <div className="md:col-start-3 md:row-start-1 z-10 self-start px-5 sm:px-8 md:px-0 md:pl-10 lg:pl-16 xl:pl-20 pb-6 sm:pb-7 md:pb-8 md:min-h-[140px] lg:min-h-[150px] min-w-0 text-center md:text-left">
+          <div
+            style={getRevealStyle(heroRevealed, {
+              delay: 95,
+              duration: 480,
+              distance: 12,
+              ease: REVEAL_EASE_OUT,
+            })}
+            className="md:col-start-3 md:row-start-1 z-10 self-start px-5 sm:px-8 md:px-0 md:pl-10 lg:pl-16 xl:pl-20 pb-6 sm:pb-7 md:pb-8 md:min-h-[140px] lg:min-h-[150px] min-w-0 text-center md:text-left"
+          >
             <div className="space-y-2 sm:space-y-2.5 max-w-[520px] mx-auto md:mx-0">
               <h1
                 id="book-title-heading"
@@ -724,6 +747,14 @@ function BookDetailContent() {
 
           {/* Row 2 Right: Actions + Hairline + Valoración & Páginas + Tu calificación */}
           <div className="md:col-start-3 md:row-start-2 z-10 bg-white dark:bg-[#131f1c] md:bg-transparent rounded-t-[24px] md:rounded-none px-5 sm:px-8 md:px-0 md:pl-10 lg:pl-16 xl:pl-20 pt-7 md:pt-8 pb-2 space-y-6 min-w-0">
+            <div
+              style={getRevealStyle(heroRevealed, {
+                delay: 155,
+                duration: 460,
+                distance: 12,
+                ease: REVEAL_EASE_OUT,
+              })}
+            >
               {/* Action Row — always single line with sleek mobile sizing & breathing room */}
               {isAuthenticated ? (
                 <div className="flex flex-nowrap items-center justify-between sm:justify-start gap-3 sm:gap-3.5">
@@ -891,11 +922,22 @@ function BookDetailContent() {
                 </div>
               )}
 
-              {/* Subtle Hairline Rule */}
-              <div className="h-px w-full bg-[#18332f]/[0.08] dark:bg-white/[0.08]" />
+            </div>
 
-              {/* Minimalist Borderless Ranking & Pages Stack */}
-              <div className="space-y-5">
+              {/* Subtle Hairline Rule + Ranking & Pages Stack */}
+              <div
+                style={getRevealStyle(heroRevealed, {
+                  delay: 220,
+                  duration: 480,
+                  distance: 12,
+                  ease: REVEAL_EASE_OUT,
+                })}
+                className="space-y-6"
+              >
+                <div className="h-px w-full bg-[#18332f]/[0.08] dark:bg-white/[0.08]" />
+
+                {/* Minimalist Borderless Ranking & Pages Stack */}
+                <div className="space-y-5">
                 {/* Row 1: Valoración (same-size aligned X / 5) + Páginas side by side */}
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-start gap-x-6 sm:gap-x-12 gap-y-4">
                   <div>
@@ -998,6 +1040,7 @@ function BookDetailContent() {
                     </div>
                   </div>
                 )}
+                </div>
               </div>
             </div>
         </section>
@@ -1007,7 +1050,13 @@ function BookDetailContent() {
           {/* LOWER ROW: Mobile order = Sinopsis -> Detalles -> Calculadora | Desktop = Left (Sinopsis + Calculadora), Right (Detalles) */}
           <div className="pt-8 sm:pt-10 border-t border-[#18332f]/[0.07] dark:border-white/[0.08] grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] lg:grid-cols-[1.12fr_0.88fr] gap-y-8 md:gap-y-10 md:gap-x-10 lg:gap-x-14 items-start">
             {/* 1. SINOPSIS */}
-            <div className="order-1 md:col-start-1 md:row-start-1 min-w-0">
+            <ScrollReveal
+              delay={0}
+              duration={480}
+              distance={14}
+              ease={REVEAL_EASE_OUT}
+              className="order-1 md:col-start-1 md:row-start-1 min-w-0"
+            >
               {synopsisText ? (
                 <section aria-labelledby="synopsis-heading">
                   <h2
@@ -1043,11 +1092,16 @@ function BookDetailContent() {
                   Este libro todavía no tiene sinopsis cargada.
                 </p>
               )}
-            </div>
+            </ScrollReveal>
 
             {/* 2. DETALLES (Autor, Editorial, etc.) — 2nd on mobile, right column on md+ */}
-            <aside
+            <ScrollReveal
+              as="aside"
               aria-label="Detalles de la edición"
+              delay={75}
+              duration={480}
+              distance={14}
+              ease={REVEAL_EASE_OUT}
               className="order-2 md:col-start-2 md:row-start-1 md:row-span-2 pt-8 border-t border-[#18332f]/[0.07] dark:border-white/[0.08] md:pt-0 md:border-t-0 space-y-6 md:space-y-7 min-w-0"
             >
               {/* Compact 2-column grid on mobile, single editorial stack on md+ */}
@@ -1174,18 +1228,31 @@ function BookDetailContent() {
                   </Motion.button>
                 </div>
               </div>
-            </aside>
+            </ScrollReveal>
 
             {/* 3. CALCULADORA — after Autor/Editorial/etc. on mobile, below Sinopsis on md+ */}
-            <div className="order-3 md:col-start-1 md:row-start-2 min-w-0">
+            <ScrollReveal
+              delay={60}
+              duration={500}
+              distance={14}
+              ease={REVEAL_EASE_EXPO}
+              className="order-3 md:col-start-1 md:row-start-2 min-w-0"
+            >
               <ReadingTimeCalculator key={book.id || id} book={book} />
-            </div>
+            </ScrollReveal>
           </div>
+
           {/* ==================== REVIEWS SECTION INSIDE WHITE SHEET (SEPARATED BY SUBTLE BORDER) ==================== */}
-          <section
+          <ScrollReveal
+            as="section"
             aria-labelledby="reviews-heading"
+            delay={40}
+            duration={480}
+            distance={14}
+            ease={REVEAL_EASE_OUT}
             className="mt-12 md:mt-16 -mx-5 sm:-mx-8 lg:-mx-14 px-5 sm:px-8 lg:px-14 pt-9 sm:pt-10 md:pt-12 border-t border-[#18332f]/[0.11] dark:border-white/[0.1]"
           >
+            {(reviewsVisible) => (
             <div className="max-w-[740px] space-y-8">
               <div className="flex items-baseline justify-between gap-4">
                 <div className="flex items-baseline gap-2.5">
@@ -1272,7 +1339,7 @@ function BookDetailContent() {
                 </p>
               ) : (
                 <div className="divide-y divide-[#18332f]/[0.08] dark:divide-white/[0.08]">
-                  {comments.map((comment) => {
+                  {comments.map((comment, index) => {
                     const isLiked = likedComments.has(comment.id)
                     const isOwner = isAuthenticated && user?.name === comment.name
                     const repliesOpen = Boolean(openReplies[comment.id])
@@ -1280,7 +1347,16 @@ function BookDetailContent() {
                     const isConfirmingDelete = confirmDeleteId === comment.id
 
                     return (
-                      <article key={comment.id} className="py-6 first:pt-1 last:pb-0">
+                      <article
+                        key={comment.id}
+                        style={getRevealStyle(reviewsVisible, {
+                          delay: 90 + Math.min(index, 5) * 65,
+                          duration: 460,
+                          distance: 12,
+                          ease: REVEAL_EASE_OUT,
+                        })}
+                        className="py-6 first:pt-1 last:pb-0"
+                      >
                         <div className="flex items-start gap-3.5">
                           <Link
                             to={`/user/${comment.user_id}`}
@@ -1567,7 +1643,8 @@ function BookDetailContent() {
                 </div>
               )}
             </div>
-          </section>
+            )}
+          </ScrollReveal>
         </div>
       </div>
 
