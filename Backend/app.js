@@ -45,7 +45,8 @@ app.use(cors({
         }
         return callback(new Error('Blocked by CORS'));
     },
-    credentials: true
+    credentials: true,
+    exposedHeaders: ['X-Total-Count', 'X-Total-Pages', 'X-Page']
 }));
 app.use(cookieParser())
 

@@ -11,8 +11,15 @@ export class BookController{
             const page = Math.max(1, Number(req.query.page) || 1);
             const limit = Math.min(Math.max(1, Number(req.query.limit) || 10), 50);
             const offset = (page - 1) * limit;
-            const book = await BookModel.getAll({q, genre, editorial, title, author, limit, offset})
+            const [book, total] = await Promise.all([
+                BookModel.getAll({q, genre, editorial, title, author, limit, offset}),
+                BookModel.countAll({q, genre, editorial, title, author}),
+            ]);
             if(!book) return res.status(404).json({message: 'Books Not Found'});
+            const totalPages = Math.max(1, Math.ceil(total / limit));
+            res.set('X-Total-Count', String(total));
+            res.set('X-Total-Pages', String(totalPages));
+            res.set('X-Page', String(page));
             const bookWhitGenre = book.map(b => ({ ...b, genre: b.genre ? b.genre.split(',') : [], author: b.author ? b.author.split(',') : []}))
             res.status(200).json(bookWhitGenre)
         } catch (e) {

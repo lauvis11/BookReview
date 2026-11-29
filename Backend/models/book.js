@@ -2,115 +2,104 @@ import crypto from 'node:crypto'
 import connection from '../config/db.js'
 
 export class BookModel {
+    static _buildWhere({ q, genre, editorial, title, author }) {
+        const conditions = []
+        const params = []
+
+        if (q && String(q).trim()) {
+            const pattern = `%${String(q).trim()}%`
+            conditions.push(`(
+                LOWER(book.title) LIKE LOWER(?)
+                OR LOWER(editorial.name) LIKE LOWER(?)
+                OR EXISTS (
+                    SELECT 1 FROM book_author ba_q
+                    JOIN author a_q ON a_q.id = ba_q.author_id
+                    WHERE ba_q.book_id = book.id AND LOWER(a_q.name) LIKE LOWER(?)
+                )
+                OR EXISTS (
+                    SELECT 1 FROM book_genre bg_q
+                    JOIN genre g_q ON g_q.id = bg_q.genre_id
+                    WHERE bg_q.book_id = book.id AND LOWER(g_q.name) LIKE LOWER(?)
+                )
+            )`)
+            params.push(pattern, pattern, pattern, pattern)
+        }
+
+        if (author && String(author).trim()) {
+            conditions.push(`EXISTS (
+                SELECT 1 FROM book_author ba_f
+                JOIN author a_f ON a_f.id = ba_f.author_id
+                WHERE ba_f.book_id = book.id AND LOWER(a_f.name) LIKE LOWER(?)
+            )`)
+            params.push(`%${String(author).trim()}%`)
+        }
+
+        if (genre && String(genre).trim()) {
+            const genreList = String(genre)
+                .split(',')
+                .map((g) => g.trim())
+                .filter(Boolean)
+
+            if (genreList.length > 0) {
+                const genreClauses = genreList.map(() => 'LOWER(g_f.name) LIKE LOWER(?)').join(' OR ')
+                conditions.push(`EXISTS (
+                    SELECT 1 FROM book_genre bg_f
+                    JOIN genre g_f ON g_f.id = bg_f.genre_id
+                    WHERE bg_f.book_id = book.id AND (${genreClauses})
+                )`)
+                for (const g of genreList) {
+                    params.push(`%${g}%`)
+                }
+            }
+        }
+
+        if (editorial && String(editorial).trim()) {
+            conditions.push('LOWER(editorial.name) LIKE LOWER(?)')
+            params.push(`%${String(editorial).trim()}%`)
+        }
+
+        if (title && String(title).trim()) {
+            conditions.push('LOWER(book.title) LIKE LOWER(?)')
+            params.push(`%${String(title).trim()}%`)
+        }
+
+        const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : ''
+        return { whereClause, params }
+    }
+
+    static async countAll({ q, genre, editorial, title, author }) {
+        const { whereClause, params } = BookModel._buildWhere({ q, genre, editorial, title, author })
+        const [rows] = await connection.query(
+            `SELECT COUNT(DISTINCT book_genre.book_id) AS total
+            FROM book_genre
+            JOIN book ON book.id = book_genre.book_id
+            JOIN editorial ON editorial.id = book.editorial_id
+            ${whereClause};`,
+            params
+        )
+        return Number(rows?.[0]?.total || 0)
+    }
+
     static async getAll({ q, genre, editorial, title, author, limit, offset }) {
-        if (q) {
-            const pattern = `%${q}%`
-            const [books] = await connection.query(
-                `SELECT BIN_TO_UUID(book_genre.book_id) id, book.title, book.pages, book.year, book.img, editorial.name editorial, GROUP_CONCAT(DISTINCT genre.name) genre, GROUP_CONCAT(DISTINCT author.name) author, ROUND(COALESCE(AVG(ratings.rate), 0), 1) rate, book.sinopsis FROM book_genre
-                JOIN book ON book.id = book_genre.book_id
-                JOIN genre ON genre.id = genre_id
-                JOIN editorial ON editorial.id = book.editorial_id
-                LEFT JOIN ratings ON ratings.book_id = book_genre.book_id
-                LEFT JOIN book_author ON book_author.book_id = book_genre.book_id
-                LEFT JOIN author ON author.id = book_author.author_id
-                WHERE LOWER(book.title) LIKE LOWER(?)
-                   OR LOWER(author.name) LIKE LOWER(?)
-                   OR LOWER(genre.name) LIKE LOWER(?)
-                   OR LOWER(editorial.name) LIKE LOWER(?)
-                GROUP BY book_genre.book_id
-                LIMIT ?
-                OFFSET ?;
-                `, [pattern, pattern, pattern, pattern, limit, offset]
-            )
-            return books
-        }
-
-        if (author) {
-            const [books] = await connection.query(
-                `SELECT BIN_TO_UUID(book_genre.book_id) id, book.title, book.pages, book.year, book.img, editorial.name editorial, GROUP_CONCAT(DISTINCT genre.name) genre, GROUP_CONCAT(DISTINCT author.name) author, ROUND(COALESCE(AVG(ratings.rate), 0), 1) rate, book.sinopsis FROM book_genre
-                JOIN book ON book.id = book_genre.book_id
-                JOIN genre ON genre.id = genre_id
-                JOIN editorial ON editorial.id = book.editorial_id
-                LEFT JOIN ratings ON ratings.book_id = book_genre.book_id
-                JOIN book_author ON book_author.book_id = book_genre.book_id
-                JOIN author ON author.id = book_author.author_id
-                WHERE LOWER(author.name) LIKE LOWER(?)
-                GROUP BY book_genre.book_id
-                LIMIT ?
-                OFFSET ?;
-                `, [`%${author}%`, limit, offset]
-            )
-            return books
-        }
-
-        if (genre) {
-            const [books] = await connection.query(
-                `SELECT BIN_TO_UUID(book_genre.book_id) id, book.title, book.pages, book.year, book.img, editorial.name editorial, GROUP_CONCAT(DISTINCT genre.name) genre, GROUP_CONCAT(DISTINCT author.name) author, ROUND(COALESCE(AVG(ratings.rate), 0), 1) rate, book.sinopsis FROM book_genre
-                JOIN book ON book.id = book_genre.book_id
-                JOIN genre ON genre.id = genre_id
-                JOIN editorial ON editorial.id = book.editorial_id
-                LEFT JOIN ratings ON ratings.book_id = book_genre.book_id
-                LEFT JOIN book_author ON book_author.book_id = book_genre.book_id
-                LEFT JOIN author ON author.id = book_author.author_id
-                WHERE LOWER(genre.name) LIKE LOWER(?)
-                GROUP BY book_genre.book_id
-                LIMIT ?
-                OFFSET ?;
-                `, [`%${genre}%`, limit, offset]
-            )
-
-            return books
-        }
-
-        if (editorial) {
-            const [books] = await connection.query(
-                `SELECT BIN_TO_UUID(book_genre.book_id) id, book.title, book.pages, book.year, book.img, editorial.name editorial, GROUP_CONCAT(DISTINCT genre.name) genre, GROUP_CONCAT(DISTINCT author.name) author, ROUND(COALESCE(AVG(ratings.rate), 0), 1) rate, book.sinopsis FROM book_genre
-                JOIN book ON book.id = book_genre.book_id
-                JOIN genre ON genre.id = genre_id
-                JOIN editorial ON editorial.id = book.editorial_id
-                LEFT JOIN ratings ON ratings.book_id = book_genre.book_id
-                LEFT JOIN book_author ON book_author.book_id = book_genre.book_id
-                LEFT JOIN author ON author.id = book_author.author_id
-                WHERE LOWER(editorial.name) LIKE LOWER(?)
-                GROUP BY book_genre.book_id
-                LIMIT ?
-                OFFSET ?;
-                `, [`%${editorial}%`, limit, offset]
-            )
-
-            return books
-        }
-
-        if (title) {
-            const [books] = await connection.query(
-                `SELECT BIN_TO_UUID(book_genre.book_id) id, book.title, book.pages, book.year, book.img, editorial.name editorial, GROUP_CONCAT(DISTINCT genre.name) genre, GROUP_CONCAT(DISTINCT author.name) author, ROUND(COALESCE(AVG(ratings.rate), 0), 1) rate, book.sinopsis FROM book_genre
-                JOIN book ON book.id = book_genre.book_id
-                JOIN genre ON genre.id = genre_id
-                JOIN editorial ON editorial.id = book.editorial_id
-                LEFT JOIN ratings ON ratings.book_id = book_genre.book_id
-                LEFT JOIN book_author ON book_author.book_id = book_genre.book_id
-                LEFT JOIN author ON author.id = book_author.author_id
-                WHERE LOWER(book.title) LIKE LOWER(?)
-                GROUP BY book_genre.book_id
-                LIMIT ?
-                OFFSET ?;
-                `, [`%${title}%`, limit, offset]
-            )
-            return books
-        }
+        const { whereClause, params } = BookModel._buildWhere({ q, genre, editorial, title, author })
+        const queryParams = [...params, limit, offset]
 
         const [books] = await connection.query(
-            `SELECT BIN_TO_UUID(book_genre.book_id) id, book.title, book.pages, book.year, book.img, editorial.name editorial, GROUP_CONCAT(DISTINCT genre.name) genre, GROUP_CONCAT(DISTINCT author.name) author, ROUND(COALESCE(AVG(ratings.rate), 0), 1) rate, book.sinopsis FROM book_genre
+            `SELECT BIN_TO_UUID(book_genre.book_id) id, book.title, book.pages, book.year, book.img, editorial.name editorial, GROUP_CONCAT(DISTINCT genre.name) genre, GROUP_CONCAT(DISTINCT author.name) author, ROUND(COALESCE(AVG(ratings.rate), 0), 1) rate, COUNT(DISTINCT ratings.user_id) ratings_count, COUNT(DISTINCT users_favorites.user_id) favorites_count, book.sinopsis FROM book_genre
             JOIN book ON book.id = book_genre.book_id
-            JOIN genre ON genre.id = genre_id
+            JOIN genre ON genre.id = book_genre.genre_id
             JOIN editorial ON editorial.id = book.editorial_id
             LEFT JOIN ratings ON ratings.book_id = book_genre.book_id
+            LEFT JOIN users_favorites ON users_favorites.book_id = book_genre.book_id
             LEFT JOIN book_author ON book_author.book_id = book_genre.book_id
             LEFT JOIN author ON author.id = book_author.author_id
+            ${whereClause}
             GROUP BY book_genre.book_id
+            ORDER BY rate DESC, ratings_count DESC, favorites_count DESC, book.year DESC, book.title ASC
             LIMIT ?
             OFFSET ?;
-            `, [limit, offset]
+            `,
+            queryParams
         )
         return books
     }
