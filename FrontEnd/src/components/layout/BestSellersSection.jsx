@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Star } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
 import { useAIChatContext } from '../../context/AIChatContext'
+import ScrollReveal from '../ui/ScrollReveal'
+import { REVEAL_EASE_EXPO, REVEAL_EASE_OUT, getRevealStyle } from '../../utils/revealMotion'
 import {
   CoverHabitosAtomicos,
   CoverIkigai,
@@ -21,6 +23,7 @@ const BEST_SELLERS = [
     author: 'James Clear',
     genre: 'Autoayuda',
     rate: 4.9,
+    reviewsLabel: '1.840',
     synopsis:
       'Un método práctico y comprobado para construir buenos hábitos y transformar resultados extraordinarios a partir de cambios mínimos cada día.',
     query: 'Hábitos Atómicos',
@@ -33,6 +36,7 @@ const BEST_SELLERS = [
     author: 'Héctor García y Francesc Miralles',
     genre: 'Bienestar',
     rate: 4.8,
+    reviewsLabel: '1.120',
     synopsis:
       'Los secretos de la isla japonesa de Okinawa para encontrar tu propósito vital, mantener la mente activa y vivir con serenidad.',
     query: 'Ikigai',
@@ -45,6 +49,7 @@ const BEST_SELLERS = [
     author: 'Patrick Rothfuss',
     genre: 'Fantasía',
     rate: 4.9,
+    reviewsLabel: '2.490',
     synopsis:
       'La historia de Kvothe narrada por él mismo: música, magia, pérdida y leyenda en una de las fantasías modernas más aclamadas.',
     query: 'El Nombre del Viento',
@@ -57,6 +62,7 @@ const BEST_SELLERS = [
     author: 'Morgan Housel',
     genre: 'Finanzas',
     rate: 4.8,
+    reviewsLabel: '1.360',
     synopsis:
       'Dieciocho lecciones atemporales sobre cómo nuestras emociones y hábitos definen el éxito financiero mucho más que las fórmulas.',
     query: 'Psicología del Dinero',
@@ -69,6 +75,7 @@ const BEST_SELLERS = [
     author: 'Yuval Noah Harari',
     genre: 'Historia',
     rate: 4.7,
+    reviewsLabel: '2.150',
     synopsis:
       'Un recorrido fascinante por la historia de la humanidad, desde los primeros cazadores-recolectores hasta las revoluciones científicas modernas.',
     query: 'Sapiens',
@@ -77,14 +84,10 @@ const BEST_SELLERS = [
   },
 ]
 
-const AUTO_CYCLE_MS = 2400
-
-function BookCoverFrame({ book, className = '' }) {
+function BookCover({ book }) {
   const CoverSvg = book.CoverSvg
   return (
-    <div
-      className={`relative aspect-[2/3] overflow-hidden rounded-[5px] ring-1 ring-black/[0.08] dark:ring-white/10 shadow-[0_14px_28px_-6px_rgba(24,51,47,0.24),0_4px_10px_-2px_rgba(24,51,47,0.12)] dark:shadow-[0_18px_32px_-6px_rgba(0,0,0,0.68),0_4px_12px_-2px_rgba(0,0,0,0.45)] ${className}`}
-    >
+    <div className="relative aspect-[2/3] w-[116px] sm:w-[126px] lg:w-[132px] shrink-0 overflow-hidden rounded-[3px] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 shadow-[0_14px_24px_-10px_rgba(24,51,47,0.22),0_4px_10px_-4px_rgba(24,51,47,0.10)] dark:shadow-[0_16px_28px_-8px_rgba(0,0,0,0.62),0_4px_12px_-4px_rgba(0,0,0,0.40)] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-[3px]">
       {book.imageUrl ? (
         <img
           src={book.imageUrl}
@@ -98,7 +101,7 @@ function BookCoverFrame({ book, className = '' }) {
       )}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-[7px] bg-gradient-to-r from-black/18 via-white/18 to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 w-[6px] bg-gradient-to-r from-black/18 via-white/16 to-transparent"
       />
     </div>
   )
@@ -108,24 +111,24 @@ function StarRow({ rate }) {
   const filled = Math.round(rate)
   return (
     <div
-      className="inline-flex items-center gap-1 sm:gap-1.5"
+      className="mt-2.5 flex items-center gap-0.5"
       aria-label={`Calificación ${rate.toFixed(1)} de 5`}
     >
-      <div className="flex items-center gap-0.5">
-        {[1, 2, 3, 4, 5].map((n) => (
-          <Star
-            key={n}
-            strokeWidth={1.75}
-            aria-hidden="true"
-            className={`size-[10.5px] sm:size-[12.5px] lg:size-[13px] ${
-              n <= filled
-                ? 'fill-[#d9973b] text-[#d9973b]'
-                : 'fill-outline-variant/40 text-outline-variant/40'
-            }`}
-          />
-        ))}
-      </div>
-      <span className="font-hero-sans text-[10.5px] sm:text-xs font-semibold tabular-nums text-on-surface-variant leading-none">
+      {[1, 2, 3, 4, 5].map((n) => (
+        <Star
+          key={n}
+          size={13}
+          strokeWidth={1.75}
+          absoluteStrokeWidth
+          aria-hidden="true"
+          className={
+            n <= filled
+              ? 'fill-current text-[#d4943a] dark:text-[#edbd79]'
+              : 'fill-transparent text-[#18332f]/20 dark:text-[#f0ede6]/20'
+          }
+        />
+      ))}
+      <span className="ml-1.5 font-hero-sans text-xs font-semibold text-[#18332f] dark:text-[#f0ede6] tabular-nums">
         {rate.toFixed(1)}
       </span>
     </div>
@@ -134,331 +137,257 @@ function StarRow({ rate }) {
 
 export default function BestSellersSection({ books = BEST_SELLERS }) {
   const { isSideOpen } = useAIChatContext()
-  const sectionRef = useRef(null)
-  const [isVisible, setIsVisible] = useState(() => typeof IntersectionObserver === 'undefined')
-  const [selectedIdx, setSelectedIdx] = useState(0)
-  const [autoActive, setAutoActive] = useState(true)
+  const trackRef = useRef(null)
+  const slideAnimRef = useRef({ rafId: 0, targetLeft: null })
+  const [scrollState, setScrollState] = useState({ canPrev: false, canNext: true })
 
-  // Animación sencilla de aparición cuando la sección entra en pantalla
-  useEffect(() => {
-    const node = sectionRef.current
-    if (!node || typeof IntersectionObserver === 'undefined') return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.26 }
-    )
-
-    observer.observe(node)
-    return () => observer.disconnect()
+  const cancelSlideAnimation = useCallback(() => {
+    const anim = slideAnimRef.current
+    if (anim.rafId) {
+      cancelAnimationFrame(anim.rafId)
+      anim.rafId = 0
+    }
+    anim.targetLeft = null
+    if (trackRef.current) {
+      trackRef.current.style.scrollSnapType = ''
+    }
   }, [])
 
-  // Recorrido automático del focus: 1° -> 2° -> ... -> último -> vuelve al 1° y se detiene
+  useEffect(() => cancelSlideAnimation, [cancelSlideAnimation])
+
+  const updateScrollControls = useCallback(() => {
+    const el = trackRef.current
+    if (!el) return
+    const nextCanPrev = el.scrollLeft > 4
+    const nextCanNext = el.scrollLeft + el.clientWidth < el.scrollWidth - 4
+    setScrollState((prev) =>
+      prev.canPrev === nextCanPrev && prev.canNext === nextCanNext
+        ? prev
+        : { canPrev: nextCanPrev, canNext: nextCanNext }
+    )
+  }, [])
+
   useEffect(() => {
-    if (!isVisible || !autoActive || books.length <= 1) return
+    const el = trackRef.current
+    if (!el) return undefined
 
-    let step = 0
-    const totalSteps = books.length
+    const frameId = requestAnimationFrame(updateScrollControls)
 
-    const intervalId = window.setInterval(() => {
-      step += 1
-      if (step < totalSteps) {
-        setSelectedIdx(step)
-      } else {
-        setSelectedIdx(0)
-        setAutoActive(false)
-        window.clearInterval(intervalId)
+    if (typeof ResizeObserver !== 'undefined') {
+      const resizeObserver = new ResizeObserver(updateScrollControls)
+      resizeObserver.observe(el)
+      return () => {
+        cancelAnimationFrame(frameId)
+        resizeObserver.disconnect()
       }
-    }, AUTO_CYCLE_MS)
+    }
 
-    return () => window.clearInterval(intervalId)
-  }, [isVisible, autoActive, books.length])
+    window.addEventListener('resize', updateScrollControls)
+    return () => {
+      cancelAnimationFrame(frameId)
+      window.removeEventListener('resize', updateScrollControls)
+    }
+  }, [updateScrollControls, isSideOpen, books.length])
 
-  const handleSelect = (idx) => {
-    setAutoActive(false)
-    setSelectedIdx(idx)
-  }
+  const scrollTrack = useCallback(
+    (direction) => {
+      const el = trackRef.current
+      if (!el) return
 
-  const active = books[selectedIdx] || books[0]
-  const activeHref = active.bookId
-    ? `/books/${active.bookId}`
-    : `/catalog?q=${encodeURIComponent(active.query)}`
+      const items = el.querySelectorAll('[data-bestseller-item]')
+      let step = Math.max(300, Math.round(el.clientWidth * 0.65))
+      if (items.length >= 2) {
+        const delta = items[1].offsetLeft - items[0].offsetLeft
+        if (delta > 0) step = delta
+      } else if (items.length === 1 && items[0].offsetWidth > 0) {
+        step = items[0].offsetWidth
+      }
+
+      const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth)
+      const anim = slideAnimRef.current
+      const baseLeft = anim.targetLeft !== null ? anim.targetLeft : el.scrollLeft
+      const targetLeft = Math.min(maxScroll, Math.max(0, baseLeft + direction * step))
+
+      if (anim.rafId) {
+        cancelAnimationFrame(anim.rafId)
+      }
+
+      const startLeft = el.scrollLeft
+      const distance = targetLeft - startLeft
+      if (Math.abs(distance) < 1) {
+        anim.targetLeft = null
+        return
+      }
+
+      anim.targetLeft = targetLeft
+      el.style.scrollSnapType = 'none'
+
+      const duration = 460
+      const startTime = performance.now()
+
+      const tick = (now) => {
+        const elapsed = now - startTime
+        const progress = Math.min(1, elapsed / duration)
+        // Curva ease-out fuerte consistente con cubic-bezier(0.23, 1, 0.32, 1)
+        const eased = 1 - Math.pow(1 - progress, 3.5)
+
+        el.scrollLeft = startLeft + distance * eased
+        updateScrollControls()
+
+        if (progress < 1) {
+          anim.rafId = requestAnimationFrame(tick)
+        } else {
+          anim.rafId = 0
+          anim.targetLeft = null
+          el.style.scrollSnapType = ''
+          updateScrollControls()
+        }
+      }
+
+      anim.rafId = requestAnimationFrame(tick)
+    },
+    [updateScrollControls]
+  )
 
   return (
-    <section
-      ref={sectionRef}
+    <ScrollReveal
+      as="section"
       aria-labelledby="bestsellers-section-title"
-      style={{
-        transitionDelay: '60ms',
-        transitionDuration: '560ms',
-        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-      }}
-      className={`mb-16 md:mb-20 transition-[opacity,translate] ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-      }`}
+      distance={0}
+      duration={360}
+      threshold={0.14}
+      className="relative mb-16 md:mb-24"
     >
-      <div className="mb-6 sm:mb-7 pb-4 border-b border-outline-variant/45 dark:border-outline-variant/80">
-        <h2
-          id="bestsellers-section-title"
-          className="font-bestseller-display text-[28px] sm:text-[38px] md:text-[42px] font-semibold tracking-[-0.02em] text-primary dark:text-[#e8e3d6] leading-none"
-        >
-          Los{' '}
-          <span className="italic font-medium text-secondary-dark">“Best Sellers”</span>
-        </h2>
-      </div>
-
-      <div
-        className={`grid grid-cols-1 gap-4 sm:gap-5 items-stretch ${
-          isSideOpen ? '' : 'lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10'
-        }`}
-      >
-        {/* Lista numerada 01–05: fila horizontal arriba en responsive o con side chat abierto; lista vertical a la izquierda en lg+ */}
-        <div
-          role="tablist"
-          aria-label="Lista de Best Sellers"
-          className={`relative grid grid-cols-5 h-[50px] sm:h-[54px] border-y border-outline-variant/45 dark:border-outline-variant/80 overflow-hidden ${
-            isSideOpen ? '' : 'lg:flex lg:flex-col lg:h-[400px]'
-          }`}
-        >
-          {/* Indicador de focus deslizante horizontal */}
+      {(isVisible) => (
+        <>
+          {/* Encabezado de sección alineado al borde izquierdo como el resto del Home */}
           <div
-            aria-hidden="true"
-            style={{
-              width: `${100 / books.length}%`,
-              transform: `translate3d(${selectedIdx * 100}%, 0, 0)`,
-              transition: 'transform 480ms cubic-bezier(0.22, 1, 0.36, 1)',
-            }}
-            className={`${isSideOpen ? '' : 'lg:hidden'} pointer-events-none absolute inset-y-0 left-0 z-0 bg-[#eae6da]/90 dark:bg-surface-container`}
+            style={getRevealStyle(isVisible, {
+              delay: 0,
+              duration: 480,
+              distance: 12,
+              ease: REVEAL_EASE_OUT,
+            })}
+            className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 mb-7 pb-4 border-b border-outline-variant/45"
           >
-            <span
-              className="absolute bottom-0 inset-x-2.5 h-[2.5px] bg-primary dark:bg-secondary"
-              style={{ borderRadius: '9999px 9999px 0 0' }}
-            />
+            <h2
+              id="bestsellers-section-title"
+              className="font-hero-display text-3xl sm:text-[34px] md:text-[38px] font-semibold tracking-[-0.015em] text-primary dark:text-[#e8e3d6] leading-tight"
+            >
+              Los{' '}
+              <span className="italic font-medium text-secondary-dark">Best Sellers</span>
+            </h2>
           </div>
 
-          {/* Indicador de focus deslizante vertical (solo desktop sin side chat) */}
-          {!isSideOpen && (
+          <div className="relative py-10 sm:py-12 md:py-14 lg:py-16">
+            {/* Rectángulo cálido desplazado a la derecha: el 1.er libro desborda a la izquierda y la portada del 3.er libro sobresale ligeramente por el borde derecho */}
             <div
               aria-hidden="true"
-              style={{
-                height: `${100 / books.length}%`,
-                transform: `translate3d(0, ${selectedIdx * 100}%, 0)`,
-                transition: 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
-              className="hidden lg:block pointer-events-none absolute inset-x-0 top-0 z-0 bg-[#eae6da]/90 dark:bg-surface-container"
+              style={getRevealStyle(isVisible, {
+                delay: 40,
+                duration: 540,
+                distance: 12,
+                ease: REVEAL_EASE_EXPO,
+              })}
+              className={`pointer-events-none absolute inset-y-0 bg-[#eae4d7] dark:bg-[#14221e] dark:border dark:border-white/[0.06] ${
+                isSideOpen
+                  ? 'inset-x-0 rounded-[4px] md:left-[64px] md:w-[490px] lg:left-[84px] lg:w-[560px] md:rounded-[2px]'
+                  : 'inset-x-0 rounded-[4px] md:left-[72px] md:w-[560px] lg:left-[92px] lg:w-[732px] md:rounded-[2px]'
+              }`}
+            />
+
+            {/* Botón translúcido < (visible solo al avanzar para poder regresar) */}
+            <button
+              type="button"
+              onClick={() => scrollTrack(-1)}
+              disabled={!scrollState.canPrev}
+              tabIndex={scrollState.canPrev ? 0 : -1}
+              aria-label="Ver libros anteriores"
+              style={{ borderRadius: '9999px' }}
+              className={`absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center size-10 sm:size-11 bg-[#f8f7f2]/75 hover:bg-[#f8f7f2]/92 dark:bg-[#131f1c]/75 dark:hover:bg-[#131f1c]/92 backdrop-blur-md border border-[#18332f]/12 dark:border-white/14 text-[#18332f] dark:text-[#f0ede6] shadow-[0_8px_24px_-6px_rgba(24,51,47,0.22)] dark:shadow-[0_10px_28px_-6px_rgba(0,0,0,0.65)] transition-[background-color,opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-secondary ${
+                scrollState.canPrev ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
             >
-              <span
-                className="absolute left-0 inset-y-2.5 w-[3px] bg-primary dark:bg-secondary"
-                style={{ borderRadius: '0 9999px 9999px 0' }}
-              />
-            </div>
-          )}
+              <ChevronLeft size={18} strokeWidth={1.85} absoluteStrokeWidth aria-hidden="true" />
+            </button>
 
-          {books.map((book, idx) => {
-            const isSelected = idx === selectedIdx
-            return (
-              <button
-                key={book.rank}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                aria-label={`Puesto ${book.rank}: ${book.title}`}
-                onClick={() => handleSelect(idx)}
-                className={`group relative z-10 w-full h-full flex items-center justify-center px-1 text-center border-r border-outline-variant/45 dark:border-outline-variant/75 last:border-r-0 transition-colors duration-200 cursor-pointer [-webkit-tap-highlight-color:transparent] ${
-                  isSideOpen
-                    ? ''
-                    : 'lg:h-auto lg:flex-1 lg:justify-start lg:gap-4 lg:px-4 lg:text-left lg:border-r-0 lg:border-b lg:last:border-b-0'
-                } ${isSelected ? 'bg-transparent' : 'hover:bg-[#eae6da]/40 dark:hover:bg-surface-container-low/70'}`}
-              >
-                <span
-                  className={`font-bestseller-display italic text-[20px] sm:text-[22px] font-medium shrink-0 leading-none transition-colors duration-300 ${
-                    isSideOpen ? '' : 'lg:text-[24px] lg:w-9'
-                  } ${
-                    isSelected
-                      ? 'text-secondary-dark'
-                      : 'text-primary/40 dark:text-on-surface-variant/45 group-hover:text-primary/75 dark:group-hover:text-[#e8e3d6]'
-                  }`}
-                >
-                  {book.rank}
-                </span>
-                {!isSideOpen && (
-                  <>
-                    <div className="hidden lg:block min-w-0 flex-1">
-                      <p
-                        className={`font-hero-sans text-[15px] font-semibold truncate transition-colors duration-300 ${
-                          isSelected
-                            ? 'text-primary dark:text-[#e8e3d6]'
-                            : 'text-on-surface group-hover:text-primary dark:group-hover:text-[#d6e8b5]'
-                        }`}
-                      >
-                        {book.title}
-                      </p>
-                      <p className="font-hero-sans text-xs text-on-surface-variant truncate">
-                        {book.author}
-                      </p>
-                    </div>
-                    <span className="hidden lg:inline-flex items-center gap-1 shrink-0 font-hero-sans text-xs font-semibold text-on-surface-variant tabular-nums">
-                      <Star size={12} className="fill-[#d9973b] text-[#d9973b]" aria-hidden="true" />
-                      {book.rate.toFixed(1)}
-                    </span>
-                  </>
-                )}
-              </button>
-            )
-          })}
-        </div>
+            {/* Botón translúcido > posicionado encima del 4.º libro cortado */}
+            <button
+              type="button"
+              onClick={() => scrollTrack(1)}
+              disabled={!scrollState.canNext}
+              tabIndex={scrollState.canNext ? 0 : -1}
+              aria-label="Ver siguientes libros"
+              style={{ borderRadius: '9999px' }}
+              className={`absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center size-10 sm:size-11 bg-[#f8f7f2]/75 hover:bg-[#f8f7f2]/92 dark:bg-[#131f1c]/75 dark:hover:bg-[#131f1c]/92 backdrop-blur-md border border-[#18332f]/12 dark:border-white/14 text-[#18332f] dark:text-[#f0ede6] shadow-[0_8px_24px_-6px_rgba(24,51,47,0.22)] dark:shadow-[0_10px_28px_-6px_rgba(0,0,0,0.65)] transition-[background-color,opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-secondary ${
+                scrollState.canNext ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
+            >
+              <ChevronRight size={18} strokeWidth={1.85} absoluteStrokeWidth aria-hidden="true" />
+            </button>
 
-        {/* Vista previa editorial con dimensiones fijas y transición suave entre posiciones */}
-        <div
-          role="tabpanel"
-          className={`h-[495px] sm:h-[535px] overflow-hidden ${
-            isSideOpen
-              ? 'rounded-2xl bg-[#eae6da]/60 dark:bg-surface-container-low border border-[#d6d0c0]/70 dark:border-outline-variant'
-              : 'lg:h-[400px] lg:rounded-2xl lg:bg-[#eae6da]/75 dark:lg:bg-surface-container-low lg:border lg:border-[#d6d0c0]/80 dark:lg:border-outline-variant lg:p-8'
-          }`}
-        >
-          {/* Vista compacta / responsive: Slide horizontal direccional sincronizado con los números 01–05 */}
-          <div className={`${isSideOpen ? '' : 'lg:hidden'} h-full overflow-hidden`}>
+            {/* Fila horizontal abierta de libros */}
             <div
-              className="flex h-full"
-              style={{
-                transform: `translate3d(-${selectedIdx * 100}%, 0, 0)`,
-                transition: 'transform 440ms cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
+              ref={trackRef}
+              onScroll={updateScrollControls}
+              onWheel={cancelSlideAnimation}
+              onTouchStart={cancelSlideAnimation}
+              role="list"
+              aria-label="Selección de Best Sellers"
+              className={`relative z-10 flex items-center gap-6 sm:gap-7 lg:gap-8 overflow-x-auto overscroll-x-contain snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden py-4 -my-4 px-5 sm:px-6 md:pr-6 scroll-px-5 sm:scroll-px-6 ${
+                isSideOpen
+                  ? 'md:pl-6 lg:pl-8 md:scroll-px-6 lg:scroll-px-8'
+                  : 'md:pl-8 lg:pl-10 md:scroll-px-8 lg:scroll-px-10'
+              }`}
             >
               {books.map((book, idx) => {
-                const isCurrent = idx === selectedIdx
                 const bookHref = book.bookId
                   ? `/books/${book.bookId}`
-                  : `/catalog?q=${encodeURIComponent(book.query)}`
+                  : `/catalog?title=${encodeURIComponent(book.query)}`
 
                 return (
                   <div
-                    key={book.rank}
-                    aria-hidden={!isCurrent}
-                    className="w-full h-full shrink-0 px-2 py-4 sm:px-4 sm:py-5 flex flex-col items-center justify-between text-center"
+                    key={book.rank ?? book.title}
+                    role="listitem"
+                    data-bestseller-item
+                    style={getRevealStyle(isVisible, {
+                      delay: 90 + idx * 80,
+                      duration: 560,
+                      distance: 18,
+                      scaleFrom: 0.98,
+                      ease: REVEAL_EASE_EXPO,
+                    })}
+                    className="snap-start shrink-0"
                   >
-                    <div className="w-full flex flex-col items-center">
-                      <div className="w-[136px] sm:w-[152px] shrink-0">
-                        <BookCoverFrame book={book} />
-                      </div>
+                    <Link
+                      to={bookHref}
+                      className="group flex items-center gap-3.5 sm:gap-4 rounded-[4px] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary dark:focus-visible:outline-secondary"
+                    >
+                      <BookCover book={book} />
 
-                      <div className="mt-4 w-full flex flex-col items-center">
-                        <h3 className="font-bestseller-display text-[24px] sm:text-[28px] font-semibold leading-[1.12] tracking-[-0.015em] text-primary dark:text-[#e8e3d6] line-clamp-2 max-w-[20ch]">
+                      <div className="w-[148px] sm:w-[158px] lg:w-[162px] min-w-0 flex flex-col justify-center text-left">
+                        <h3 className="font-hero-sans text-[16.5px] sm:text-[17.5px] lg:text-[18.5px] font-semibold leading-[1.24] text-[#18332f] dark:text-[#f0ede6] line-clamp-2 transition-colors duration-150 group-hover:text-[#0e5146] dark:group-hover:text-[#ffffff]">
                           {book.title}
                         </h3>
 
-                        <p className="mt-1.5 font-hero-sans text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.15em] text-secondary-dark">
-                          Best Seller #{book.rank} · {book.genre}
+                        <p className="font-hero-sans text-xs text-[#5d726c] dark:text-[#a6b7b1] mt-1 truncate">
+                          {book.author}
                         </p>
 
-                        <div className="mt-2 flex items-center justify-center gap-2 max-w-full px-2">
-                          <span className="truncate font-hero-sans text-[13px] sm:text-sm font-medium text-on-surface-variant">
-                            {book.author}
-                          </span>
-                          <span aria-hidden="true" className="text-outline-variant shrink-0">
-                            ·
-                          </span>
-                          <span
-                            className="inline-flex items-center gap-1 shrink-0"
-                            aria-label={`Calificación ${book.rate.toFixed(1)} de 5`}
-                          >
-                            <Star
-                              strokeWidth={1.75}
-                              aria-hidden="true"
-                              className="size-[13px] fill-[#d9973b] text-[#d9973b]"
-                            />
-                            <span className="font-hero-sans text-[13px] font-bold text-primary dark:text-[#e8e3d6] tabular-nums leading-none">
-                              {book.rate.toFixed(1)}
-                            </span>
-                          </span>
-                        </div>
+                        <StarRow rate={book.rate} />
 
-                        <p className="mt-3 font-hero-sans text-[13px] sm:text-[13.5px] leading-relaxed text-on-surface-variant line-clamp-3 max-w-[44ch]">
-                          {book.synopsis}
-                        </p>
+                        <span className="font-hero-sans text-xs text-[#4a615b] dark:text-[#a6b7b1] mt-1.5 tabular-nums transition-colors duration-150 group-hover:text-[#0e5146] dark:group-hover:text-[#edbd79]">
+                          Ver reseñas ({book.reviewsLabel ?? book.rate.toFixed(1)})
+                        </span>
                       </div>
-                    </div>
-
-                    <div className="pt-4">
-                      <Link
-                        to={bookHref}
-                        tabIndex={isCurrent ? 0 : -1}
-                        className="group/btn inline-flex items-center gap-2 h-10 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#19826f] text-white font-hero-sans text-xs font-semibold shadow-[0_6px_16px_-4px_rgba(14,81,70,0.28)] dark:shadow-[0_6px_18px_-4px_rgba(0,0,0,0.45)] transition-[background-color,scale] duration-150 active:scale-[0.97]"
-                      >
-                        <span>Descubrir este libro</span>
-                        <ArrowRight
-                          size={14}
-                          strokeWidth={2}
-                          absoluteStrokeWidth
-                          aria-hidden="true"
-                          className="transition-transform duration-150 group-hover/btn:translate-x-0.5"
-                        />
-                      </Link>
-                    </div>
+                    </Link>
                   </div>
                 )
               })}
             </div>
           </div>
-
-          {/* Desktop (lg+ sin side chat): Portada a la izquierda + ficha editorial a la derecha */}
-          {!isSideOpen && (
-            <div className="hidden lg:flex h-full flex-row items-center gap-8">
-              <div
-                key={`cover-${active.rank}`}
-                className="w-[186px] shrink-0 bestseller-cover-in"
-              >
-                <BookCoverFrame book={active} />
-              </div>
-
-              <div
-                key={`info-${active.rank}`}
-                className="min-w-0 min-h-0 flex-1 h-full flex flex-col justify-between text-left py-1 bestseller-text-in"
-              >
-                <div className="min-w-0">
-                  <span className="block truncate font-hero-sans text-[11px] font-bold uppercase tracking-[0.16em] text-secondary-dark">
-                    Best Seller #{active.rank} · {active.genre}
-                  </span>
-                  <h3 className="mt-2 font-bestseller-display text-[33px] font-semibold leading-[1.12] tracking-[-0.015em] text-primary dark:text-[#e8e3d6] line-clamp-2">
-                    {active.title}
-                  </h3>
-                  <p className="mt-1.5 font-hero-sans text-sm font-medium text-on-surface-variant truncate">
-                    {active.author}
-                  </p>
-                  <div className="mt-2.5 flex justify-start">
-                    <StarRow rate={active.rate} />
-                  </div>
-                  <p className="mt-3.5 font-hero-sans text-[14px] leading-relaxed text-on-surface-variant line-clamp-4">
-                    {active.synopsis}
-                  </p>
-                </div>
-
-                <div className="pt-4">
-                  <Link
-                    to={activeHref}
-                    className="group/btn inline-flex items-center gap-2 h-10 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#19826f] text-white font-hero-sans text-xs font-semibold shadow-[0_6px_16px_-4px_rgba(14,81,70,0.28)] dark:shadow-[0_6px_18px_-4px_rgba(0,0,0,0.45)] transition-[background-color,scale] duration-150 active:scale-[0.97]"
-                  >
-                    <span>Descubrir este libro</span>
-                    <ArrowRight
-                      size={14}
-                      strokeWidth={2}
-                      absoluteStrokeWidth
-                      aria-hidden="true"
-                      className="transition-transform duration-150 group-hover/btn:translate-x-0.5"
-                    />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
+        </>
+      )}
+    </ScrollReveal>
   )
 }
