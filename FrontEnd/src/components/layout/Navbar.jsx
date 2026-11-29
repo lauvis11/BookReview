@@ -80,8 +80,8 @@ export default function Navbar() {
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-200 ${
           scrolled
-            ? 'bg-surface/98 md:bg-surface/94 md:backdrop-blur-md border-b border-outline-variant/50 dark:border-outline-variant/80 shadow-[0_6px_24px_-10px_rgba(14,81,70,0.10)] dark:shadow-[0_8px_28px_-10px_rgba(0,0,0,0.58)]'
-            : 'bg-surface/95 md:bg-surface/88 md:backdrop-blur-sm border-b border-transparent'
+            ? 'bg-surface/98 md:bg-surface/94 dark:bg-[#121214]/95 md:dark:bg-[#121214]/92 md:backdrop-blur-md border-b border-outline-variant/50 dark:border-outline-variant/80 shadow-[0_6px_24px_-10px_rgba(14,81,70,0.10)] dark:shadow-[0_8px_28px_-10px_rgba(0,0,0,0.58)]'
+            : 'bg-surface/95 md:bg-surface/88 dark:bg-[#121214]/92 md:dark:bg-[#121214]/88 md:backdrop-blur-sm border-b border-transparent'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12">
@@ -94,7 +94,7 @@ export default function Navbar() {
                 aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
                 aria-expanded={mobileMenuOpen}
                 style={{ borderRadius: '9999px' }}
-                className="md:hidden size-8 sm:size-9 -ml-1 text-primary dark:text-[#e8e3d6] hover:bg-primary/[0.06] dark:hover:bg-white/[0.07] transition-colors cursor-pointer flex items-center justify-center active:scale-[0.96] [-webkit-tap-highlight-color:transparent]"
+                className="md:hidden size-8 sm:size-9 -ml-1 text-primary dark:text-[#f3f2ee] hover:bg-primary/[0.06] dark:hover:bg-white/[0.07] transition-colors cursor-pointer flex items-center justify-center active:scale-[0.96] [-webkit-tap-highlight-color:transparent]"
               >
                 {mobileMenuOpen ? (
                   <X size={20} strokeWidth={1.9} absoluteStrokeWidth aria-hidden="true" />
@@ -157,10 +157,10 @@ export default function Navbar() {
                     aria-expanded={menuOpen}
                     aria-haspopup="menu"
                     style={{ borderRadius: '9999px' }}
-                    className={`relative size-9 md:size-10 flex items-center justify-center overflow-hidden bg-primary text-secondary-light font-hero-display text-base font-semibold transition-[box-shadow,transform] duration-150 ease-out active:scale-[0.96] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [-webkit-tap-highlight-color:transparent] ${
+                    className={`relative size-9 md:size-10 flex items-center justify-center overflow-hidden bg-primary dark:bg-[#0e5146] text-secondary-light dark:text-[#edbd79] font-hero-display text-base font-semibold transition-[box-shadow,transform] duration-150 ease-out active:scale-[0.96] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [-webkit-tap-highlight-color:transparent] ${
                       menuOpen
                         ? 'ring-2 ring-secondary-dark ring-offset-2 ring-offset-surface shadow-[0_6px_18px_rgba(14,81,70,0.18)] dark:shadow-[0_6px_18px_rgba(0,0,0,0.45)]'
-                        : 'ring-1 ring-primary/15 dark:ring-white/15 hover:ring-2 hover:ring-secondary/80 hover:ring-offset-2 hover:ring-offset-surface shadow-[0_2px_10px_rgba(14,81,70,0.12)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)]'
+                        : 'ring-1 ring-primary/15 dark:ring-1 dark:ring-[#edbd79]/35 hover:ring-2 hover:ring-secondary/80 hover:ring-offset-2 hover:ring-offset-surface shadow-[0_2px_10px_rgba(14,81,70,0.12)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)]'
                     }`}
                   >
                     {user?.profile_img ? (
@@ -178,14 +178,14 @@ export default function Navbar() {
                   {menuOpen && (
                     <div
                       role="menu"
-                      className="absolute right-0 top-full mt-3 w-64 bg-white dark:bg-surface-container-lowest rounded-2xl shadow-[0_16px_42px_-8px_rgba(14,81,70,0.16),0_4px_14px_rgba(0,0,0,0.04)] dark:shadow-[0_18px_46px_-8px_rgba(0,0,0,0.68),0_4px_14px_rgba(0,0,0,0.35)] border border-outline-variant/60 dark:border-outline-variant overflow-hidden z-50 animate-[dropdownIn_0.18s_ease]"
+                      className="absolute right-0 top-full mt-3 w-64 bg-white dark:bg-[#18181b] rounded-2xl shadow-[0_16px_42px_-8px_rgba(14,81,70,0.16),0_4px_14px_rgba(0,0,0,0.04)] dark:shadow-[0_18px_46px_-8px_rgba(0,0,0,0.68),0_4px_14px_rgba(0,0,0,0.35)] border border-outline-variant/60 dark:border-[#2e2e34] overflow-hidden z-50 animate-[dropdownIn_0.18s_ease]"
                     >
                       {/* User Header */}
-                      <div className="px-5 py-4 bg-surface-container-low/80 dark:bg-surface-container-low border-b border-outline-variant/40 dark:border-outline-variant/80">
+                      <div className="px-5 py-4 bg-surface-container-low/80 dark:bg-[#1e1e22] border-b border-outline-variant/40 dark:border-[#2e2e34]/80">
                         <div className="flex items-center gap-3">
                           <div
                             style={{ borderRadius: '9999px' }}
-                            className="size-11 shrink-0 bg-primary flex items-center justify-center text-secondary-light font-hero-display font-semibold text-lg overflow-hidden"
+                            className="size-11 shrink-0 bg-primary dark:bg-[#0e5146] flex items-center justify-center text-secondary-light dark:text-[#edbd79] dark:ring-1 dark:ring-[#edbd79]/35 font-hero-display font-semibold text-lg overflow-hidden"
                           >
                             {user?.profile_img ? (
                               <img
@@ -198,13 +198,13 @@ export default function Navbar() {
                             )}
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate font-headline font-bold text-primary dark:text-[#e8e3d6] text-sm">
+                            <p className="truncate font-headline font-bold text-primary dark:text-[#f3f2ee] text-sm">
                               {user?.name}
                             </p>
                             {isAdmin && (
                               <span
                                 style={{ borderRadius: '9999px' }}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary text-secondary-light text-[9px] font-hero-sans uppercase tracking-wider mt-1"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary dark:bg-[#0e5146] text-secondary-light dark:text-[#edbd79] dark:border-transparent text-[9px] font-hero-sans uppercase tracking-wider mt-1"
                               >
                                 <span
                                   className="material-symbols-outlined text-[10px]"
@@ -272,7 +272,7 @@ export default function Navbar() {
                 <Link
                   to="/auth"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex items-center justify-center px-2.5 sm:px-4 md:px-5 h-[30px] sm:h-9 md:h-10 rounded-lg sm:rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#19826f] text-white font-hero-sans text-[11px] sm:text-xs md:text-[13px] font-semibold tracking-normal sm:tracking-wide whitespace-nowrap shadow-[0_2px_8px_rgba(14,81,70,0.18)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.45)] hover:shadow-[0_6px_16px_rgba(14,81,70,0.24)] transition-[background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="inline-flex items-center justify-center px-2.5 sm:px-4 md:px-5 h-[30px] sm:h-9 md:h-10 rounded-lg sm:rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-hero-sans text-[11px] sm:text-xs md:text-[13px] font-semibold tracking-normal sm:tracking-wide whitespace-nowrap shadow-[0_2px_8px_rgba(14,81,70,0.18)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.45)] hover:shadow-[0_6px_16px_rgba(14,81,70,0.24)] dark:hover:shadow-[0_6px_18px_rgba(237,189,121,0.22)] transition-[background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   Iniciar sesión
                 </Link>
@@ -291,7 +291,7 @@ export default function Navbar() {
             aria-hidden="true"
           />
 
-          <aside className="relative z-10 w-[72%] max-w-[300px] h-full bg-surface border-r border-outline-variant/60 dark:border-outline-variant shadow-[8px_0_28px_rgba(14,81,70,0.14)] dark:shadow-[8px_0_36px_rgba(0,0,0,0.65)] flex flex-col overflow-y-auto overscroll-contain animate-[drawerSlideLeft_260ms_var(--ease-drawer)_both]">
+          <aside className="relative z-10 w-[72%] max-w-[300px] h-full bg-surface dark:bg-[#121214] border-r border-outline-variant/60 dark:border-[#2e2e34] shadow-[8px_0_28px_rgba(14,81,70,0.14)] dark:shadow-[8px_0_36px_rgba(0,0,0,0.65)] flex flex-col overflow-y-auto overscroll-contain animate-[drawerSlideLeft_260ms_var(--ease-drawer)_both]">
             <div className="flex-1 flex flex-col items-stretch justify-start gap-1 px-4 py-6">
               <MobileNavItem to="/" active={isActive('/')} icon={Home} onClick={() => setMobileMenuOpen(false)}>
                 Inicio
@@ -339,7 +339,7 @@ export default function Navbar() {
                 <Link
                   to="/auth"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center px-4 py-2.5 bg-primary hover:bg-[#166e5e] dark:hover:bg-[#19826f] text-white rounded-[10px] font-hero-sans text-xs font-semibold transition-colors"
+                  className="w-full flex items-center justify-center px-4 py-2.5 bg-primary hover:bg-[#166e5e] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] rounded-[10px] font-hero-sans text-xs font-semibold transition-colors"
                 >
                   Iniciar sesión
                 </Link>
@@ -358,8 +358,8 @@ function NavItem({ to, active, icon: Icon, children }) {
       to={to}
       className={`relative inline-flex items-center gap-2 font-hero-sans text-[15.5px] transition-colors duration-200 py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-xs ${
         active
-          ? 'text-primary dark:text-[#d6e8b5] font-semibold'
-          : 'text-on-surface-variant/75 dark:text-on-surface-variant font-medium hover:text-primary dark:hover:text-[#e8e3d6]'
+          ? 'text-primary dark:text-[#edbd79] font-semibold'
+          : 'text-on-surface-variant/75 dark:text-on-surface-variant font-medium hover:text-primary dark:hover:text-[#f3f2ee]'
       }`}
     >
       {Icon && (
@@ -382,8 +382,8 @@ function MobileNavItem({ to, active, icon: Icon, children, onClick }) {
       onClick={onClick}
       className={`w-full flex items-center gap-3 text-left px-4 py-3 font-hero-sans text-[15px] transition-colors rounded-xl ${
         active
-          ? 'bg-primary/[0.08] dark:bg-primary/25 text-primary dark:text-[#d6e8b5] font-semibold'
-          : 'text-on-surface-variant/80 dark:text-on-surface-variant font-medium hover:text-primary dark:hover:text-[#e8e3d6] hover:bg-primary/[0.05] dark:hover:bg-white/[0.06]'
+          ? 'bg-primary/[0.08] dark:bg-[#edbd79]/14 text-primary dark:text-[#edbd79] font-semibold'
+          : 'text-on-surface-variant/80 dark:text-on-surface-variant font-medium hover:text-primary dark:hover:text-[#f3f2ee] hover:bg-primary/[0.05] dark:hover:bg-white/[0.06]'
       }`}
     >
       {Icon && (
@@ -406,8 +406,8 @@ function DropdownItem({ to, icon, children, onClick, highlight }) {
       onClick={onClick}
       className={`flex items-center gap-3 px-5 py-2.5 transition-colors duration-150 group ${
         highlight
-          ? 'text-primary dark:text-[#edbd79] hover:bg-secondary-container/40 dark:hover:bg-secondary-container/60'
-          : 'text-primary dark:text-[#e8e3d6] hover:bg-surface-container-low dark:hover:bg-surface-container'
+          ? 'text-primary dark:text-[#edbd79] hover:bg-secondary-container/40 dark:hover:bg-[#edbd79]/12'
+          : 'text-primary dark:text-[#f3f2ee] hover:bg-surface-container-low dark:hover:bg-[#252529]'
       }`}
     >
       <span

@@ -371,7 +371,7 @@ export default function HeroBookShowcase({ slides = SLIDES, compact = false }) {
                   <div
                     key={book.id}
                     style={ARCH_STYLES[idx]}
-                    className="relative aspect-[172/244] bg-[#eae6da] dark:bg-surface-container-low dark:ring-1 dark:ring-outline-variant/65 shadow-[0_12px_28px_-12px_rgba(60,52,36,0.14)] dark:shadow-[0_16px_34px_-12px_rgba(0,0,0,0.62)] flex items-center justify-center"
+                    className="relative aspect-[172/244] bg-[#eae6da] dark:bg-[#1c1c20] dark:ring-1 dark:ring-white/[0.08] shadow-[0_12px_28px_-12px_rgba(60,52,36,0.14)] dark:shadow-[0_16px_34px_-12px_rgba(0,0,0,0.62)] flex items-center justify-center"
                   >
                     {/* Portada del libro centrada dentro del arco (54% ancho, 2:3) */}
                     <div
@@ -427,8 +427,8 @@ export default function HeroBookShowcase({ slides = SLIDES, compact = false }) {
               <span
                 className={`block size-[7px] rounded-full transition-[background-color,transform] duration-200 ease-out ${
                   isActive
-                    ? 'bg-[#b37e3c] dark:bg-secondary scale-110'
-                    : 'bg-[#d6d2c7] dark:bg-outline-variant group-hover:bg-[#b8b3a6] dark:group-hover:bg-outline'
+                    ? 'bg-[#b37e3c] dark:bg-[#edbd79] scale-110'
+                    : 'bg-[#d6d2c7] dark:bg-[#2e2e34] group-hover:bg-[#b8b3a6] dark:group-hover:bg-[#71717a]'
                 }`}
               />
             </button>

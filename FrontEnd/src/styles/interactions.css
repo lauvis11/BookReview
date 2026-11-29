@@ -120,7 +120,7 @@ textarea:focus-visible {
 }
 
 .dark .nav-link-active::after {
-  background: linear-gradient(to right, #d6e8b5, #edbd79);
+  background: #edbd79;
 }
 
 /* Modal backdrop animation */

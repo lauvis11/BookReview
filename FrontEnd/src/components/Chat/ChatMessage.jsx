@@ -45,7 +45,7 @@ function parseBold(text) {
   return parts.map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={i} className="font-semibold text-primary dark:text-[#d6e8b5]">
+        <strong key={i} className="font-semibold text-primary dark:text-[#edbd79]">
           {part.slice(2, -2)}
         </strong>
       )

@@ -92,56 +92,68 @@
 }
 
 /* ==========================================================================
-   Dark Mode Contract (Warm Editorial Forest & Gold)
+   Dark Mode Contract (Editorial Charcoal Gray & Warm Gold)
    ========================================================================== */
 .dark {
   color-scheme: dark;
 
-  --color-primary: #146c5c;
-  --color-primary-container: #19826f;
-  --color-on-primary: #ffffff;
-  --color-on-primary-container: #d6e8b5;
-  --color-primary-fixed: #18302b;
-  --color-primary-fixed-dim: #214039;
-  --color-on-primary-fixed: #f0ede6;
-  --color-on-primary-fixed-variant: #d6e8b5;
+  /* Primario en modo oscuro: Amarillo / Ámbar dorado predominante */
+  --color-primary: #edbd79;
+  --color-primary-container: #f3cc90;
+  --color-on-primary: #161618;
+  --color-on-primary-container: #161618;
+  --color-primary-fixed: #2b251a;
+  --color-primary-fixed-dim: #3a3020;
+  --color-on-primary-fixed: #f3f2ee;
+  --color-on-primary-fixed-variant: #edbd79;
+  --color-inverse-primary: #edbd79;
 
+  /* Secundario / Acento cálido */
+  --color-secondary: #edbd79;
+  --color-secondary-light: #f5d39d;
+  --color-secondary-hover: #f6d8a8;
   --color-secondary-dark: #edbd79;
-  --color-secondary-container: #3a2b17;
-  --color-on-secondary-container: #f5d199;
+  --color-secondary-container: #332919;
+  --color-on-secondary: #161618;
+  --color-on-secondary-container: #f5d39d;
 
-  --color-tertiary: #146c5c;
-  --color-tertiary-container: #19826f;
-  --color-tertiary-fixed: #18302b;
-  --color-tertiary-fixed-dim: #214039;
-  --color-on-tertiary-fixed: #f0ede6;
-  --color-on-tertiary-fixed-variant: #d6e8b5;
+  /* Alias terciario en dark -> dorado cálido */
+  --color-tertiary: #edbd79;
+  --color-tertiary-container: #f3cc90;
+  --color-on-tertiary: #161618;
+  --color-on-tertiary-container: #161618;
+  --color-tertiary-fixed: #2b251a;
+  --color-tertiary-fixed-dim: #3a3020;
+  --color-on-tertiary-fixed: #f3f2ee;
+  --color-on-tertiary-fixed-variant: #edbd79;
 
-  --color-background: #0c1412;
-  --color-surface: #0c1412;
-  --color-surface-bright: #121e1b;
-  --color-surface-dim: #080e0c;
-  --color-surface-variant: #192824;
-  --color-surface-tint: #146c5c;
-  --color-surface-container-lowest: #131f1c;
-  --color-surface-container-low: #192824;
-  --color-surface-container: #1f312c;
-  --color-surface-container-high: #263b35;
-  --color-surface-container-highest: #2e463f;
+  /* Superficies neutras gris oscuro (Charcoal / Graphite, sin tinte verde) */
+  --color-background: #121214;
+  --color-surface: #121214;
+  --color-surface-bright: #19191c;
+  --color-surface-dim: #0c0c0e;
+  --color-surface-variant: #1f1f23;
+  --color-surface-tint: #edbd79;
+  --color-surface-container-lowest: #18181b;
+  --color-surface-container-low: #1e1e22;
+  --color-surface-container: #252529;
+  --color-surface-container-high: #2d2d32;
+  --color-surface-container-highest: #36363c;
 
-  --color-on-background: #f0ede6;
-  --color-on-surface: #f0ede6;
-  --color-on-surface-variant: #a6b7b1;
-  --color-inverse-surface: #f0ede6;
-  --color-inverse-on-surface: #131f1c;
+  /* Texto y bordes neutros */
+  --color-on-background: #f3f2ee;
+  --color-on-surface: #f3f2ee;
+  --color-on-surface-variant: #a1a1aa;
+  --color-inverse-surface: #f3f2ee;
+  --color-inverse-on-surface: #141416;
 
-  --color-outline: #7c918a;
-  --color-outline-variant: #293e38;
-  --color-footer-bg: #080f0d;
+  --color-outline: #71717a;
+  --color-outline-variant: #2e2e34;
+  --color-footer-bg: #0e0e10;
 
   --color-error: #ff8a80;
   --color-on-error: #3b0807;
-  --color-error-container: #4a1917;
+  --color-error-container: #3d1919;
   --color-on-error-container: #ffdad6;
 }
 
@@ -531,12 +543,12 @@ h1, h2, h3, .font-serif { font-family: 'Noto Serif', serif; }
 
 .dark .auth-book-spread {
   box-shadow:
-    -3px 2px 0 #1b2c27,
-    3px 2px 0 #1b2c27,
-    -6px 5px 0 #13211d,
-    6px 5px 0 #13211d,
-    0 8px 0 #0d1714,
-    0 28px 56px rgba(0, 0, 0, 0.68);
+    -3px 2px 0 #26262b,
+    3px 2px 0 #26262b,
+    -6px 5px 0 #1c1c20,
+    6px 5px 0 #1c1c20,
+    0 8px 0 #131316,
+    0 28px 56px rgba(0, 0, 0, 0.72);
 }
 
 /* Dedicated 3D perspective stage above the static form pages (z-30) */
@@ -596,6 +608,10 @@ h1, h2, h3, .font-serif { font-family: 'Noto Serif', serif; }
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background-color: var(--color-primary);
+}
+
+.dark .auth-strip-face {
+  background-color: #1b1b1f;
 }
 
 .auth-strip-face-back {

@@ -147,11 +147,11 @@ function StarRow({ rate }) {
           className={
             n <= filled
               ? 'fill-current text-[#d4943a] dark:text-[#edbd79]'
-              : 'fill-transparent text-[#18332f]/20 dark:text-[#f0ede6]/20'
+              : 'fill-transparent text-[#18332f]/20 dark:text-[#f3f2ee]/20'
           }
         />
       ))}
-      <span className="ml-1.5 font-hero-sans text-xs font-semibold text-[#18332f] dark:text-[#f0ede6] tabular-nums">
+      <span className="ml-1.5 font-hero-sans text-xs font-semibold text-[#18332f] dark:text-[#f3f2ee] tabular-nums">
         {rate.toFixed(1)}
       </span>
     </div>
@@ -329,7 +329,7 @@ export default function BestSellersSection({ books = BEST_SELLERS }) {
           >
             <h2
               id="bestsellers-section-title"
-              className="font-hero-display text-3xl sm:text-[34px] md:text-[38px] font-semibold tracking-[-0.015em] text-primary dark:text-[#e8e3d6] leading-tight"
+              className="font-hero-display text-3xl sm:text-[34px] md:text-[38px] font-semibold tracking-[-0.015em] text-primary dark:text-[#f3f2ee] leading-tight"
             >
               Los{' '}
               <span className="italic font-medium text-secondary-dark">"Best Sellers"</span>
@@ -354,7 +354,7 @@ export default function BestSellersSection({ books = BEST_SELLERS }) {
               tabIndex={safeMobileIdx > 0 ? 0 : -1}
               aria-label="Libro anterior"
               style={{ borderRadius: '9999px' }}
-              className={`absolute left-1 top-[96px] sm:top-[112px] z-20 inline-flex items-center justify-center size-9 bg-[#f8f7f2]/80 hover:bg-[#f8f7f2]/95 dark:bg-[#131f1c]/80 dark:hover:bg-[#131f1c]/95 backdrop-blur-md border border-[#18332f]/12 dark:border-white/14 text-[#18332f] dark:text-[#f0ede6] shadow-[0_6px_18px_-6px_rgba(24,51,47,0.22)] dark:shadow-[0_8px_22px_-6px_rgba(0,0,0,0.6)] transition-[background-color,opacity,transform] duration-200 enabled:active:scale-[0.95] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-secondary ${
+              className={`absolute left-1 top-[96px] sm:top-[112px] z-20 inline-flex items-center justify-center size-9 bg-[#f8f7f2]/80 hover:bg-[#f8f7f2]/95 dark:bg-[#18181b]/80 dark:hover:bg-[#18181b]/95 backdrop-blur-md border border-[#18332f]/12 dark:border-white/14 dark:hover:border-[#edbd79]/40 text-[#18332f] dark:text-[#f3f2ee] dark:hover:text-[#edbd79] shadow-[0_6px_18px_-6px_rgba(24,51,47,0.22)] dark:shadow-[0_8px_22px_-6px_rgba(0,0,0,0.6)] transition-[background-color,opacity,transform] duration-200 enabled:active:scale-[0.95] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-secondary ${
                 safeMobileIdx > 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
               }`}
             >
@@ -368,7 +368,7 @@ export default function BestSellersSection({ books = BEST_SELLERS }) {
               tabIndex={safeMobileIdx < books.length - 1 ? 0 : -1}
               aria-label="Siguiente libro"
               style={{ borderRadius: '9999px' }}
-              className={`absolute right-1 top-[96px] sm:top-[112px] z-20 inline-flex items-center justify-center size-9 bg-[#f8f7f2]/80 hover:bg-[#f8f7f2]/95 dark:bg-[#131f1c]/80 dark:hover:bg-[#131f1c]/95 backdrop-blur-md border border-[#18332f]/12 dark:border-white/14 text-[#18332f] dark:text-[#f0ede6] shadow-[0_6px_18px_-6px_rgba(24,51,47,0.22)] dark:shadow-[0_8px_22px_-6px_rgba(0,0,0,0.6)] transition-[background-color,opacity,transform] duration-200 enabled:active:scale-[0.95] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-secondary ${
+              className={`absolute right-1 top-[96px] sm:top-[112px] z-20 inline-flex items-center justify-center size-9 bg-[#f8f7f2]/80 hover:bg-[#f8f7f2]/95 dark:bg-[#18181b]/80 dark:hover:bg-[#18181b]/95 backdrop-blur-md border border-[#18332f]/12 dark:border-white/14 dark:hover:border-[#edbd79]/40 text-[#18332f] dark:text-[#f3f2ee] dark:hover:text-[#edbd79] shadow-[0_6px_18px_-6px_rgba(24,51,47,0.22)] dark:shadow-[0_8px_22px_-6px_rgba(0,0,0,0.6)] transition-[background-color,opacity,transform] duration-200 enabled:active:scale-[0.95] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-secondary ${
                 safeMobileIdx < books.length - 1 ? 'opacity-100' : 'opacity-0 pointer-events-none'
               }`}
             >
@@ -410,7 +410,7 @@ export default function BestSellersSection({ books = BEST_SELLERS }) {
                         </Link>
 
                         <div className="mt-4 w-full flex flex-col items-center">
-                          <h3 className="font-bestseller-display text-[24px] sm:text-[27px] font-semibold leading-[1.15] tracking-[-0.015em] text-primary dark:text-[#e8e3d6] line-clamp-2 max-w-[20ch]">
+                          <h3 className="font-bestseller-display text-[24px] sm:text-[27px] font-semibold leading-[1.15] tracking-[-0.015em] text-primary dark:text-[#f3f2ee] line-clamp-2 max-w-[20ch]">
                             {book.title}
                           </h3>
 
@@ -428,7 +428,7 @@ export default function BestSellersSection({ books = BEST_SELLERS }) {
                         <Link
                           to={bookHref}
                           tabIndex={isCurrent ? 0 : -1}
-                          className="group/btn inline-flex items-center gap-2 h-10 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#19826f] text-white font-hero-sans text-xs font-semibold shadow-[0_6px_16px_-4px_rgba(14,81,70,0.28)] dark:shadow-[0_6px_18px_-4px_rgba(0,0,0,0.45)] transition-[background-color,transform] duration-150 active:scale-[0.97] [-webkit-tap-highlight-color:transparent]"
+                          className="group/btn inline-flex items-center gap-2 h-10 px-5 rounded-[10px] bg-primary hover:bg-[#166e5e] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-hero-sans text-xs font-semibold shadow-[0_6px_16px_-4px_rgba(14,81,70,0.28)] dark:shadow-[0_6px_18px_-4px_rgba(0,0,0,0.45)] transition-[background-color,transform] duration-150 active:scale-[0.97] [-webkit-tap-highlight-color:transparent]"
                         >
                           <span>Descubrir este libro</span>
                           <ArrowRight
@@ -466,7 +466,7 @@ export default function BestSellersSection({ books = BEST_SELLERS }) {
                       style={{ borderRadius: '9999px' }}
                       className={`h-1.5 transition-[width,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-secondary ${
                         isActive
-                          ? 'w-6 bg-primary dark:bg-secondary'
+                          ? 'w-6 bg-primary dark:bg-[#edbd79]'
                           : 'w-1.5 bg-[#18332f]/20 hover:bg-[#18332f]/40 dark:bg-white/20 dark:hover:bg-white/40'
                       }`}
                     />
@@ -487,7 +487,7 @@ export default function BestSellersSection({ books = BEST_SELLERS }) {
                 distance: 12,
                 ease: REVEAL_EASE_EXPO,
               })}
-              className={`pointer-events-none absolute inset-y-0 bg-[#eae4d7] dark:bg-[#14221e] dark:border dark:border-white/[0.06] md:rounded-[2px] ${
+              className={`pointer-events-none absolute inset-y-0 bg-[#eae4d7] dark:bg-[#1c1c20] dark:border dark:border-white/[0.07] md:rounded-[2px] ${
                 isSideOpen
                   ? 'md:left-[64px] md:w-[490px] lg:left-[84px] lg:w-[560px]'
                   : 'md:left-[72px] md:w-[560px] lg:left-[92px] lg:w-[732px]'
@@ -502,7 +502,7 @@ export default function BestSellersSection({ books = BEST_SELLERS }) {
               tabIndex={scrollState.canPrev ? 0 : -1}
               aria-label="Ver libros anteriores"
               style={{ borderRadius: '9999px' }}
-              className={`absolute left-3 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center size-11 bg-[#f8f7f2]/75 hover:bg-[#f8f7f2]/92 dark:bg-[#131f1c]/75 dark:hover:bg-[#131f1c]/92 backdrop-blur-md border border-[#18332f]/12 dark:border-white/14 text-[#18332f] dark:text-[#f0ede6] shadow-[0_8px_24px_-6px_rgba(24,51,47,0.22)] dark:shadow-[0_10px_28px_-6px_rgba(0,0,0,0.65)] transition-[background-color,opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-secondary ${
+              className={`absolute left-3 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center size-11 bg-[#f8f7f2]/75 hover:bg-[#f8f7f2]/92 dark:bg-[#18181b]/80 dark:hover:bg-[#18181b]/95 backdrop-blur-md border border-[#18332f]/12 dark:border-white/14 dark:hover:border-[#edbd79]/40 text-[#18332f] dark:text-[#f3f2ee] dark:hover:text-[#edbd79] shadow-[0_8px_24px_-6px_rgba(24,51,47,0.22)] dark:shadow-[0_10px_28px_-6px_rgba(0,0,0,0.65)] transition-[background-color,opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-secondary ${
                 scrollState.canPrev ? 'opacity-100' : 'opacity-0 pointer-events-none'
               }`}
             >
@@ -517,7 +517,7 @@ export default function BestSellersSection({ books = BEST_SELLERS }) {
               tabIndex={scrollState.canNext ? 0 : -1}
               aria-label="Ver siguientes libros"
               style={{ borderRadius: '9999px' }}
-              className={`absolute right-3 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center size-11 bg-[#f8f7f2]/75 hover:bg-[#f8f7f2]/92 dark:bg-[#131f1c]/75 dark:hover:bg-[#131f1c]/92 backdrop-blur-md border border-[#18332f]/12 dark:border-white/14 text-[#18332f] dark:text-[#f0ede6] shadow-[0_8px_24px_-6px_rgba(24,51,47,0.22)] dark:shadow-[0_10px_28px_-6px_rgba(0,0,0,0.65)] transition-[background-color,opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-secondary ${
+              className={`absolute right-3 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center size-11 bg-[#f8f7f2]/75 hover:bg-[#f8f7f2]/92 dark:bg-[#18181b]/80 dark:hover:bg-[#18181b]/95 backdrop-blur-md border border-[#18332f]/12 dark:border-white/14 dark:hover:border-[#edbd79]/40 text-[#18332f] dark:text-[#f3f2ee] dark:hover:text-[#edbd79] shadow-[0_8px_24px_-6px_rgba(24,51,47,0.22)] dark:shadow-[0_10px_28px_-6px_rgba(0,0,0,0.65)] transition-[background-color,opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:focus-visible:outline-secondary ${
                 scrollState.canNext ? 'opacity-100' : 'opacity-0 pointer-events-none'
               }`}
             >
@@ -564,17 +564,17 @@ export default function BestSellersSection({ books = BEST_SELLERS }) {
                       <BookCover book={book} />
 
                       <div className="w-[158px] lg:w-[162px] min-w-0 flex flex-col justify-center text-left">
-                        <h3 className="font-hero-sans text-[17.5px] lg:text-[18.5px] font-semibold leading-[1.24] text-[#18332f] dark:text-[#f0ede6] line-clamp-2 transition-colors duration-150 group-hover:text-[#0e5146] dark:group-hover:text-[#ffffff]">
+                        <h3 className="font-hero-sans text-[17.5px] lg:text-[18.5px] font-semibold leading-[1.24] text-[#18332f] dark:text-[#f3f2ee] line-clamp-2 transition-colors duration-150 group-hover:text-[#0e5146] dark:group-hover:text-[#ffffff]">
                           {book.title}
                         </h3>
 
-                        <p className="font-hero-sans text-xs text-[#5d726c] dark:text-[#a6b7b1] mt-1 truncate">
+                        <p className="font-hero-sans text-xs text-[#5d726c] dark:text-[#a1a1aa] mt-1 truncate">
                           {book.author}
                         </p>
 
                         <StarRow rate={book.rate} />
 
-                        <span className="font-hero-sans text-xs text-[#4a615b] dark:text-[#a6b7b1] mt-1.5 tabular-nums transition-colors duration-150 group-hover:text-[#0e5146] dark:group-hover:text-[#edbd79]">
+                        <span className="font-hero-sans text-xs text-[#4a615b] dark:text-[#a1a1aa] mt-1.5 tabular-nums transition-colors duration-150 group-hover:text-[#0e5146] dark:group-hover:text-[#edbd79]">
                           Ver reseñas ({book.reviewsLabel ?? book.rate.toFixed(1)})
                         </span>
                       </div>

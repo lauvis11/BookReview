@@ -72,7 +72,7 @@ export default function ChatMessages({
                     key={item.label}
                     type="button"
                     onClick={() => onSelectPrompt?.(item.prompt)}
-                    className="chat-quick-prompt-btn"
+                    className="group chat-quick-prompt-btn"
                   >
                     <span className="chat-quick-prompt-left">
                       <Icon
@@ -80,7 +80,7 @@ export default function ChatMessages({
                         strokeWidth={1.85}
                         absoluteStrokeWidth
                         aria-hidden="true"
-                        className="text-primary/80 dark:text-[#edbd79]/90 shrink-0"
+                        className="text-primary/80 dark:text-[#edbd79] dark:group-hover:text-[#f3cc90] transition-colors shrink-0"
                       />
                       <span>{item.label}</span>
                     </span>
