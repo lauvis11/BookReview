@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 /**
  * Portadas SVG editoriales reutilizadas entre HeroBookShowcase y BestSellersSection.
  * Cada función retorna un <svg viewBox="0 0 160 240"> limpio y escalable.
@@ -38,15 +40,16 @@ export function CoverHabitosAtomicos() {
 }
 
 export function CoverIkigai() {
+  const gradId = useId()
   return (
     <svg viewBox="0 0 160 240" className="h-full w-full" aria-hidden="true">
       <defs>
-        <linearGradient id="ikigaiSkyShared" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#9cd1e3" />
           <stop offset="100%" stopColor="#7dbbd3" />
         </linearGradient>
       </defs>
-      <rect width="160" height="240" fill="url(#ikigaiSkyShared)" />
+      <rect width="160" height="240" fill={`url(#${gradId})`} />
       <path d="M-4 32 Q36 28 66 52 T132 76" fill="none" stroke="#182b33" strokeWidth="2.8" strokeLinecap="round" />
       <path d="M44 40 Q58 20 82 22" fill="none" stroke="#182b33" strokeWidth="1.8" strokeLinecap="round" />
       <path d="M74 56 Q96 42 114 48" fill="none" stroke="#182b33" strokeWidth="1.6" strokeLinecap="round" />
@@ -134,15 +137,16 @@ export function CoverCienAnios() {
 }
 
 export function CoverNombreDelViento() {
+  const gradId = useId()
   return (
     <svg viewBox="0 0 160 240" className="h-full w-full" aria-hidden="true">
       <defs>
-        <linearGradient id="windNightShared" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#122d2b" />
           <stop offset="100%" stopColor="#091a19" />
         </linearGradient>
       </defs>
-      <rect width="160" height="240" fill="url(#windNightShared)" />
+      <rect width="160" height="240" fill={`url(#${gradId})`} />
       <circle cx="80" cy="126" r="38" fill="#edbd79" opacity="0.14" />
       <path d="M32 146 Q80 112 128 134" fill="none" stroke="#edbd79" strokeWidth="1.4" opacity="0.7" />
       <path d="M22 158 Q80 126 138 148" fill="none" stroke="#d6e8b5" strokeWidth="1" opacity="0.45" />
@@ -231,16 +235,17 @@ export function CoverSapiens() {
 }
 
 export function CoverDune() {
+  const gradId = useId()
   return (
     <svg viewBox="0 0 160 240" className="h-full w-full" aria-hidden="true">
       <defs>
-        <linearGradient id="duneSkyShared" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#261c16" />
           <stop offset="55%" stopColor="#8f4c24" />
           <stop offset="100%" stopColor="#d9944a" />
         </linearGradient>
       </defs>
-      <rect width="160" height="240" fill="url(#duneSkyShared)" />
+      <rect width="160" height="240" fill={`url(#${gradId})`} />
       <circle cx="80" cy="116" r="28" fill="#f7dca4" opacity="0.92" />
       <path d="M0 168 Q45 142 96 164 T160 156 L160 240 L0 240 Z" fill="#3a2113" />
       <path d="M0 192 Q64 170 160 198 L160 240 L0 240 Z" fill="#1e120b" />
