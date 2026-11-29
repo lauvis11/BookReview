@@ -36,7 +36,7 @@ export default function BookCard({ book, showRating = false }) {
       {/* Información limpia debajo de la portada */}
       <div className="mt-2.5 sm:mt-3 px-0.5">
         <h3
-          className="font-hero-sans text-[13px] sm:text-[14px] lg:text-[15px] font-semibold text-primary dark:text-[#e8e3d6] leading-snug line-clamp-3 transition-colors duration-150 group-hover:text-secondary-dark"
+          className="font-hero-sans text-[13px] sm:text-[14px] lg:text-[15px] font-semibold text-primary dark:text-[#f3f2ee] leading-snug line-clamp-3 transition-colors duration-150 group-hover:text-secondary-dark dark:group-hover:text-[#edbd79]"
           title={book.title}
         >
           {book.title}
@@ -64,14 +64,14 @@ export default function BookCard({ book, showRating = false }) {
               aria-hidden="true"
               className={`size-[13px] lg:size-[14px] shrink-0 ${
                 numericRate > 0
-                  ? 'fill-[#d9973b] text-[#d9973b]'
+                  ? 'fill-[#d9973b] text-[#d9973b] dark:fill-[#edbd79] dark:text-[#edbd79]'
                   : 'fill-[#e0dbd0] text-[#e0dbd0] dark:fill-outline-variant dark:text-outline-variant'
               }`}
             />
             <span
               className={`font-hero-sans text-[12.5px] lg:text-[13.5px] tabular-nums leading-none ${
                 numericRate > 0
-                  ? 'font-bold text-primary dark:text-[#e8e3d6]'
+                  ? 'font-bold text-primary dark:text-[#f3f2ee]'
                   : 'font-semibold text-on-surface-variant/65'
               }`}
             >

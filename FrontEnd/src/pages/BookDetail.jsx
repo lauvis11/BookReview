@@ -60,19 +60,19 @@ const STATUS_OPTIONS = [
     id: 'reading',
     label: 'Leyendo',
     icon: BookOpen,
-    accentClass: 'bg-[#0e5146] text-white dark:bg-[#166e5e] dark:text-white',
+    accentClass: 'bg-[#0e5146] text-white dark:bg-[#edbd79] dark:text-[#161618]',
   },
   {
     id: 'want_to_read',
     label: 'Por leer',
     icon: Bookmark,
-    accentClass: 'bg-[#c9833b] text-white dark:bg-[#edbd79] dark:text-[#18332f]',
+    accentClass: 'bg-[#c9833b] text-white dark:bg-[#edbd79]/18 dark:text-[#edbd79]',
   },
   {
     id: 'completed',
     label: 'Completado',
     icon: CheckCircle2,
-    accentClass: 'bg-[#183f38] text-[#d6e8b5] dark:bg-[#1f3b34] dark:text-[#d6e8b5]',
+    accentClass: 'bg-[#183f38] text-[#d6e8b5] dark:bg-[#0e5146] dark:text-[#f3f2ee] dark:ring-0',
   },
 ]
 
@@ -574,7 +574,7 @@ function BookDetailContent() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#f3efe7] dark:bg-[#0c1412] pt-20 sm:pt-24 pb-16 sm:pb-20 px-0 sm:px-5 md:px-6 lg:px-8">
+      <main className="min-h-screen bg-[#f3efe7] dark:bg-[#121214] pt-20 sm:pt-24 pb-16 sm:pb-20 px-0 sm:px-5 md:px-6 lg:px-8">
         <div className="max-w-[1080px] mx-auto animate-pulse">
           <div className="px-5 sm:px-2 mb-6 sm:mb-8 md:mb-10">
             <div className="h-4 w-36 rounded bg-[#18332f]/[0.08] dark:bg-white/[0.06]" />
@@ -582,7 +582,7 @@ function BookDetailContent() {
           <div className="grid grid-cols-1 md:grid-cols-[2rem_220px_minmax(0,1fr)_2rem] lg:grid-cols-[3.5rem_320px_minmax(0,1fr)_3.5rem] xl:grid-cols-[3.5rem_355px_minmax(0,1fr)_3.5rem]">
             <div
               aria-hidden="true"
-              className="hidden md:block md:col-start-1 md:col-span-4 md:row-start-2 bg-white dark:bg-[#131f1c]"
+              className="hidden md:block md:col-start-1 md:col-span-4 md:row-start-2 bg-white dark:bg-[#18181b]"
             />
             <div className="md:col-start-2 md:row-start-1 md:row-span-2 z-10 flex justify-center md:justify-end mb-5 sm:mb-6 md:mb-0">
               <div className="aspect-[2/3] w-[178px] sm:w-[208px] md:w-[210px] lg:w-[255px] xl:w-[265px] rounded bg-[#18332f]/[0.1] dark:bg-white/[0.08]" />
@@ -591,7 +591,7 @@ function BookDetailContent() {
               <div className="h-10 sm:h-11 w-4/5 rounded-lg bg-[#18332f]/[0.08] dark:bg-white/[0.06]" />
               <div className="h-5 w-40 rounded bg-[#18332f]/[0.07] dark:bg-white/[0.06]" />
             </div>
-            <div className="md:col-start-3 md:row-start-2 z-10 bg-white dark:bg-[#131f1c] md:bg-transparent rounded-t-[24px] md:rounded-none px-5 sm:px-8 py-7 md:p-0 md:pl-10 lg:pl-16 xl:pl-20 md:pt-8 space-y-6">
+            <div className="md:col-start-3 md:row-start-2 z-10 bg-white dark:bg-[#18181b] md:bg-transparent md:dark:bg-transparent rounded-t-[24px] md:rounded-none px-5 sm:px-8 py-7 md:p-0 md:pl-10 lg:pl-16 xl:pl-20 md:pt-8 space-y-6">
               <div className="flex gap-3">
                 <div
                   style={{ borderRadius: '9999px' }}
@@ -613,25 +613,25 @@ function BookDetailContent() {
 
   if (!book) {
     return (
-      <main className="min-h-screen bg-[#f3efe7] dark:bg-[#0c1412] pt-28 pb-24 px-5 sm:px-8 flex items-center justify-center">
+      <main className="min-h-screen bg-[#f3efe7] dark:bg-[#121214] pt-28 pb-24 px-5 sm:px-8 flex items-center justify-center">
         <div className="max-w-md text-center space-y-4">
           <div
             style={{ borderRadius: '9999px' }}
-            className="w-14 h-14 mx-auto bg-[#18332f]/[0.06] dark:bg-white/[0.06] flex items-center justify-center text-[#5d726c] dark:text-[#a6b7b1]"
+            className="w-14 h-14 mx-auto bg-[#18332f]/[0.06] dark:bg-[#1e1e22] flex items-center justify-center text-[#5d726c] dark:text-[#edbd79]"
           >
             <BookOpen size={24} strokeWidth={1.6} absoluteStrokeWidth />
           </div>
-          <h1 className="font-hero-display text-3xl font-semibold text-[#18332f] dark:text-[#f0ede6]">
+          <h1 className="font-hero-display text-3xl font-semibold text-[#18332f] dark:text-[#f3f2ee]">
             No encontramos este libro
           </h1>
-          <p className="font-hero-sans text-sm text-[#4a615b] dark:text-[#a6b7b1] leading-relaxed">
+          <p className="font-hero-sans text-sm text-[#4a615b] dark:text-[#a1a1aa] leading-relaxed">
             Puede haber sido retirado del catálogo o el enlace ya no está disponible.
           </p>
           <div className="pt-2">
             <Link
               to="/catalog"
               style={{ borderRadius: '9999px' }}
-              className="inline-flex items-center gap-2 ps-4 pe-5 py-2.5 bg-[#0e5146] hover:bg-[#146c5c] text-white font-hero-sans text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+              className="inline-flex items-center gap-2 ps-4 pe-5 py-2.5 bg-[#0e5146] hover:bg-[#146c5c] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-hero-sans text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
             >
               <ArrowLeft size={16} strokeWidth={1.85} absoluteStrokeWidth />
               <span>Explorar el catálogo</span>
@@ -643,7 +643,7 @@ function BookDetailContent() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f3efe7] dark:bg-[#0c1412] text-[#18332f] dark:text-[#f0ede6] font-hero-sans pt-20 sm:pt-24 md:pt-28 pb-16 sm:pb-20 md:pb-28">
+    <main className="min-h-screen bg-[#f3efe7] dark:bg-[#121214] text-[#18332f] dark:text-[#f3f2ee] font-hero-sans pt-20 sm:pt-24 md:pt-28 pb-16 sm:pb-20 md:pb-28">
       <div className="max-w-[1080px] mx-auto px-0 sm:px-5 md:px-6 lg:px-8">
         {/* Subtle Back Link */}
         <nav
@@ -658,7 +658,7 @@ function BookDetailContent() {
         >
           <Link
             to="/catalog"
-            className="inline-flex items-center gap-2 py-1.5 -ml-1.5 px-1.5 text-xs sm:text-sm font-medium text-[#5d726c] hover:text-[#18332f] dark:text-[#a6b7b1] dark:hover:text-[#f0ede6] transition-colors duration-150 [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e5146] rounded"
+            className="inline-flex items-center gap-2 py-1.5 -ml-1.5 px-1.5 text-xs sm:text-sm font-medium text-[#5d726c] hover:text-[#18332f] dark:text-[#a1a1aa] dark:hover:text-[#edbd79] transition-colors duration-150 [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] rounded"
           >
             <ArrowLeft size={15} strokeWidth={1.75} absoluteStrokeWidth />
             <span>Volver al catálogo</span>
@@ -674,7 +674,7 @@ function BookDetailContent() {
           {/* Full-width white sheet backdrop for Row 2 on md+ (automatically begins right below Title+Author) */}
           <div
             aria-hidden="true"
-            className="hidden md:block md:col-start-1 md:col-span-4 md:row-start-2 self-stretch bg-white dark:bg-[#131f1c] pointer-events-none"
+            className="hidden md:block md:col-start-1 md:col-span-4 md:row-start-2 self-stretch bg-white dark:bg-[#18181b] pointer-events-none"
           />
 
           {/* Book Cover: spans Row 1 & Row 2 on md+, GPU-composited entrance (no filter blur) */}
@@ -689,7 +689,7 @@ function BookDetailContent() {
               })}
               className="w-[178px] sm:w-[208px] md:w-[210px] lg:w-[255px] xl:w-[265px]"
             >
-              <div className="relative aspect-[2/3] w-full rounded-[3px] overflow-hidden bg-[#e7e2d7] dark:bg-[#192824] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 shadow-[-12px_20px_36px_-10px_rgba(24,51,47,0.32),0_8px_18px_-6px_rgba(24,51,47,0.16)] md:shadow-[-16px_26px_44px_-12px_rgba(24,51,47,0.34),0_10px_22px_-8px_rgba(24,51,47,0.18)] dark:shadow-[-18px_28px_52px_-12px_rgba(0,0,0,0.8)]">
+              <div className="relative aspect-[2/3] w-full rounded-[3px] overflow-hidden bg-[#e7e2d7] dark:bg-[#1e1e22] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 shadow-[-12px_20px_36px_-10px_rgba(24,51,47,0.32),0_8px_18px_-6px_rgba(24,51,47,0.16)] md:shadow-[-16px_26px_44px_-12px_rgba(24,51,47,0.34),0_10px_22px_-8px_rgba(24,51,47,0.18)] dark:shadow-[-18px_28px_52px_-12px_rgba(0,0,0,0.8)]">
                 {book.img ? (
                   <img
                     src={book.img}
@@ -698,7 +698,7 @@ function BookDetailContent() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center gap-3 p-6 text-center text-[#5d726c] dark:text-[#a6b7b1]">
+                  <div className="w-full h-full flex flex-col items-center justify-center gap-3 p-6 text-center text-[#5d726c] dark:text-[#a1a1aa]">
                     <BookOpen size={40} strokeWidth={1.25} absoluteStrokeWidth />
                     <span className="font-hero-display text-lg font-medium line-clamp-3">
                       {book.title}
@@ -732,13 +732,13 @@ function BookDetailContent() {
             <div className="space-y-2 sm:space-y-2.5 max-w-[520px] mx-auto md:mx-0">
               <h1
                 id="book-title-heading"
-                className={`font-hero-display ${titleSizeClass} font-medium text-[#18332f] dark:text-[#f0ede6] tracking-[-0.015em] text-balance break-words`}
+                className={`font-hero-display ${titleSizeClass} font-medium text-[#18332f] dark:text-[#f3f2ee] tracking-[-0.015em] text-balance break-words`}
               >
                 {book.title}
               </h1>
 
               {authorsText && (
-                <p className="text-[14.5px] sm:text-base font-semibold text-[#4a615b] dark:text-[#a6b7b1] pt-0.5">
+                <p className="text-[14.5px] sm:text-base font-semibold text-[#4a615b] dark:text-[#a1a1aa] pt-0.5">
                   {authorsText}
                 </p>
               )}
@@ -746,7 +746,7 @@ function BookDetailContent() {
           </div>
 
           {/* Row 2 Right: Actions + Hairline + Valoración & Páginas + Tu calificación */}
-          <div className="md:col-start-3 md:row-start-2 z-10 bg-white dark:bg-[#131f1c] md:bg-transparent rounded-t-[24px] md:rounded-none px-5 sm:px-8 md:px-0 md:pl-10 lg:pl-16 xl:pl-20 pt-7 md:pt-8 pb-2 space-y-6 min-w-0">
+          <div className="md:col-start-3 md:row-start-2 z-10 bg-white dark:bg-[#18181b] md:bg-transparent md:dark:bg-transparent rounded-t-[24px] md:rounded-none px-5 sm:px-8 md:px-0 md:pl-10 lg:pl-16 xl:pl-20 pt-7 md:pt-8 pb-2 space-y-6 min-w-0">
             <div
               style={getRevealStyle(heroRevealed, {
                 delay: 155,
@@ -768,7 +768,7 @@ function BookDetailContent() {
                     aria-haspopup="dialog"
                     aria-expanded={statusModalOpen}
                     style={{ borderRadius: '9999px' }}
-                    className="shrink-0 min-h-[40px] sm:min-h-[44px] inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 sm:ps-5 sm:pe-6 py-2 sm:py-2.5 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-[13px] sm:text-sm font-medium transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                    className="shrink-0 min-h-[40px] sm:min-h-[44px] inline-flex items-center justify-center gap-2 sm:gap-2.5 px-4 sm:ps-5 sm:pe-6 py-2 sm:py-2.5 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] text-[13px] sm:text-sm font-medium transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                   >
                     <span className="relative inline-flex items-center justify-center w-4 h-4">
                       <AnimatePresence mode="popLayout" initial={false}>
@@ -843,10 +843,10 @@ function BookDetailContent() {
                       whileTap={pressTap}
                       transition={pressTransition}
                       style={{ borderRadius: '9999px' }}
-                      className={`w-10 h-10 sm:w-11 sm:h-11 shrink-0 flex items-center justify-center transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] ${
+                      className={`w-10 h-10 sm:w-11 sm:h-11 shrink-0 flex items-center justify-center transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] ${
                         isFavorite
-                          ? 'bg-[#f7e4cd]/85 dark:bg-[#3a2b17] text-[#a35e18] dark:text-[#edbd79]'
-                          : 'bg-[#f5f3ed] hover:bg-[#ebe7dd] dark:bg-[#192824] dark:hover:bg-[#223631] text-[#18332f] dark:text-[#f0ede6]'
+                          ? 'bg-[#f7e4cd]/85 dark:bg-[#edbd79]/14 text-[#a35e18] dark:text-[#edbd79] dark:ring-1 dark:ring-inset dark:ring-[#edbd79]/35'
+                          : 'bg-[#f5f3ed] hover:bg-[#ebe7dd] dark:bg-[#252529] dark:hover:bg-[#2c2c32] text-[#18332f] dark:text-[#f3f2ee]'
                       }`}
                     >
                       <span className="relative inline-flex items-center justify-center w-[18px] h-[18px]">
@@ -891,7 +891,7 @@ function BookDetailContent() {
                       whileTap={pressTap}
                       transition={pressTransition}
                       style={{ borderRadius: '9999px' }}
-                      className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 flex items-center justify-center bg-gradient-to-br from-[#0e5b4f] to-[#0e5146] dark:from-[#19826f] dark:to-[#146c5c] text-white border border-transparent dark:border-[#edbd79]/30 shadow-[0_6px_20px_rgba(14,81,70,0.38),0_2px_6px_rgba(24,51,47,0.14)] hover:shadow-[0_10px_24px_rgba(14,81,70,0.48),0_0_0_5px_rgba(14,91,79,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.52),0_2px_8px_rgba(20,108,92,0.32)] dark:hover:shadow-[0_10px_26px_rgba(0,0,0,0.6),0_0_0_5px_rgba(237,189,121,0.14)] transition-shadow duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
+                      className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 flex items-center justify-center bg-gradient-to-br from-[#0e5b4f] to-[#0e5146] dark:bg-none dark:bg-[#0e5146] dark:hover:bg-[#146c5c] text-white dark:text-[#edbd79] border border-transparent dark:border-transparent shadow-[0_6px_20px_rgba(14,81,70,0.38),0_2px_6px_rgba(24,51,47,0.14)] hover:shadow-[0_10px_24px_rgba(14,81,70,0.48),0_0_0_5px_rgba(14,91,79,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.52)] dark:hover:shadow-[0_10px_26px_rgba(0,0,0,0.65)] transition-[background-color,box-shadow] duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                     >
                       <AiSparkleIcon size={18} />
                     </Motion.button>
@@ -902,7 +902,7 @@ function BookDetailContent() {
                   <Link
                     to="/auth"
                     style={{ borderRadius: '9999px' }}
-                    className="shrink-0 min-h-[40px] sm:min-h-[44px] inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-2.5 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-[13px] sm:text-sm font-medium transition-colors duration-150 [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                    className="shrink-0 min-h-[40px] sm:min-h-[44px] inline-flex items-center justify-center px-4 sm:px-6 py-2 sm:py-2.5 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] text-[13px] sm:text-sm font-medium transition-colors duration-150 [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                   >
                     <span>Iniciar sesión para guardar</span>
                   </Link>
@@ -915,7 +915,7 @@ function BookDetailContent() {
                     whileTap={pressTap}
                     transition={pressTransition}
                     style={{ borderRadius: '9999px' }}
-                    className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 flex items-center justify-center bg-gradient-to-br from-[#0e5b4f] to-[#0e5146] dark:from-[#19826f] dark:to-[#146c5c] text-white border border-transparent dark:border-[#edbd79]/30 shadow-[0_6px_20px_rgba(14,81,70,0.38),0_2px_6px_rgba(24,51,47,0.14)] hover:shadow-[0_10px_24px_rgba(14,81,70,0.48),0_0_0_5px_rgba(14,91,79,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.52),0_2px_8px_rgba(20,108,92,0.32)] dark:hover:shadow-[0_10px_26px_rgba(0,0,0,0.6),0_0_0_5px_rgba(237,189,121,0.14)] transition-shadow duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
+                    className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 flex items-center justify-center bg-gradient-to-br from-[#0e5b4f] to-[#0e5146] dark:bg-none dark:bg-[#0e5146] dark:hover:bg-[#146c5c] text-white dark:text-[#edbd79] border border-transparent dark:border-transparent shadow-[0_6px_20px_rgba(14,81,70,0.38),0_2px_6px_rgba(24,51,47,0.14)] hover:shadow-[0_10px_24px_rgba(14,81,70,0.48),0_0_0_5px_rgba(14,91,79,0.12)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.52)] dark:hover:shadow-[0_10px_26px_rgba(0,0,0,0.65)] transition-[background-color,box-shadow] duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                   >
                     <AiSparkleIcon size={18} />
                   </Motion.button>
@@ -941,7 +941,7 @@ function BookDetailContent() {
                 {/* Row 1: Valoración (same-size aligned X / 5) + Páginas side by side */}
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-start gap-x-6 sm:gap-x-12 gap-y-4">
                   <div>
-                    <span className="block text-[13px] font-semibold text-[#5d726c] dark:text-[#a6b7b1]">
+                    <span className="block text-[13px] font-semibold text-[#5d726c] dark:text-[#a1a1aa]">
                       Valoración
                     </span>
                     <div className="mt-1.5 flex items-center gap-2 tabular-nums">
@@ -952,11 +952,11 @@ function BookDetailContent() {
                         className="text-[#c9833b] dark:text-[#edbd79] fill-current shrink-0"
                         aria-hidden="true"
                       />
-                      <span className="text-xl font-semibold leading-none text-[#18332f] dark:text-[#f0ede6]">
+                      <span className="text-xl font-semibold leading-none text-[#18332f] dark:text-[#f3f2ee]">
                         {avgRating > 0 ? `${avgRating.toFixed(1)} / 5` : '— / 5'}
                       </span>
                       {!isAuthenticated && (
-                        <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1] ms-1">
+                        <span className="text-xs text-[#5d726c] dark:text-[#a1a1aa] ms-1">
                           ({ratingsCount} {ratingsCount === 1 ? 'valoración' : 'valoraciones'})
                         </span>
                       )}
@@ -964,15 +964,15 @@ function BookDetailContent() {
                   </div>
 
                   <div>
-                    <span className="block text-[13px] font-semibold text-[#5d726c] dark:text-[#a6b7b1]">
+                    <span className="block text-[13px] font-semibold text-[#5d726c] dark:text-[#a1a1aa]">
                       Páginas
                     </span>
                     <div className="mt-1.5 flex items-center gap-1.5 tabular-nums">
-                      <span className="text-xl font-semibold leading-none text-[#18332f] dark:text-[#f0ede6]">
+                      <span className="text-xl font-semibold leading-none text-[#18332f] dark:text-[#f3f2ee]">
                         {book.pages ? book.pages : '—'}
                       </span>
                       {book.pages ? (
-                        <span className="text-sm text-[#5d726c] dark:text-[#a6b7b1] leading-none">
+                        <span className="text-sm text-[#5d726c] dark:text-[#a1a1aa] leading-none">
                           págs.
                         </span>
                       ) : null}
@@ -984,7 +984,7 @@ function BookDetailContent() {
                 {isAuthenticated && (
                   <div className="space-y-2">
                     <div className="flex items-baseline gap-2.5">
-                      <span className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                      <span className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee]">
                         Tu calificación
                       </span>
                       {myRating ? (
@@ -1017,7 +1017,7 @@ function BookDetailContent() {
                               onMouseEnter={canHover ? () => setHoveredStar(starValue) : undefined}
                               whileTap={pressTap}
                               transition={pressTransition}
-                              className={`min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 sm:p-1.5 rounded-lg [-webkit-tap-highlight-color:transparent] cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] disabled:opacity-60 ${
+                              className={`min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 sm:p-1.5 rounded-lg [-webkit-tap-highlight-color:transparent] cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] disabled:opacity-60 ${
                                 isFilled
                                   ? 'text-[#c9833b] dark:text-[#edbd79]'
                                   : 'text-[#18332f]/20 dark:text-white/20 hover:text-[#c9833b]/70 dark:hover:text-[#edbd79]/70'
@@ -1034,7 +1034,7 @@ function BookDetailContent() {
                         })}
                       </div>
 
-                      <span className="text-sm text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+                      <span className="text-sm text-[#5d726c] dark:text-[#a1a1aa] tabular-nums">
                         {ratingsCount} {ratingsCount === 1 ? 'valoración' : 'valoraciones'}
                       </span>
                     </div>
@@ -1046,7 +1046,7 @@ function BookDetailContent() {
         </section>
 
         {/* ==================== WHITE SHEET CONTINUATION: SINOPSIS, CALCULADORA, METADATA & RESEÑAS ==================== */}
-        <div className="bg-white dark:bg-[#131f1c] sm:rounded-b-[24px] md:rounded-none px-5 sm:px-8 lg:px-14 pt-8 sm:pt-10 md:pt-12 pb-12 md:pb-16 shadow-[0_1px_0_rgba(24,51,47,0.04)] dark:shadow-none">
+        <div className="bg-white dark:bg-[#18181b] sm:rounded-b-[24px] md:rounded-none px-5 sm:px-8 lg:px-14 pt-8 sm:pt-10 md:pt-12 pb-12 md:pb-16 shadow-[0_1px_0_rgba(24,51,47,0.04)] dark:shadow-none">
           {/* LOWER ROW: Mobile order = Sinopsis -> Detalles -> Calculadora | Desktop = Left (Sinopsis + Calculadora), Right (Detalles) */}
           <div className="pt-8 sm:pt-10 border-t border-[#18332f]/[0.07] dark:border-white/[0.08] grid grid-cols-1 md:grid-cols-[1.15fr_0.85fr] lg:grid-cols-[1.12fr_0.88fr] gap-y-8 md:gap-y-10 md:gap-x-10 lg:gap-x-14 items-start">
             {/* 1. SINOPSIS */}
@@ -1061,18 +1061,18 @@ function BookDetailContent() {
                 <section aria-labelledby="synopsis-heading">
                   <h2
                     id="synopsis-heading"
-                    className="text-[15px] font-semibold text-[#18332f] dark:text-[#f0ede6] mb-3.5"
+                    className="text-[15px] font-semibold text-[#18332f] dark:text-[#f3f2ee] mb-3.5"
                   >
                     Sinopsis
                   </h2>
-                  <div className="text-[14.5px] sm:text-[15.5px] leading-[1.78] text-[#4a615b] dark:text-[#b7c5bf] max-w-[60ch] space-y-4">
+                  <div className="text-[14.5px] sm:text-[15.5px] leading-[1.78] text-[#4a615b] dark:text-[#d4d4d8] max-w-[60ch] space-y-4">
                     <p>{isLongSynopsis && !synopsisExpanded ? synopsisPreview : synopsisText}</p>
                     {isLongSynopsis && (
                       <button
                         type="button"
                         onClick={() => setSynopsisExpanded((prev) => !prev)}
                         aria-expanded={synopsisExpanded}
-                        className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#0e5146] dark:text-[#edbd79] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded"
+                        className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#0e5146] dark:text-[#edbd79] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] rounded"
                       >
                         <span>{synopsisExpanded ? 'Mostrar menos' : 'Seguir leyendo'}</span>
                         <ChevronDown
@@ -1088,7 +1088,7 @@ function BookDetailContent() {
                   </div>
                 </section>
               ) : (
-                <p className="text-sm italic text-[#5d726c] dark:text-[#a6b7b1]">
+                <p className="text-sm italic text-[#5d726c] dark:text-[#a1a1aa]">
                   Este libro todavía no tiene sinopsis cargada.
                 </p>
               )}
@@ -1109,10 +1109,10 @@ function BookDetailContent() {
                 {/* Autor */}
                 {authorsText && (
                   <div className="min-w-0">
-                    <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                    <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f3f2ee]">
                       Autor
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1] break-words">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a1a1aa] break-words">
                       {authorsText}
                     </p>
                   </div>
@@ -1120,10 +1120,10 @@ function BookDetailContent() {
 
                 {/* Editorial */}
                 <div className="min-w-0">
-                  <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                  <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f3f2ee]">
                     Editorial
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1] break-words">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a1a1aa] break-words">
                     {book.editorial || 'Edición independiente'}
                   </p>
                 </div>
@@ -1131,10 +1131,10 @@ function BookDetailContent() {
                 {/* Publicación */}
                 {book.year && (
                   <div className="min-w-0">
-                    <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                    <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f3f2ee]">
                       Publicación
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1] tabular-nums">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#4a615b] dark:text-[#a1a1aa] tabular-nums">
                       {book.year}
                     </p>
                   </div>
@@ -1143,19 +1143,23 @@ function BookDetailContent() {
                 {/* Géneros */}
                 {genresList.length > 0 && (
                   <div className="min-w-0">
-                    <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                    <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f3f2ee]">
                       Géneros
                     </h3>
-                    <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1 text-sm text-[#4a615b] dark:text-[#a6b7b1]">
+                    <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1 dark:gap-1.5 text-sm text-[#4a615b] dark:text-[#a1a1aa]">
                       {genresList.map((genre, idx) => (
                         <span key={genre} className="inline-flex items-center">
                           <Link
                             to={`/catalog?genre=${encodeURIComponent(genre)}`}
-                            className="hover:text-[#0e5146] dark:hover:text-[#edbd79] hover:underline transition-colors duration-150"
+                            className="hover:text-[#0e5146] hover:underline dark:hover:no-underline dark:px-2.5 dark:py-0.5 dark:rounded-full dark:text-xs dark:font-medium dark:bg-[#0e5146] dark:text-[#f3f2ee] dark:hover:bg-[#146c5c] dark:hover:text-[#edbd79] dark:border dark:border-transparent transition-colors duration-150"
                           >
                             {genre}
                           </Link>
-                          {idx < genresList.length - 1 && <span aria-hidden="true">,</span>}
+                          {idx < genresList.length - 1 && (
+                            <span aria-hidden="true" className="dark:hidden">
+                              ,
+                            </span>
+                          )}
                         </span>
                       ))}
                     </div>
@@ -1167,10 +1171,10 @@ function BookDetailContent() {
               {bookProgress && (
                 <div className="pt-5 border-t border-[#18332f]/[0.07] dark:border-white/[0.08] space-y-2.5">
                   <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                    <h3 className="text-[14px] font-semibold text-[#18332f] dark:text-[#f3f2ee]">
                       Tu progreso
                     </h3>
-                    <span className="text-xs font-medium text-[#0e5146] dark:text-[#4fb39d] tabular-nums">
+                    <span className="text-xs font-medium text-[#0e5146] dark:text-[#edbd79] tabular-nums">
                       {bookProgress.percentage}%
                     </span>
                   </div>
@@ -1186,11 +1190,11 @@ function BookDetailContent() {
                       }}
                       transition={reduce ? motionTransition.instant : progressTransition}
                       style={{ borderRadius: '9999px' }}
-                      className="h-full w-full bg-[#0e5146] dark:bg-[#166e5e]"
+                      className="h-full w-full bg-[#0e5146] dark:bg-[#0e5146]"
                     />
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#5d726c] dark:text-[#a1a1aa] tabular-nums">
                     <span>
                       {bookProgress.pagesRead} de {bookProgress.totalPages} págs.
                     </span>
@@ -1206,11 +1210,11 @@ function BookDetailContent() {
 
               {/* Non-sticky Minimalist Lib IA Editorial Prompt */}
               <div className="pt-5 border-t border-[#18332f]/[0.07] dark:border-white/[0.08] space-y-2.5">
-                <div className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                <div className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#18332f] dark:text-[#f3f2ee]">
                   <AiSparkleIcon size={15} className="text-[#c9833b] dark:text-[#edbd79]" />
                   <span>Asistente Lib</span>
                 </div>
-                <p className="text-sm leading-relaxed text-[#4a615b] dark:text-[#a6b7b1]">
+                <p className="text-sm leading-relaxed text-[#4a615b] dark:text-[#a1a1aa]">
                   Consultá el tono, ritmo o lecturas similares a este título, siempre sin spoilers.
                 </p>
                 <div className="pt-1">
@@ -1220,7 +1224,7 @@ function BookDetailContent() {
                     whileTap={pressTap}
                     transition={pressTransition}
                     style={{ borderRadius: '9999px' }}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#0e5146] hover:bg-[#146c5c] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-xs sm:text-sm font-medium transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#0e5146] hover:bg-[#146c5c] dark:bg-[#0e5146] dark:hover:bg-[#146c5c] dark:border dark:border-transparent text-white dark:text-[#f3f2ee] text-xs sm:text-sm font-medium transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                   >
                     <AiSparkleIcon size={14} className="text-[#edbd79]" />
                     <span>Preguntar a Lib</span>
@@ -1258,11 +1262,11 @@ function BookDetailContent() {
                 <div className="flex items-baseline gap-2.5">
                   <h2
                     id="reviews-heading"
-                    className="font-hero-display text-2xl sm:text-[30px] font-medium text-[#18332f] dark:text-[#f0ede6] tracking-[-0.015em]"
+                    className="font-hero-display text-2xl sm:text-[30px] font-medium text-[#18332f] dark:text-[#f3f2ee] tracking-[-0.015em]"
                   >
                     Reseñas de lectores
                   </h2>
-                  <span className="text-sm font-medium text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+                  <span className="text-sm font-medium text-[#5d726c] dark:text-[#a1a1aa] tabular-nums">
                     ({comments.length})
                   </span>
                 </div>
@@ -1271,7 +1275,7 @@ function BookDetailContent() {
                   <button
                     type="button"
                     onClick={() => commentAreaRef.current?.focus()}
-                    className="text-xs sm:text-sm font-medium text-[#0e5146] dark:text-[#edbd79] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded"
+                    className="text-xs sm:text-sm font-medium text-[#0e5146] dark:text-[#edbd79] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] rounded"
                   >
                     Escribir reseña
                   </button>
@@ -1291,7 +1295,7 @@ function BookDetailContent() {
                   ) : (
                     <div
                       style={{ borderRadius: '9999px' }}
-                      className="w-9 h-9 mt-0.5 shrink-0 bg-[#18332f] dark:bg-[#166e5e] text-white text-xs font-semibold flex items-center justify-center"
+                      className="w-9 h-9 mt-0.5 shrink-0 bg-[#18332f] dark:bg-[#252529] text-white dark:text-[#edbd79] text-xs font-semibold flex items-center justify-center"
                     >
                       {user?.name?.charAt(0)?.toUpperCase() || 'L'}
                     </div>
@@ -1306,11 +1310,11 @@ function BookDetailContent() {
                       maxLength={500}
                       rows={2}
                       placeholder="Compartí tu opinión sobre este libro..."
-                      className="w-full bg-transparent text-sm sm:text-[15px] leading-relaxed text-[#18332f] dark:text-[#f0ede6] placeholder:text-[#5d726c]/75 dark:placeholder:text-[#a6b7b1]/60 border-0 border-b border-[#18332f]/[0.14] dark:border-white/[0.14] focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-0 focus:outline-none resize-none pb-2 transition-colors duration-150"
+                      className="w-full bg-transparent text-sm sm:text-[15px] leading-relaxed text-[#18332f] dark:text-[#f3f2ee] placeholder:text-[#5d726c]/75 dark:placeholder:text-[#71717a] border-0 border-b border-[#18332f]/[0.14] dark:border-[#2e2e34] focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:ring-0 focus:outline-none resize-none pb-2 transition-colors duration-150"
                     />
 
                     <div className="mt-2.5 flex items-center justify-between gap-3">
-                      <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+                      <span className="text-xs text-[#5d726c] dark:text-[#a1a1aa] tabular-nums">
                         {newComment.length} / 500
                       </span>
 
@@ -1320,7 +1324,7 @@ function BookDetailContent() {
                         whileTap={!newComment.trim() || submittingComment ? undefined : pressTap}
                         transition={pressTransition}
                         style={{ borderRadius: '9999px' }}
-                        className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-xs font-medium transition-colors duration-150 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                        className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] text-xs font-medium transition-colors duration-150 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                       >
                         <Send size={12} strokeWidth={1.9} absoluteStrokeWidth />
                         <span>{submittingComment ? 'Publicando...' : 'Publicar'}</span>
@@ -1332,7 +1336,7 @@ function BookDetailContent() {
 
               {/* Open Reviews List */}
               {comments.length === 0 ? (
-                <p className="text-sm italic text-[#5d726c] dark:text-[#a6b7b1] py-2">
+                <p className="text-sm italic text-[#5d726c] dark:text-[#a1a1aa] py-2">
                   {isAuthenticated
                     ? 'Todavía no hay reseñas. Sé el primero en contar qué te pareció.'
                     : 'Todavía no hay reseñas para este libro.'}
@@ -1361,7 +1365,7 @@ function BookDetailContent() {
                           <Link
                             to={`/user/${comment.user_id}`}
                             style={{ borderRadius: '9999px' }}
-                            className="w-10 h-10 mt-0.5 shrink-0 overflow-hidden bg-[#18332f] dark:bg-[#166e5e] text-white text-xs font-semibold flex items-center justify-center outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                            className="w-10 h-10 mt-0.5 shrink-0 overflow-hidden bg-[#18332f] dark:bg-[#252529] text-white dark:text-[#edbd79] text-xs font-semibold flex items-center justify-center outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                           >
                             {comment.profile_img ? (
                               <img
@@ -1379,16 +1383,16 @@ function BookDetailContent() {
                             <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                               <Link
                                 to={`/user/${comment.user_id}`}
-                                className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6] hover:text-[#0e5146] dark:hover:text-[#edbd79] transition-colors duration-150"
+                                className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee] hover:text-[#0e5146] dark:hover:text-[#edbd79] transition-colors duration-150"
                               >
                                 {comment.name}
                               </Link>
-                              <time className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+                              <time className="text-xs text-[#5d726c] dark:text-[#a1a1aa] tabular-nums">
                                 {formatShortDate(comment.create_at)}
                               </time>
                             </div>
 
-                            <p className="mt-1.5 text-[14.5px] sm:text-[15px] italic leading-[1.7] text-[#3e544e] dark:text-[#c2cfc9] break-words">
+                            <p className="mt-1.5 text-[14.5px] sm:text-[15px] italic leading-[1.7] text-[#3e544e] dark:text-[#d4d4d8] break-words">
                               {comment.content}
                             </p>
 
@@ -1401,10 +1405,10 @@ function BookDetailContent() {
                                 aria-label={isLiked ? 'Quitar me gusta' : 'Dar me gusta'}
                                 whileTap={pressTap}
                                 transition={pressTransition}
-                                className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded ${
+                                className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] rounded ${
                                   isLiked
                                     ? 'text-[#0e5146] dark:text-[#edbd79]'
-                                    : 'text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6]'
+                                    : 'text-[#5d726c] dark:text-[#a1a1aa] hover:text-[#18332f] dark:hover:text-[#f3f2ee]'
                                 }`}
                               >
                                 <span className="relative inline-flex items-center justify-center w-3.5 h-3.5">
@@ -1446,7 +1450,7 @@ function BookDetailContent() {
                                 type="button"
                                 onClick={() => handleToggleReplies(comment.id)}
                                 aria-expanded={repliesOpen}
-                                className="inline-flex items-center gap-1 text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded"
+                                className="inline-flex items-center gap-1 text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa] hover:text-[#18332f] dark:hover:text-[#f3f2ee] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] rounded"
                               >
                                 <MessageSquare size={13} strokeWidth={1.8} absoluteStrokeWidth />
                                 <span>{repliesOpen ? 'Ocultar' : 'Respuestas'}</span>
@@ -1474,7 +1478,7 @@ function BookDetailContent() {
                                       <button
                                         type="button"
                                         onClick={() => setConfirmDeleteId(null)}
-                                        className="text-xs text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6] cursor-pointer"
+                                        className="text-xs text-[#5d726c] dark:text-[#a1a1aa] hover:text-[#18332f] dark:hover:text-[#f3f2ee] cursor-pointer"
                                       >
                                         Cancelar
                                       </button>
@@ -1484,7 +1488,7 @@ function BookDetailContent() {
                                       type="button"
                                       onClick={() => setConfirmDeleteId(comment.id)}
                                       aria-label="Eliminar reseña"
-                                      className="p-1 rounded text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#ba1a1a] dark:hover:text-[#ff8a80] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ba1a1a]"
+                                      className="p-1 rounded text-[#5d726c] dark:text-[#a1a1aa] hover:text-[#ba1a1a] dark:hover:text-[#ff8a80] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ba1a1a]"
                                     >
                                       <Trash2 size={14} strokeWidth={1.75} absoluteStrokeWidth />
                                     </button>
@@ -1516,9 +1520,9 @@ function BookDetailContent() {
                                   transition={disclosureTransition}
                                   style={{ overflow: 'hidden' }}
                                 >
-                                  <div className="mt-4 pl-3 sm:pl-4 border-l border-[#18332f]/[0.12] dark:border-white/[0.12] space-y-3.5">
+                                  <div className="mt-4 pl-3 sm:pl-4 border-l border-[#18332f]/[0.12] dark:border-[#2e2e34] space-y-3.5">
                                     {loadingReplies[comment.id] ? (
-                                      <p className="text-xs text-[#5d726c] dark:text-[#a6b7b1]">
+                                      <p className="text-xs text-[#5d726c] dark:text-[#a1a1aa]">
                                         Cargando respuestas...
                                       </p>
                                     ) : replies.length > 0 ? (
@@ -1529,7 +1533,7 @@ function BookDetailContent() {
                                             <Link
                                               to={`/user/${reply.user_id}`}
                                               style={{ borderRadius: '9999px' }}
-                                              className="w-6 h-6 mt-0.5 shrink-0 overflow-hidden bg-[#f5f3ed] dark:bg-[#192824] text-[#18332f] dark:text-[#edbd79] text-[11px] font-semibold flex items-center justify-center outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+                                              className="w-6 h-6 mt-0.5 shrink-0 overflow-hidden bg-[#f5f3ed] dark:bg-[#252529] text-[#18332f] dark:text-[#edbd79] text-[11px] font-semibold flex items-center justify-center outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                                             >
                                               {reply.profile_img ? (
                                                 <img
@@ -1546,15 +1550,15 @@ function BookDetailContent() {
                                               <div className="flex flex-wrap items-baseline gap-2">
                                                 <Link
                                                   to={`/user/${reply.user_id}`}
-                                                  className="text-xs font-semibold text-[#18332f] dark:text-[#f0ede6] hover:text-[#0e5146] dark:hover:text-[#edbd79]"
+                                                  className="text-xs font-semibold text-[#18332f] dark:text-[#f3f2ee] hover:text-[#0e5146] dark:hover:text-[#edbd79]"
                                                 >
                                                   {reply.name}
                                                 </Link>
-                                                <time className="text-[11px] text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+                                                <time className="text-[11px] text-[#5d726c] dark:text-[#a1a1aa] tabular-nums">
                                                   {formatShortDate(reply.create_at)}
                                                 </time>
                                               </div>
-                                              <p className="mt-0.5 text-[13px] text-[#4a615b] dark:text-[#b7c5bf] leading-relaxed break-words">
+                                              <p className="mt-0.5 text-[13px] text-[#4a615b] dark:text-[#d4d4d8] leading-relaxed break-words">
                                                 {reply.content}
                                               </p>
                                               <button
@@ -1564,7 +1568,7 @@ function BookDetailContent() {
                                                 className={`mt-1 inline-flex items-center gap-1 text-[11px] font-medium transition-colors duration-150 cursor-pointer ${
                                                   replyLiked
                                                     ? 'text-[#0e5146] dark:text-[#edbd79]'
-                                                    : 'text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6]'
+                                                    : 'text-[#5d726c] dark:text-[#a1a1aa] hover:text-[#18332f] dark:hover:text-[#f3f2ee]'
                                                 }`}
                                               >
                                                 <Heart
@@ -1582,7 +1586,7 @@ function BookDetailContent() {
                                         )
                                       })
                                     ) : (
-                                      <p className="text-xs italic text-[#5d726c] dark:text-[#a6b7b1]">
+                                      <p className="text-xs italic text-[#5d726c] dark:text-[#a1a1aa]">
                                         Todavía no hay respuestas.
                                       </p>
                                     )}
@@ -1596,7 +1600,7 @@ function BookDetailContent() {
                                           size={13}
                                           strokeWidth={1.75}
                                           absoluteStrokeWidth
-                                          className="text-[#5d726c] dark:text-[#a6b7b1] shrink-0"
+                                          className="text-[#5d726c] dark:text-[#a1a1aa] shrink-0"
                                           aria-hidden="true"
                                         />
                                         <input
@@ -1610,7 +1614,7 @@ function BookDetailContent() {
                                             }))
                                           }
                                           placeholder={`Responder a ${comment.name}...`}
-                                          className="flex-1 min-w-0 py-1.5 bg-transparent border-0 border-b border-[#18332f]/[0.14] dark:border-white/[0.14] focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:outline-none text-xs text-[#18332f] dark:text-[#f0ede6] placeholder:text-[#5d726c]/70 dark:placeholder:text-[#a6b7b1]/60"
+                                          className="flex-1 min-w-0 py-1.5 bg-transparent border-0 border-b border-[#18332f]/[0.14] dark:border-[#2e2e34] focus:border-[#0e5146] dark:focus:border-[#edbd79] focus:outline-none text-xs text-[#18332f] dark:text-[#f3f2ee] placeholder:text-[#5d726c]/70 dark:placeholder:text-[#71717a]"
                                         />
                                         <Motion.button
                                           type="submit"
@@ -1697,7 +1701,7 @@ function BookDetailContent() {
               className={`px-4 py-2.5 text-xs sm:text-sm font-medium shadow-[0_14px_36px_-10px_rgba(12,20,18,0.35)] border ${
                 toast.tone === 'error'
                   ? 'bg-[#ba1a1a] text-white border-[#ba1a1a]'
-                  : 'bg-[#18332f] dark:bg-[#f0ede6] text-[#f8f7f2] dark:text-[#0c1412] border-white/10 dark:border-black/10'
+                  : 'bg-[#18332f] dark:bg-[#f3f2ee] text-[#f8f7f2] dark:text-[#121214] border-white/10 dark:border-black/10'
               }`}
             >
               {toast.message}
@@ -1768,12 +1772,12 @@ function StatusModal({ currentStatus, onClose, onSelect, onRemove }) {
           ...hidden,
           transition: dismissTransition,
         }}
-        className="w-full max-w-sm max-h-[85dvh] overflow-y-auto bg-white dark:bg-[#131f1c] border border-[#18332f]/[0.1] dark:border-white/[0.1] rounded-[20px] shadow-[0_24px_64px_-16px_rgba(12,20,18,0.38)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.8)] overscroll-contain"
+        className="w-full max-w-sm max-h-[85dvh] overflow-y-auto bg-white dark:bg-[#18181b] border border-[#18332f]/[0.1] dark:border-[#2e2e34] rounded-[20px] shadow-[0_24px_64px_-16px_rgba(12,20,18,0.38)] dark:shadow-[0_28px_72px_-16px_rgba(0,0,0,0.8)] overscroll-contain"
       >
-        <div className="px-5 py-4 border-b border-[#18332f]/[0.08] dark:border-white/[0.08] flex items-center justify-between gap-3">
+        <div className="px-5 py-4 border-b border-[#18332f]/[0.08] dark:border-[#2e2e34] flex items-center justify-between gap-3">
           <h3
             id="status-modal-title"
-            className="font-hero-display text-xl font-semibold text-[#18332f] dark:text-[#f0ede6]"
+            className="font-hero-display text-xl font-semibold text-[#18332f] dark:text-[#f3f2ee]"
           >
             Estado de lectura
           </h3>
@@ -1783,7 +1787,7 @@ function StatusModal({ currentStatus, onClose, onSelect, onRemove }) {
             type="button"
             onClick={onClose}
             aria-label="Cerrar selector de estado"
-            className="w-8 h-8 rounded-xl flex items-center justify-center text-[#5d726c] dark:text-[#a6b7b1] hover:bg-[#18332f]/[0.06] dark:hover:bg-white/[0.07] hover:text-[#18332f] dark:hover:text-[#f0ede6] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+            className="w-8 h-8 rounded-xl flex items-center justify-center text-[#5d726c] dark:text-[#a1a1aa] hover:bg-[#18332f]/[0.06] dark:hover:bg-[#252529] hover:text-[#18332f] dark:hover:text-[#f3f2ee] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
           >
             <X size={18} strokeWidth={1.85} absoluteStrokeWidth />
           </button>
@@ -1800,10 +1804,10 @@ function StatusModal({ currentStatus, onClose, onSelect, onRemove }) {
                 onClick={() => onSelect(option.id)}
                 whileTap={reduce ? undefined : { transform: `scale(${scale.choice})` }}
                 transition={pressTransition}
-                className={`w-full min-h-[48px] flex items-center gap-3.5 px-3 py-2.5 rounded-xl border text-left transition-[background-color,border-color] duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] ${
+                className={`w-full min-h-[48px] flex items-center gap-3.5 px-3 py-2.5 rounded-xl border text-left transition-[background-color,border-color] duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] ${
                   isSelected
-                    ? 'bg-[#f2f5f0] dark:bg-[#192824] border-[#0e5146]/30 dark:border-[#edbd79]/35'
-                    : 'border-transparent hover:bg-[#f8f7f2] dark:hover:bg-white/[0.04]'
+                    ? 'bg-[#f2f5f0] dark:bg-[#edbd79]/14 border-[#0e5146]/30 dark:border-[#edbd79]/35'
+                    : 'border-transparent hover:bg-[#f8f7f2] dark:hover:bg-[#252529]'
                 }`}
               >
                 <div
@@ -1812,7 +1816,7 @@ function StatusModal({ currentStatus, onClose, onSelect, onRemove }) {
                   <Icon size={17} strokeWidth={1.85} absoluteStrokeWidth />
                 </div>
 
-                <span className="flex-1 min-w-0 text-sm font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                <span className="flex-1 min-w-0 text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee]">
                   {option.label}
                 </span>
 

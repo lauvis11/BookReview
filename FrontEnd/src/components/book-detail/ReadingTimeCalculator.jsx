@@ -117,13 +117,13 @@ export default function ReadingTimeCalculator({ book }) {
           />
           <h2
             id="reading-calculator-heading"
-            className="text-lg sm:text-[19px] font-semibold text-[#18332f] dark:text-[#f0ede6]"
+            className="text-lg sm:text-[19px] font-semibold text-[#18332f] dark:text-[#f3f2ee]"
           >
             Calculadora de lectura
           </h2>
         </div>
 
-        <span className="text-xs text-[#5d726c] dark:text-[#a6b7b1] tabular-nums">
+        <span className="text-xs text-[#5d726c] dark:text-[#a1a1aa] tabular-nums">
           {targetPages} {targetPages === 1 ? 'página' : 'páginas'}
           {!hasExactPageCount ? ' (est.)' : ''}
         </span>
@@ -138,7 +138,7 @@ export default function ReadingTimeCalculator({ book }) {
             className={`cursor-pointer transition-colors duration-150 ${
               activeScope === 'remaining'
                 ? 'font-semibold text-[#0e5146] dark:text-[#edbd79] underline underline-offset-4'
-                : 'text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6]'
+                : 'text-[#5d726c] dark:text-[#a1a1aa] hover:text-[#18332f] dark:hover:text-[#f3f2ee]'
             }`}
           >
             Lo que te falta ({remainingPages} págs.)
@@ -149,7 +149,7 @@ export default function ReadingTimeCalculator({ book }) {
             className={`cursor-pointer transition-colors duration-150 ${
               activeScope === 'full'
                 ? 'font-semibold text-[#0e5146] dark:text-[#edbd79] underline underline-offset-4'
-                : 'text-[#5d726c] dark:text-[#a6b7b1] hover:text-[#18332f] dark:hover:text-[#f0ede6]'
+                : 'text-[#5d726c] dark:text-[#a1a1aa] hover:text-[#18332f] dark:hover:text-[#f3f2ee]'
             }`}
           >
             Libro completo ({totalPages} págs.)
@@ -177,30 +177,37 @@ export default function ReadingTimeCalculator({ book }) {
             }
             className="space-y-4"
           >
-            <p className="text-sm text-[#4a615b] dark:text-[#b7c5bf]">
+            <p className="text-sm text-[#4a615b] dark:text-[#d4d4d8]">
               ¿Cuántos minutos por día pensás leer este libro?
             </p>
 
             {/* Quick Presets */}
             <div className="flex flex-wrap items-center gap-2">
-              {QUICK_MINUTE_PRESETS.map((preset) => (
-                <Motion.button
-                  key={preset}
-                  type="button"
-                  onClick={() => commitMinutes(preset)}
-                  whileTap={pressTap}
-                  transition={pressSpring}
-                  style={{ borderRadius: '9999px' }}
-                  className="min-h-[38px] px-3.5 py-2 text-xs font-medium tabular-nums bg-[#f5f3ed] hover:bg-[#e9e4d9] dark:bg-[#192824] dark:hover:bg-[#223631] text-[#18332f] dark:text-[#f0ede6] transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
-                >
-                  {preset} min
-                </Motion.button>
-              ))}
+              {QUICK_MINUTE_PRESETS.map((preset) => {
+                const isSelected = Number(minutesInput) === preset
+                return (
+                  <Motion.button
+                    key={preset}
+                    type="button"
+                    onClick={() => commitMinutes(preset)}
+                    whileTap={pressTap}
+                    transition={pressSpring}
+                    style={{ borderRadius: '9999px' }}
+                    className={`min-h-[38px] px-3.5 py-2 text-xs font-medium tabular-nums bg-[#f5f3ed] hover:bg-[#e9e4d9] text-[#18332f] transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] ${
+                      isSelected
+                        ? 'dark:bg-[#edbd79]/14 dark:hover:bg-[#edbd79]/22 dark:text-[#edbd79] dark:ring-1 dark:ring-inset dark:ring-[#edbd79]/35'
+                        : 'dark:bg-[#252529] dark:hover:bg-[#2c2c32] dark:text-[#f3f2ee]'
+                    }`}
+                  >
+                    {preset} min
+                  </Motion.button>
+                )
+              })}
             </div>
 
             {/* Custom Minutes Input (no hover background/spinner effects) + Highlighted "min / día" */}
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <div className="inline-flex items-baseline gap-2 border-b border-[#18332f]/[0.22] dark:border-white/[0.2] focus-within:border-[#0e5146] dark:focus-within:border-[#edbd79] pb-1 transition-colors duration-150">
+              <div className="inline-flex items-baseline gap-2 border-b border-[#18332f]/[0.22] dark:border-[#2e2e34] focus-within:border-[#0e5146] dark:focus-within:border-[#edbd79] pb-1 transition-colors duration-150">
                 <input
                   id="reading-daily-minutes"
                   type="number"
@@ -211,11 +218,11 @@ export default function ReadingTimeCalculator({ book }) {
                   onChange={(e) => setMinutesInput(e.target.value)}
                   aria-label="Minutos de lectura por día"
                   style={{ backgroundColor: 'transparent' }}
-                  className="w-16 text-lg font-semibold text-[#18332f] dark:text-[#f0ede6] tabular-nums focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  className="w-16 text-lg font-semibold text-[#18332f] dark:text-[#f3f2ee] tabular-nums focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
                 <label
                   htmlFor="reading-daily-minutes"
-                  className="text-sm font-semibold text-[#18332f] dark:text-[#f0ede6] select-none"
+                  className="text-sm font-semibold text-[#18332f] dark:text-[#f3f2ee] select-none"
                 >
                   min / día
                 </label>
@@ -227,7 +234,7 @@ export default function ReadingTimeCalculator({ book }) {
                 whileTap={!isDraftValid ? undefined : pressTap}
                 transition={pressSpring}
                 style={{ borderRadius: '9999px' }}
-                className="min-h-[40px] px-5 py-2 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#166e5e] dark:hover:bg-[#1b8270] text-white text-xs sm:text-sm font-medium transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146]"
+                className="min-h-[40px] px-5 py-2 bg-[#18332f] hover:bg-[#0e5146] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] text-xs sm:text-sm font-medium transition-colors duration-150 [-webkit-tap-highlight-color:transparent] cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
               >
                 Calcular duración
               </Motion.button>
@@ -253,24 +260,24 @@ export default function ReadingTimeCalculator({ book }) {
             {/* Primary Estimated Duration Readout (crisp readable sans-serif, no total reading time) */}
             <div className="flex flex-wrap items-baseline gap-x-10 gap-y-3">
               <div>
-                <span className="block text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+                <span className="block text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
                   Duración estimada
                 </span>
                 <div className="mt-1.5 flex items-baseline gap-2 tabular-nums">
-                  <span className="font-hero-sans text-4xl sm:text-[42px] font-bold tracking-tight leading-none text-[#18332f] dark:text-[#f0ede6]">
+                  <span className="font-hero-sans text-4xl sm:text-[42px] font-bold tracking-tight leading-none text-[#18332f] dark:text-[#f3f2ee]">
                     {daysNeeded}
                   </span>
-                  <span className="font-hero-sans text-lg font-semibold text-[#4a615b] dark:text-[#a6b7b1]">
+                  <span className="font-hero-sans text-lg font-semibold text-[#4a615b] dark:text-[#a1a1aa]">
                     {daysNeeded === 1 ? 'día' : 'días'}
                   </span>
                 </div>
               </div>
 
               <div>
-                <span className="block text-xs font-medium text-[#5d726c] dark:text-[#a6b7b1]">
+                <span className="block text-xs font-medium text-[#5d726c] dark:text-[#a1a1aa]">
                   Avance diario
                 </span>
-                <span className="mt-1.5 block font-hero-sans text-xl font-semibold text-[#18332f] dark:text-[#f0ede6] tabular-nums">
+                <span className="mt-1.5 block font-hero-sans text-xl font-semibold text-[#18332f] dark:text-[#f3f2ee] tabular-nums">
                   ~{pagesPerDay} {pagesPerDay === 1 ? 'pág.' : 'págs.'}
                 </span>
               </div>
@@ -278,7 +285,7 @@ export default function ReadingTimeCalculator({ book }) {
 
             {/* Larger Finish Date Paragraph + Change Minutes Action */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <p className="inline-flex items-start gap-2.5 text-[15px] sm:text-base leading-relaxed text-[#3e544e] dark:text-[#c7d3ce]">
+              <p className="inline-flex items-start gap-2.5 text-[15px] sm:text-base leading-relaxed text-[#3e544e] dark:text-[#d4d4d8]">
                 <Calendar
                   size={16}
                   strokeWidth={1.85}
@@ -288,11 +295,11 @@ export default function ReadingTimeCalculator({ book }) {
                 />
                 <span>
                   Leyendo{' '}
-                  <strong className="font-semibold text-[#18332f] dark:text-[#f0ede6] tabular-nums">
+                  <strong className="font-semibold text-[#18332f] dark:text-[#f3f2ee] tabular-nums">
                     {submittedMinutes} min/día
                   </strong>
                   , aproximadamente lo terminarías un{' '}
-                  <strong className="font-semibold text-[#18332f] dark:text-[#f0ede6]">
+                  <strong className="font-semibold text-[#18332f] dark:text-[#edbd79]">
                     {formattedFinishDate}
                   </strong>
                   .
@@ -304,7 +311,7 @@ export default function ReadingTimeCalculator({ book }) {
                 onClick={handleReset}
                 whileTap={pressTap}
                 transition={pressSpring}
-                className="inline-flex items-center gap-1.5 py-1.5 text-xs font-semibold text-[#0e5146] dark:text-[#edbd79] hover:underline [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] rounded"
+                className="inline-flex items-center gap-1.5 py-1.5 text-xs font-semibold text-[#0e5146] dark:text-[#edbd79] hover:underline [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] rounded"
               >
                 <RotateCcw size={13} strokeWidth={1.9} absoluteStrokeWidth />
                 <span>Cambiar minutos</span>

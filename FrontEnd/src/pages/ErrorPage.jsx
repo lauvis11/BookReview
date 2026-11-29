@@ -14,7 +14,7 @@ export default function ErrorPage({ resetErrorBoundary } = {}) {
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#f8f7f2] dark:bg-[#0c1412] text-[#18332f] dark:text-[#f0ede6] font-hero-sans px-6 py-8 sm:px-10 sm:py-10 selection:bg-[#0e5146]/15 dark:selection:bg-[#edbd79]/20">
+    <div className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#f8f7f2] dark:bg-[#121214] text-[#18332f] dark:text-[#f3f2ee] font-hero-sans px-6 py-8 sm:px-10 sm:py-10 selection:bg-[#0e5146]/15 dark:selection:bg-[#edbd79]/20">
       {/* Calidez editorial sutil en la parte superior */}
       <div
         aria-hidden="true"
@@ -68,11 +68,11 @@ export default function ErrorPage({ resetErrorBoundary } = {}) {
               distance: 12,
             })}
           >
-            <h1 className="font-hero-display text-[2.625rem] sm:text-[3.375rem] font-medium leading-[1.06] tracking-[-0.02em] text-[#18332f] dark:text-[#f0ede6]">
+            <h1 className="font-hero-display text-[2.625rem] sm:text-[3.375rem] font-medium leading-[1.06] tracking-[-0.02em] text-[#18332f] dark:text-[#f3f2ee]">
               Error Inesperado
             </h1>
 
-            <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.65] text-[#4a615b] dark:text-[#a6b7b1] max-w-[40ch] mx-auto">
+            <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.65] text-[#4a615b] dark:text-[#a1a1aa] max-w-[40ch] mx-auto">
               Ocurrió un inconveniente al cargar esta pantalla. Podés volver a
               intentarlo en unos segundos o regresar al inicio para seguir
               explorando.
@@ -92,7 +92,7 @@ export default function ErrorPage({ resetErrorBoundary } = {}) {
               type="button"
               onClick={handleRetry}
               style={{ borderRadius: '9999px' }}
-              className="w-full sm:w-auto min-w-[162px] inline-flex items-center justify-center gap-2 px-6 py-3 text-[14px] font-medium bg-[#0e5146] hover:bg-[#0b4239] dark:bg-[#166e5e] dark:hover:bg-[#1a7f6d] text-white shadow-[0_1px_2px_rgba(14,81,70,0.18),0_6px_16px_-6px_rgba(14,81,70,0.3)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.35),0_8px_20px_-8px_rgba(0,0,0,0.5)] transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer"
+              className="w-full sm:w-auto min-w-[162px] inline-flex items-center justify-center gap-2 px-6 py-3 text-[14px] font-medium bg-[#0e5146] hover:bg-[#0b4239] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] shadow-[0_1px_2px_rgba(14,81,70,0.18),0_6px_16px_-6px_rgba(14,81,70,0.3)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.35),0_8px_20px_-8px_rgba(0,0,0,0.5)] transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer"
             >
               <RotateCw
                 className="w-4 h-4 shrink-0"
@@ -106,10 +106,10 @@ export default function ErrorPage({ resetErrorBoundary } = {}) {
             <a
               href="/"
               style={{ borderRadius: '9999px' }}
-              className="w-full sm:w-auto min-w-[162px] inline-flex items-center justify-center gap-2 px-6 py-3 text-[14px] font-medium text-[#18332f] dark:text-[#f0ede6] bg-[#ffffff]/80 hover:bg-[#ffffff] dark:bg-[#131f1c] dark:hover:bg-[#192824] border border-[#18332f]/[0.12] hover:border-[#18332f]/[0.22] dark:border-white/[0.08] dark:hover:border-white/[0.16] transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] [-webkit-tap-highlight-color:transparent]"
+              className="w-full sm:w-auto min-w-[162px] inline-flex items-center justify-center gap-2 px-6 py-3 text-[14px] font-medium text-[#18332f] dark:text-[#f3f2ee] bg-[#ffffff]/80 hover:bg-[#ffffff] dark:bg-[#18181b] dark:hover:bg-[#252529] border border-[#18332f]/[0.12] hover:border-[#18332f]/[0.22] dark:border-[#2e2e34] dark:hover:border-[#edbd79]/40 transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] [-webkit-tap-highlight-color:transparent]"
             >
               <Home
-                className="w-4 h-4 shrink-0 text-[#4a615b] dark:text-[#a6b7b1]"
+                className="w-4 h-4 shrink-0 text-[#4a615b] dark:text-[#a1a1aa]"
                 strokeWidth={1.75}
                 absoluteStrokeWidth
                 aria-hidden="true"

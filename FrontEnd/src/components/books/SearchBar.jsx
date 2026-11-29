@@ -104,8 +104,8 @@ export default function SearchBar({ onSearch, initialQuery = '', initialFilter =
               style={{ borderRadius: '9999px' }}
               className={`px-4 py-2 font-hero-sans text-xs font-semibold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] cursor-pointer [-webkit-tap-highlight-color:transparent] ${
                 isActive
-                  ? 'bg-primary text-white shadow-[0_4px_12px_-2px_rgba(14,81,70,0.28)] dark:shadow-[0_4px_14px_-2px_rgba(0,0,0,0.45)]'
-                  : 'bg-[#eae6da]/75 dark:bg-surface-container-low text-on-surface-variant hover:bg-[#eae6da] dark:hover:bg-surface-container hover:text-primary dark:hover:text-[#e8e3d6]'
+                  ? 'bg-primary text-white dark:text-[#161618] shadow-[0_4px_12px_-2px_rgba(14,81,70,0.28)] dark:shadow-[0_4px_14px_-2px_rgba(0,0,0,0.45)]'
+                  : 'bg-[#eae6da]/75 dark:bg-[#1e1e22] text-on-surface-variant dark:text-[#a1a1aa] hover:bg-[#eae6da] dark:hover:bg-[#252529] hover:text-primary dark:hover:text-[#f3f2ee]'
               }`}
             >
               {f.label}
@@ -117,7 +117,7 @@ export default function SearchBar({ onSearch, initialQuery = '', initialFilter =
       {/* Buscador limpio coherente con el Hero */}
       <div className="flex items-center gap-2.5 w-full lg:max-w-[460px]">
         <form onSubmit={handleSubmit} className="relative flex-1" ref={dropdownRef}>
-          <div className="flex items-center rounded-xl bg-white dark:bg-surface-container-low border border-outline-variant/80 dark:border-outline-variant px-3.5 h-11 shadow-[0_6px_20px_-6px_rgba(14,81,70,0.08)] dark:shadow-[0_8px_22px_-6px_rgba(0,0,0,0.45)] transition-[border-color,box-shadow] duration-200 focus-within:border-primary/45 dark:focus-within:border-secondary/60 focus-within:shadow-[0_10px_26px_-6px_rgba(14,81,70,0.14)] dark:focus-within:shadow-[0_10px_28px_-6px_rgba(0,0,0,0.58)]">
+          <div className="flex items-center rounded-xl bg-white dark:bg-[#18181b] border border-outline-variant/80 dark:border-[#2e2e34] px-3.5 h-11 shadow-[0_6px_20px_-6px_rgba(14,81,70,0.08)] dark:shadow-[0_8px_22px_-6px_rgba(0,0,0,0.45)] transition-[border-color,box-shadow] duration-200 focus-within:border-primary/45 dark:focus-within:border-[#edbd79]/70 focus-within:shadow-[0_10px_26px_-6px_rgba(14,81,70,0.14)] dark:focus-within:shadow-[0_10px_28px_-6px_rgba(0,0,0,0.58)]">
             <Search
               size={16}
               strokeWidth={1.9}
@@ -126,7 +126,7 @@ export default function SearchBar({ onSearch, initialQuery = '', initialFilter =
               className="text-outline shrink-0"
             />
             <input
-              className="min-w-0 flex-1 bg-transparent hover:bg-transparent! px-2.5 font-hero-sans text-sm text-primary dark:text-on-surface outline-none! focus:outline-none! focus-visible:outline-none! focus:translate-y-0! placeholder:text-outline"
+              className="min-w-0 flex-1 bg-transparent hover:bg-transparent! px-2.5 font-hero-sans text-sm text-primary dark:text-[#f3f2ee] outline-none! focus:outline-none! focus-visible:outline-none! focus:translate-y-0! placeholder:text-outline dark:placeholder:text-[#71717a]"
               placeholder={`Buscar por ${activeFilterLabel}...`}
               type="text"
               value={query}
@@ -147,7 +147,7 @@ export default function SearchBar({ onSearch, initialQuery = '', initialFilter =
                 type="button"
                 onClick={handleClear}
                 aria-label="Limpiar búsqueda"
-                className="p-1 text-outline hover:text-primary dark:hover:text-[#e8e3d6] transition-colors cursor-pointer"
+                className="p-1 text-outline hover:text-primary dark:hover:text-[#f3f2ee] transition-colors cursor-pointer"
               >
                 <X size={15} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
               </button>
@@ -156,16 +156,16 @@ export default function SearchBar({ onSearch, initialQuery = '', initialFilter =
 
           {/* Autocomplete Dropdown */}
           {showDropdown && results.length > 0 && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-surface-container-low rounded-2xl shadow-[0_18px_40px_rgba(24,51,47,0.16)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.68)] border border-outline-variant/50 dark:border-outline-variant overflow-hidden z-50 animate-[dropdownIn_180ms_var(--ease-out-strong)_both]">
-              <ul className="divide-y divide-surface-container-low dark:divide-outline-variant/60 max-h-80 overflow-y-auto overscroll-contain">
+            <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#18181b] rounded-2xl shadow-[0_18px_40px_rgba(24,51,47,0.16)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.68)] border border-outline-variant/50 dark:border-[#2e2e34] overflow-hidden z-50 animate-[dropdownIn_180ms_var(--ease-out-strong)_both]">
+              <ul className="divide-y divide-surface-container-low dark:divide-[#2e2e34]/70 max-h-80 overflow-y-auto overscroll-contain">
                 {results.map((book) => (
                   <li key={book.id}>
                     <button
                       type="button"
                       onClick={() => handleResultClick(book.id)}
-                      className="w-full px-4 py-3 hover:bg-surface-container-low dark:hover:bg-surface-container cursor-pointer transition-colors flex items-center gap-3.5 text-left"
+                      className="w-full px-4 py-3 hover:bg-surface-container-low dark:hover:bg-[#252529] cursor-pointer transition-colors flex items-center gap-3.5 text-left"
                     >
-                      <div className="w-9 h-12 bg-[#eae6da] dark:bg-surface-container rounded-[4px] overflow-hidden shrink-0">
+                      <div className="w-9 h-12 bg-[#eae6da] dark:bg-[#252529] rounded-[4px] overflow-hidden shrink-0">
                         {book.img ? (
                           <img src={book.img} alt={book.title} className="w-full h-full object-cover" />
                         ) : (
@@ -173,10 +173,10 @@ export default function SearchBar({ onSearch, initialQuery = '', initialFilter =
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="font-hero-sans font-semibold text-primary dark:text-[#e8e3d6] truncate text-sm">
+                        <p className="font-hero-sans font-semibold text-primary dark:text-[#f3f2ee] truncate text-sm">
                           {book.title}
                         </p>
-                        <p className="font-hero-sans text-xs text-on-surface-variant truncate">
+                        <p className="font-hero-sans text-xs text-on-surface-variant dark:text-[#a1a1aa] truncate">
                           {Array.isArray(book.author) ? book.author.join(', ') : book.author}
                         </p>
                       </div>
@@ -191,7 +191,7 @@ export default function SearchBar({ onSearch, initialQuery = '', initialFilter =
         <button
           type="button"
           onClick={handleClear}
-          className="h-11 px-4 rounded-xl border border-outline-variant/80 dark:border-outline-variant bg-white dark:bg-surface-container-low hover:border-primary/40 dark:hover:border-secondary/50 hover:bg-surface-container-low/60 dark:hover:bg-surface-container text-on-surface-variant hover:text-primary dark:hover:text-[#e8e3d6] font-hero-sans text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+          className="h-11 px-4 rounded-xl border border-outline-variant/80 dark:border-[#2e2e34] bg-white dark:bg-[#18181b] hover:border-primary/40 dark:hover:border-[#edbd79]/50 hover:bg-surface-container-low/60 dark:hover:bg-[#252529] text-on-surface-variant dark:text-[#a1a1aa] hover:text-primary dark:hover:text-[#f3f2ee] font-hero-sans text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
         >
           Limpiar
         </button>
