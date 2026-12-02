@@ -1,25 +1,34 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
+import { AnimatePresence } from 'motion/react'
 import {
   ArrowRight,
   BarChart3,
   BookOpen,
   Bookmark,
   CheckCircle2,
-  Flame,
   Heart,
+  LayoutDashboard,
   Plus,
+  X,
 } from 'lucide-react'
 import { getFavorites } from '../api/favorites'
 import { getByStatus } from '../api/status'
-import BookGrid from '../components/books/BookGrid'
+import LibraryGenreShelves from '../components/library/LibraryGenreShelves'
+import LogPagesModal from '../components/library/LogPagesModal'
 import MonthlyStatsSection from '../components/library/MonthlyStatsSection'
+import ReadingBooksGrid from '../components/library/ReadingBooksGrid'
 import ReadingProgressSection from '../components/library/ReadingProgressSection'
 import { useAuth } from '../context/AuthContext'
 import { useSEO } from '../hooks/useSEO'
-import { syncReadingTracker, useReadingTracker } from '../utils/readingTrackerStore'
+import {
+  resolveBookId,
+  syncReadingTracker,
+  useReadingTracker,
+} from '../utils/readingTrackerStore'
 
 const VALID_SECTIONS = new Set([
+  'dashboard',
   'progress',
   'stats',
   'reading',
@@ -29,7 +38,7 @@ const VALID_SECTIONS = new Set([
 ])
 
 const TRACKING_NAV_ITEMS = [
-  { key: 'progress', label: 'Progreso', icon: Flame },
+  { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { key: 'stats', label: 'Estadísticas', icon: BarChart3 },
 ]
 
@@ -43,9 +52,9 @@ const COLLECTION_NAV_ITEMS = [
 const COLLECTION_META = {
   reading: {
     title: 'Leyendo actualmente',
-    subtitle: 'Los títulos en tu mesa de lectura. Sumá páginas cada día para sostener tu racha.',
+    subtitle: 'Los títulos en tu mesa de lectura. Elegí uno para actualizar en qué página estás.',
     emptyTitle: 'Todavía no estás leyendo ningún libro',
-    emptySubtitle: 'Explorá el catálogo y marcá un libro como "Leyendo" o registrá tus primeras páginas.',
+    emptySubtitle: 'Explorá el catálogo y marcá un libro como "Leyendo" para registrar tus páginas.',
   },
   want_to_read: {
     title: 'Por leer',
@@ -76,7 +85,8 @@ export default function Library() {
   const [searchParams, setSearchParams] = useSearchParams()
 
   const sectionParam = searchParams.get('section') || searchParams.get('tab')
-  const activeSection = VALID_SECTIONS.has(sectionParam) ? sectionParam : 'progress'
+  const normalizedSection = sectionParam === 'progress' ? 'dashboard' : sectionParam
+  const activeSection = VALID_SECTIONS.has(normalizedSection) ? normalizedSection : 'dashboard'
 
   const [readingBooks, setReadingBooks] = useState([])
   const [wantToReadBooks, setWantToReadBooks] = useState([])
@@ -85,10 +95,13 @@ export default function Library() {
   const [loading, setLoading] = useState(true)
   const [failedAvatarSrc, setFailedAvatarSrc] = useState(null)
 
-  const [isLogModalOpen, setIsLogModalOpen] = useState(false)
-  const [logModalBookId, setLogModalBookId] = useState('')
+  const [logModalBook, setLogModalBook] = useState(null)
+  const [selectingBookForLog, setSelectingBookForLog] = useState(false)
+  const [readingSearch, setReadingSearch] = useState('')
+  const [flameIgniteKey, setFlameIgniteKey] = useState(1)
+  const [logFeedback, setLogFeedback] = useState(null)
 
-  const { streakStats } = useReadingTracker(user?.id)
+  const { trackerState, streakStats } = useReadingTracker(user?.id)
 
   useSEO({
     title: 'Mi Biblioteca',
@@ -154,26 +167,61 @@ export default function Library() {
   const handleSelectSection = useCallback(
     (sectionKey) => {
       if (!VALID_SECTIONS.has(sectionKey)) return
-      setSearchParams(sectionKey === 'progress' ? {} : { section: sectionKey }, { replace: true })
+      setSelectingBookForLog(false)
+      setSearchParams(sectionKey === 'dashboard' ? {} : { section: sectionKey }, { replace: true })
     },
     [setSearchParams]
   )
 
-  const handleOpenLogModal = useCallback(
-    (bookId = '') => {
-      if (activeSection !== 'progress') {
-        setSearchParams({}, { replace: true })
-      }
-      setLogModalBookId(bookId ? String(bookId) : '')
-      setIsLogModalOpen(true)
-    },
-    [activeSection, setSearchParams]
-  )
+  // Botón genérico "Registrar páginas": redirige a "Leyendo" y pide elegir el libro
+  const handleRequestPickBook = useCallback(() => {
+    setSelectingBookForLog(true)
+    if (activeSection !== 'reading') {
+      setSearchParams({ section: 'reading' }, { replace: true })
+    }
+  }, [activeSection, setSearchParams])
+
+  // Botón directo de un libro específico: abre el modal directamente para ese libro
+  const handleSelectBookForLog = useCallback((book) => {
+    if (!book) return
+    setSelectingBookForLog(false)
+    setLogModalBook(book)
+  }, [])
 
   const handleCloseLogModal = useCallback(() => {
-    setIsLogModalOpen(false)
-    setLogModalBookId('')
+    setLogModalBook(null)
   }, [])
+
+  const readingIds = useMemo(
+    () => new Set(readingBooks.map(resolveBookId).filter(Boolean)),
+    [readingBooks]
+  )
+  const completedIds = useMemo(
+    () => new Set(completedBooks.map(resolveBookId).filter(Boolean)),
+    [completedBooks]
+  )
+
+  const handleLogSuccess = useCallback(
+    async (result, book, shouldSyncCollections) => {
+      const wasActiveBefore = streakStats.isActiveToday
+      setLogModalBook(null)
+      setSelectingBookForLog(false)
+      if (shouldSyncCollections) {
+        await refreshCollections()
+      }
+      if (!wasActiveBefore && result.pagesDelta > 0) {
+        setFlameIgniteKey((k) => k + 1)
+      }
+      setLogFeedback({
+        id: Date.now(),
+        type: result.justCompleted ? 'completed' : 'success',
+        message: result.justCompleted
+          ? `¡Libro completado al 100%! "${book.title}" pasó a Completados (+${result.pagesDelta} págs.).`
+          : `+${result.pagesDelta} ${result.pagesDelta === 1 ? 'página registrada' : 'páginas registradas'} en "${book.title}".`,
+      })
+    },
+    [refreshCollections, streakStats.isActiveToday]
+  )
 
   const collectionCounts = useMemo(
     () => ({
@@ -184,6 +232,24 @@ export default function Library() {
     }),
     [readingBooks.length, wantToReadBooks.length, completedBooks.length, favoriteBooks.length]
   )
+
+  const filteredReadingBooks = useMemo(() => {
+    const normalizedQuery = readingSearch
+      .trim()
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+
+    if (!normalizedQuery) return readingBooks
+
+    return readingBooks.filter((book) => {
+      const normalizedTitle = String(book?.title || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+      return normalizedTitle.includes(normalizedQuery)
+    })
+  }, [readingBooks, readingSearch])
 
   const activeCollection = useMemo(() => {
     const booksByKey = {
@@ -209,7 +275,7 @@ export default function Library() {
   return (
     <main className="min-h-screen w-full max-w-[1380px] mx-auto pt-24 md:pt-28 pb-16 md:pb-24 px-4 sm:px-6 lg:px-10">
       <div className="grid grid-cols-1 lg:grid-cols-[268px_minmax(0,1fr)] gap-6 lg:gap-9 items-start">
-        {/* Panel lateral estilo Apple Books / macOS Settings */}
+        {/* Panel lateral flotante estilo Apple Books / macOS Settings */}
         <aside
           aria-label="Panel de gestión de biblioteca"
           className="lg:sticky lg:top-28 bg-white dark:bg-[#18181b] border border-black/[0.07] dark:border-white/[0.08] rounded-[22px] p-4 shadow-[0_1px_2px_rgba(16,42,36,0.04),0_8px_24px_-8px_rgba(16,42,36,0.07)] dark:shadow-none"
@@ -242,52 +308,11 @@ export default function Library() {
             </div>
           </div>
 
-          {/* Estado compacto de racha diaria */}
-          <div className="mt-4 rounded-[14px] bg-[#f6f4ee] dark:bg-[#1e1e22] border border-black/[0.05] dark:border-white/[0.06] px-3.5 py-2.5 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <Flame
-                size={15}
-                strokeWidth={2}
-                absoluteStrokeWidth
-                className={
-                  streakStats.isActiveToday
-                    ? 'text-[#c9833b] dark:text-[#edbd79] shrink-0'
-                    : 'text-[#738781] dark:text-[#71717a] shrink-0'
-                }
-                aria-hidden="true"
-              />
-              <span className="font-hero-sans text-[13px] font-semibold text-[#152e29] dark:text-[#f3f2ee] tabular-nums truncate">
-                {streakStats.currentStreak}{' '}
-                {streakStats.currentStreak === 1 ? 'día de racha' : 'días de racha'}
-              </span>
-            </div>
-
-            <span
-              style={{ borderRadius: '9999px' }}
-              className={`inline-flex items-center gap-1.5 px-2 py-0.5 font-hero-sans text-[11px] font-medium shrink-0 ${
-                streakStats.isActiveToday
-                  ? 'bg-[#0e5146]/10 text-[#0e5146] dark:bg-[#0e5146] dark:text-[#f3f2ee] dark:border-transparent'
-                  : 'bg-[#c9833b]/12 text-[#8d571b] dark:bg-white/[0.07] dark:text-[#a1a1aa]'
-              }`}
-            >
-              <span
-                style={{ borderRadius: '9999px' }}
-                className={`size-1.5 shrink-0 ${
-                  streakStats.isActiveToday
-                    ? 'bg-[#0e5146] dark:bg-[#edbd79]'
-                    : 'bg-[#c9833b] dark:bg-[#71717a]'
-                }`}
-                aria-hidden="true"
-              />
-              {streakStats.isActiveToday ? 'Hoy' : 'Pendiente'}
-            </span>
-          </div>
-
-          {/* Acción primaria de la biblioteca */}
+          {/* Acción primaria genérica: lleva a "Leyendo" para elegir el libro */}
           <button
             type="button"
-            onClick={() => handleOpenLogModal()}
-            className="mt-3 w-full h-10 ps-3.5 pe-4 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-hero-sans text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
+            onClick={handleRequestPickBook}
+            className="mt-4 w-full h-10 ps-3.5 pe-4 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-hero-sans text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
           >
             <Plus size={15} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
             <span>Registrar páginas</span>
@@ -312,7 +337,7 @@ export default function Library() {
                       type="button"
                       onClick={() => handleSelectSection(item.key)}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`w-full flex items-center justify-between gap-2 px-2.5 h-9 rounded-[10px] font-hero-sans text-[13.5px] text-left transition-[background-color,color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] ${
+                      className={`w-full flex items-center justify-between gap-2 px-2.5 h-9 rounded-[10px] font-hero-sans text-[13.5px] text-left transition-[background-color,color,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] ${
                         isActive
                           ? 'bg-[#0e5146]/[0.09] text-[#0e5146] dark:bg-[#edbd79]/[0.14] dark:text-[#f3f2ee] font-semibold'
                           : 'text-[#485f59] hover:text-[#152e29] hover:bg-black/[0.035] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee] dark:hover:bg-white/[0.05] font-medium'
@@ -354,7 +379,7 @@ export default function Library() {
                       type="button"
                       onClick={() => handleSelectSection(item.key)}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`w-full flex items-center justify-between gap-2 px-2.5 h-9 rounded-[10px] font-hero-sans text-[13.5px] text-left transition-[background-color,color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] ${
+                      className={`w-full flex items-center justify-between gap-2 px-2.5 h-9 rounded-[10px] font-hero-sans text-[13.5px] text-left transition-[background-color,color,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] ${
                         isActive
                           ? 'bg-[#0e5146]/[0.09] text-[#0e5146] dark:bg-[#edbd79]/[0.14] dark:text-[#f3f2ee] font-semibold'
                           : 'text-[#485f59] hover:text-[#152e29] hover:bg-black/[0.035] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee] dark:hover:bg-white/[0.05] font-medium'
@@ -394,18 +419,16 @@ export default function Library() {
 
         {/* Panel principal */}
         <section className="min-w-0">
-          {activeSection === 'progress' && (
+          {activeSection === 'dashboard' && (
             <ReadingProgressSection
               userId={user?.id}
               readingBooks={readingBooks}
-              wantToReadBooks={wantToReadBooks}
               completedBooks={completedBooks}
-              favoriteBooks={favoriteBooks}
-              isLogModalOpen={isLogModalOpen}
-              initialBookId={logModalBookId}
-              onOpenLogModal={handleOpenLogModal}
-              onCloseLogModal={handleCloseLogModal}
-              onStatusSynced={refreshCollections}
+              flameIgniteKey={flameIgniteKey}
+              feedback={logFeedback}
+              onDismissFeedback={() => setLogFeedback(null)}
+              onRequestPickBook={handleRequestPickBook}
+              onSelectBookForLog={handleSelectBookForLog}
             />
           )}
 
@@ -423,8 +446,8 @@ export default function Library() {
 
                 <button
                   type="button"
-                  onClick={() => handleOpenLogModal()}
-                  className="h-10 ps-3.5 pe-4 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-hero-sans text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer shrink-0 self-start sm:self-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
+                  onClick={handleRequestPickBook}
+                  className="h-10 ps-3.5 pe-4 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-hero-sans text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer shrink-0 self-start sm:self-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                 >
                   <Plus size={15} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
                   <span>Registrar páginas</span>
@@ -435,7 +458,7 @@ export default function Library() {
                 userId={user?.id}
                 completedBooks={completedBooks}
                 readingBooks={readingBooks}
-                onRequestLogPages={() => handleOpenLogModal()}
+                onRequestLogPages={handleRequestPickBook}
               />
             </div>
           )}
@@ -465,11 +488,11 @@ export default function Library() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                  {activeSection === 'reading' && (
+                  {activeSection === 'reading' && readingBooks.length > 0 && !selectingBookForLog && (
                     <button
                       type="button"
-                      onClick={() => handleOpenLogModal()}
-                      className="h-10 ps-3.5 pe-4 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-hero-sans text-[13px] font-semibold inline-flex items-center gap-2 transition-[background-color,transform] duration-150 ease-out motion-safe:enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
+                      onClick={() => setSelectingBookForLog(true)}
+                      className="h-10 ps-3.5 pe-4 rounded-[12px] bg-[#0e5146] hover:bg-[#166e5e] dark:bg-[#edbd79] dark:hover:bg-[#f3cc90] text-white dark:text-[#161618] font-hero-sans text-[13px] font-semibold inline-flex items-center gap-2 transition-[background-color,transform] duration-150 ease-out enabled:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                     >
                       <Plus size={15} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
                       <span>Registrar páginas</span>
@@ -478,7 +501,7 @@ export default function Library() {
 
                   <Link
                     to="/catalog"
-                    className="group h-10 ps-4 pe-3.5 rounded-[12px] bg-white hover:bg-[#f4f2eb] dark:bg-[#18181b] dark:hover:bg-[#252529] border border-black/[0.08] dark:border-white/[0.1] text-[#152e29] dark:text-[#f3f2ee] font-hero-sans text-[13px] font-semibold inline-flex items-center gap-1.5 transition-[background-color,transform] duration-150 ease-out motion-safe:active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
+                    className="group h-10 ps-4 pe-3.5 rounded-[12px] bg-white hover:bg-[#f4f2eb] dark:bg-[#18181b] dark:hover:bg-[#252529] border border-black/[0.08] dark:border-white/[0.1] text-[#152e29] dark:text-[#f3f2ee] font-hero-sans text-[13px] font-semibold inline-flex items-center gap-1.5 transition-[background-color,transform] duration-150 ease-out active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79]"
                   >
                     <span>Explorar catálogo</span>
                     <ArrowRight
@@ -492,16 +515,73 @@ export default function Library() {
                 </div>
               </header>
 
-              <BookGrid
-                books={activeCollection.books}
-                loading={loading}
-                emptyTitle={activeCollection.emptyTitle}
-                emptySubtitle={activeCollection.emptySubtitle}
-              />
+              {/* Aviso de selección de libro cuando se llegó desde un botón genérico "Registrar páginas" */}
+              {activeSection === 'reading' && selectingBookForLog && (
+                <div
+                  role="status"
+                  className="rounded-[14px] px-4 py-3 bg-[#f4f2eb] dark:bg-[#1e1e22] border border-[#0e5146]/20 dark:border-[#edbd79]/35 flex items-center justify-between gap-3"
+                >
+                  <p className="font-hero-sans text-[13.5px] font-medium text-[#152e29] dark:text-[#f3f2ee]">
+                    {readingBooks.length > 0
+                      ? 'Seleccioná un libro de tu lista para registrar en qué página estás.'
+                      : 'Todavía no tenés libros en "Leyendo". Agregá uno desde el catálogo para registrar páginas.'}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSelectingBookForLog(false)}
+                    aria-label="Cancelar selección"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] font-hero-sans text-[12px] font-semibold text-[#5c726c] hover:text-[#152e29] hover:bg-black/[0.05] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee] dark:hover:bg-white/[0.06] transition-colors cursor-pointer shrink-0"
+                  >
+                    <X size={13} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
+                    <span>Cancelar</span>
+                  </button>
+                </div>
+              )}
+
+              {/* "Leyendo": tarjetas estilo BookFusion (3 por fila) con progreso circular y buscador por título */}
+              {activeSection === 'reading' ? (
+                <ReadingBooksGrid
+                  books={filteredReadingBooks}
+                  totalCount={readingBooks.length}
+                  loading={loading}
+                  trackerState={trackerState}
+                  searchQuery={readingSearch}
+                  onSearchChange={setReadingSearch}
+                  selectingBookForLog={selectingBookForLog}
+                  onSelectBookForLog={handleSelectBookForLog}
+                  emptyTitle={activeCollection.emptyTitle}
+                  emptySubtitle={activeCollection.emptySubtitle}
+                />
+              ) : (
+                /* "Por leer", "Completados" y "Favoritos": menús desplegables por género con slide y Ver todos */
+                <LibraryGenreShelves
+                  key={activeSection}
+                  books={activeCollection.books}
+                  loading={loading}
+                  emptyTitle={activeCollection.emptyTitle}
+                  emptySubtitle={activeCollection.emptySubtitle}
+                />
+              )}
             </div>
           )}
         </section>
       </div>
+
+      {/* Modal minimalista de página actual (sin selector de libro ni tiempo dedicado) */}
+      <AnimatePresence>
+        {logModalBook && (
+          <LogPagesModal
+            key={resolveBookId(logModalBook) || 'book-log'}
+            userId={user?.id}
+            trackerState={trackerState}
+            book={logModalBook}
+            readingIds={readingIds}
+            completedIds={completedIds}
+            onClose={handleCloseLogModal}
+            onSuccess={handleLogSuccess}
+          />
+        )}
+      </AnimatePresence>
     </main>
   )
 }
