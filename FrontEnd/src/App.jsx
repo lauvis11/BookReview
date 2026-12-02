@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { Suspense, lazy } from 'react'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { AIChatProvider, useAIChatContext } from './context/AIChatContext'
@@ -52,10 +52,12 @@ function ProtectedRoute({ children, requireAdmin = false }) {
 
 function PublicLayout() {
   const { isSideOpen } = useAIChatContext()
+  const location = useLocation()
+  const hideChatWidget = location.pathname.startsWith('/library')
 
   return (
     <div className="relative min-h-screen w-full">
-      <div className={`ai-split-shell min-h-screen flex flex-col ${isSideOpen ? 'is-side-open' : ''}`}>
+      <div className={`ai-split-shell min-h-screen flex flex-col ${!hideChatWidget && isSideOpen ? 'is-side-open' : ''}`}>
         <Navbar />
         <main className="flex-1 min-w-0">
           <Routes>
@@ -76,7 +78,7 @@ function PublicLayout() {
         </main>
         <Footer />
       </div>
-      <ChatWidget />
+      {!hideChatWidget && <ChatWidget />}
     </div>
   )
 }

@@ -5,6 +5,8 @@ import { useState, useRef, useEffect } from 'react'
 import { Moon, Sun, Menu, X, Home, BookOpen, Bookmark, Users, User, LayoutDashboard } from 'lucide-react'
 import { getProfile } from '../../api/profile'
 import BrandLogo from '../ui/BrandLogo'
+import StreakFlameIcon from '../ui/StreakFlameIcon'
+import { syncReadingTracker, useReadingTracker } from '../../utils/readingTrackerStore'
 
 export default function Navbar() {
   const { user, isAuthenticated, logout, updateUser } = useAuth()
@@ -15,6 +17,14 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const menuRef = useRef(null)
+  const { streakStats } = useReadingTracker(isAuthenticated ? user?.id : null)
+
+  // Sync reading streak once per authenticated session
+  useEffect(() => {
+    if (isAuthenticated && user?.id) {
+      syncReadingTracker(user.id)
+    }
+  }, [isAuthenticated, user?.id])
 
   // Track scroll for subtle navbar elevation
   useEffect(() => {
@@ -128,8 +138,32 @@ export default function Navbar() {
               </NavItem>
             </div>
 
-            {/* Right Section: Theme Toggle + Avatar Bubble / Login Button */}
+            {/* Right Section: Streak Indicator (Auth) + Theme Toggle + Avatar Bubble / Login Button */}
             <div className="flex items-center justify-end gap-1.5 sm:gap-3 md:gap-4 shrink-0">
+              {/* Indicador de racha diaria para usuarios registrados (sin fondo y no clickeable) */}
+              {isAuthenticated && (
+                <div
+                  title={
+                    streakStats.isActiveToday
+                      ? `Racha activa: ${streakStats.currentStreak} ${streakStats.currentStreak === 1 ? 'día' : 'días'}`
+                      : `Racha actual: ${streakStats.currentStreak} ${streakStats.currentStreak === 1 ? 'día' : 'días'}`
+                  }
+                  aria-label={`Racha de lectura: ${streakStats.currentStreak} ${streakStats.currentStreak === 1 ? 'día' : 'días'}`}
+                  className="inline-flex items-center gap-1.5 px-1 select-none"
+                >
+                  <StreakFlameIcon isActive={streakStats.isActiveToday} size={22} />
+                  <span
+                    className={`font-hero-sans text-[14px] font-bold tabular-nums leading-none ${
+                      streakStats.isActiveToday
+                        ? 'text-[#ea580c] dark:text-[#fb923c]'
+                        : 'text-[#647a74] dark:text-[#a1a1aa]'
+                    }`}
+                  >
+                    {streakStats.currentStreak}
+                  </span>
+                </div>
+              )}
+
               {/* Theme Mode Toggle */}
               <button
                 type="button"
