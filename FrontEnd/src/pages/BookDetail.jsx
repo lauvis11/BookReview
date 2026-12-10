@@ -48,6 +48,7 @@ import {
   useMountReveal,
 } from '../utils/revealMotion'
 import { useAuth } from '../context/AuthContext'
+import { useAIChatContext } from '../context/AIChatContext'
 import { useSEO } from '../hooks/useSEO'
 import {
   computeBookProgressFromState,
@@ -124,6 +125,7 @@ export default function BookDetail() {
 function BookDetailContent() {
   const { id } = useParams()
   const { user, isAuthenticated } = useAuth()
+  const { isSideOpen } = useAIChatContext()
   const { trackerState } = useReadingTracker(user?.id)
   const reduce = useShouldReduceMotion()
   const canHover = useCanHover()
@@ -644,7 +646,11 @@ function BookDetailContent() {
 
   return (
     <main className="min-h-screen bg-[#f3efe7] dark:bg-[#121214] text-[#18332f] dark:text-[#f3f2ee] font-hero-sans pt-20 sm:pt-24 md:pt-28 pb-16 sm:pb-20 md:pb-28">
-      <div className="max-w-[1080px] mx-auto px-0 sm:px-5 md:px-6 lg:px-8">
+      <div
+        className={`max-w-[1080px] mx-auto px-0 sm:px-5 md:px-6 ${
+          isSideOpen ? 'lg:px-6 xl:px-8' : 'lg:px-8'
+        }`}
+      >
         {/* Subtle Back Link */}
         <nav
           aria-label="Navegación de retorno"
@@ -669,7 +675,11 @@ function BookDetailContent() {
         {/* Single CSS Grid locks the top of the Title to the exact top edge of the Book Cover regardless of title line count */}
         <section
           aria-labelledby="book-title-heading"
-          className="relative grid grid-cols-1 md:grid-cols-[2rem_220px_minmax(0,1fr)_2rem] lg:grid-cols-[3.5rem_320px_minmax(0,1fr)_3.5rem] xl:grid-cols-[3.5rem_355px_minmax(0,1fr)_3.5rem] items-start"
+          className={`relative grid grid-cols-1 items-start ${
+            isSideOpen
+              ? 'md:grid-cols-[2rem_220px_minmax(0,1fr)_2rem] lg:grid-cols-[1.5rem_215px_minmax(0,1fr)_1.5rem] xl:grid-cols-[2.5rem_260px_minmax(0,1fr)_2.5rem]'
+              : 'md:grid-cols-[2rem_220px_minmax(0,1fr)_2rem] lg:grid-cols-[3.5rem_320px_minmax(0,1fr)_3.5rem] xl:grid-cols-[3.5rem_355px_minmax(0,1fr)_3.5rem]'
+          }`}
         >
           {/* Full-width white sheet backdrop for Row 2 on md+ (automatically begins right below Title+Author) */}
           <div
@@ -687,7 +697,9 @@ function BookDetailContent() {
                 scaleFrom: 0.985,
                 ease: REVEAL_EASE_EXPO,
               })}
-              className="w-[178px] sm:w-[208px] md:w-[210px] lg:w-[255px] xl:w-[265px]"
+              className={`w-[178px] sm:w-[208px] md:w-[210px] ${
+                isSideOpen ? 'lg:w-[210px] xl:w-[250px]' : 'lg:w-[255px] xl:w-[265px]'
+              }`}
             >
               <div className="relative aspect-[2/3] w-full rounded-[3px] overflow-hidden bg-[#e7e2d7] dark:bg-[#1e1e22] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10 shadow-[-12px_20px_36px_-10px_rgba(24,51,47,0.32),0_8px_18px_-6px_rgba(24,51,47,0.16)] md:shadow-[-16px_26px_44px_-12px_rgba(24,51,47,0.34),0_10px_22px_-8px_rgba(24,51,47,0.18)] dark:shadow-[-18px_28px_52px_-12px_rgba(0,0,0,0.8)]">
                 {book.img ? (
@@ -727,7 +739,9 @@ function BookDetailContent() {
               distance: 12,
               ease: REVEAL_EASE_OUT,
             })}
-            className="md:col-start-3 md:row-start-1 z-10 self-start px-5 sm:px-8 md:px-0 md:pl-10 lg:pl-16 xl:pl-20 pb-6 sm:pb-7 md:pb-8 md:min-h-[140px] lg:min-h-[150px] min-w-0 text-center md:text-left"
+            className={`md:col-start-3 md:row-start-1 z-10 self-start px-5 sm:px-8 md:px-0 pb-6 sm:pb-7 md:pb-8 md:min-h-[140px] lg:min-h-[150px] min-w-0 text-center md:text-left ${
+              isSideOpen ? 'md:pl-8 lg:pl-8 xl:pl-10' : 'md:pl-10 lg:pl-16 xl:pl-20'
+            }`}
           >
             <div className="space-y-2 sm:space-y-2.5 max-w-[520px] mx-auto md:mx-0">
               <h1
@@ -746,7 +760,11 @@ function BookDetailContent() {
           </div>
 
           {/* Row 2 Right: Actions + Hairline + Valoración & Páginas + Tu calificación */}
-          <div className="md:col-start-3 md:row-start-2 z-10 bg-white dark:bg-[#18181b] md:bg-transparent md:dark:bg-transparent rounded-t-[24px] md:rounded-none px-5 sm:px-8 md:px-0 md:pl-10 lg:pl-16 xl:pl-20 pt-7 md:pt-8 pb-2 space-y-6 min-w-0">
+          <div
+            className={`md:col-start-3 md:row-start-2 z-10 bg-white dark:bg-[#18181b] md:bg-transparent md:dark:bg-transparent rounded-t-[24px] md:rounded-none px-5 sm:px-8 md:px-0 pt-7 md:pt-8 pb-2 space-y-6 min-w-0 ${
+              isSideOpen ? 'md:pl-8 lg:pl-8 xl:pl-10' : 'md:pl-10 lg:pl-16 xl:pl-20'
+            }`}
+          >
             <div
               style={getRevealStyle(heroRevealed, {
                 delay: 155,
@@ -755,9 +773,9 @@ function BookDetailContent() {
                 ease: REVEAL_EASE_OUT,
               })}
             >
-              {/* Action Row — always single line with sleek mobile sizing & breathing room */}
+              {/* Action Row — wraps circular actions cleanly below when space is constrained (e.g. side chat open) */}
               {isAuthenticated ? (
-                <div className="flex flex-nowrap items-center justify-between sm:justify-start gap-3 sm:gap-3.5">
+                <div className="flex flex-wrap items-center justify-between sm:justify-start gap-3 sm:gap-3.5">
                   {/* Primary Status Pill */}
                   <Motion.button
                     ref={statusTriggerRef}
@@ -898,7 +916,7 @@ function BookDetailContent() {
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-nowrap items-center justify-between sm:justify-start gap-3 sm:gap-3.5">
+                <div className="flex flex-wrap items-center justify-between sm:justify-start gap-3 sm:gap-3.5">
                   <Link
                     to="/auth"
                     style={{ borderRadius: '9999px' }}
