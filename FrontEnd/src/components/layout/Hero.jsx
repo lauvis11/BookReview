@@ -1,12 +1,10 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAuth } from '../../context/AuthContext'
 import { useAIChatContext } from '../../context/AIChatContext'
 import { getBooks } from '../../api/books'
 import HeroBookShowcase from './HeroBookShowcase'
 
 export default function Hero() {
-  const { user, isAuthenticated } = useAuth()
   const { isSideOpen } = useAIChatContext()
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
@@ -103,52 +101,32 @@ export default function Hero() {
           }`}
         >
           <div>
-            {isAuthenticated && user?.name ? (
-              <h1
-                className={`font-hero-display max-w-170 mx-auto text-[34px] min-[400px]:text-4xl sm:text-5xl font-semibold leading-[1.04] tracking-[-0.02em] text-primary dark:text-[#f3f2ee] ${
-                  isSideOpen ? '' : 'lg:mx-0 lg:text-[50px] xl:text-[58px] lg:-mt-2'
-                }`}
-              >
-                <span className="hero-slide-track">
-                  <span className="hero-from-left whitespace-nowrap" style={{ animationDelay: '40ms' }}>
-                    ¡Hola, {user.name}!
-                  </span>
+            <h1
+              className={`font-hero-display font-semibold text-primary dark:text-[#f3f2ee] leading-[1.02] tracking-[-0.02em] ${
+                isSideOpen ? '' : 'lg:-mt-2'
+              }`}
+            >
+              <span className="hero-slide-track">
+                <span
+                  className={`hero-from-left text-[40px] min-[400px]:text-[44px] sm:text-[56px] whitespace-nowrap ${
+                    isSideOpen ? '' : 'lg:text-[54px] xl:text-[66px]'
+                  }`}
+                  style={{ animationDelay: '40ms' }}
+                >
+                  Encuentra tu
                 </span>
-                <span className="hero-slide-track">
-                  <span className="hero-from-left" style={{ animationDelay: '150ms' }}>
-                    ¿Qué vamos a{' '}
-                    <span className="italic font-medium text-secondary-dark whitespace-nowrap">descubrir hoy?</span>
-                  </span>
+              </span>
+              <span className="hero-slide-track">
+                <span
+                  className={`hero-from-left italic font-medium text-[40px] min-[400px]:text-[44px] sm:text-[56px] text-secondary-dark whitespace-nowrap ${
+                    isSideOpen ? '' : 'lg:text-[54px] xl:text-[66px]'
+                  }`}
+                  style={{ animationDelay: '150ms' }}
+                >
+                  próxima lectura
                 </span>
-              </h1>
-            ) : (
-              <h1
-                className={`font-hero-display font-semibold text-primary dark:text-[#f3f2ee] leading-[1.02] tracking-[-0.02em] ${
-                  isSideOpen ? '' : 'lg:-mt-2'
-                }`}
-              >
-                <span className="hero-slide-track">
-                  <span
-                    className={`hero-from-left text-[40px] min-[400px]:text-[44px] sm:text-[56px] whitespace-nowrap ${
-                      isSideOpen ? '' : 'lg:text-[54px] xl:text-[66px]'
-                    }`}
-                    style={{ animationDelay: '40ms' }}
-                  >
-                    Encuentra tu
-                  </span>
-                </span>
-                <span className="hero-slide-track">
-                  <span
-                    className={`hero-from-left italic font-medium text-[40px] min-[400px]:text-[44px] sm:text-[56px] text-secondary-dark whitespace-nowrap ${
-                      isSideOpen ? '' : 'lg:text-[54px] xl:text-[66px]'
-                    }`}
-                    style={{ animationDelay: '150ms' }}
-                  >
-                    próxima lectura
-                  </span>
-                </span>
-              </h1>
-            )}
+              </span>
+            </h1>
 
             <div className={`hero-slide-track mt-5 max-w-[440px] mx-auto ${isSideOpen ? '' : 'lg:mx-0'}`}>
               <p
