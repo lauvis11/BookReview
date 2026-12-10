@@ -207,12 +207,12 @@ export default function Auth() {
       <div
         inert={!isActive ? '' : undefined}
         aria-hidden={!isActive}
-        className={`relative flex w-full h-full flex-col justify-between bg-surface-container-lowest p-6 sm:p-8 lg:px-11 lg:py-10 ${
+        className={`relative flex w-full md:h-full flex-col justify-between bg-surface-container-lowest p-6 sm:p-8 lg:px-11 lg:py-10 ${
           isLoginMode ? 'auth-page-right-curve' : 'auth-page-left-curve'
         } ${isActive ? 'pointer-events-auto' : 'pointer-events-none select-none'}`}
       >
         {/* Cabecera editorial con logo centrado */}
-        <div className="w-full max-w-[340px] mx-auto text-center">
+        <div className="w-full md:max-w-[340px] mx-auto text-center">
           <Link
             to="/"
             tabIndex={isActive ? 0 : -1}
@@ -222,17 +222,12 @@ export default function Auth() {
           </Link>
 
           <h1 className="mt-4 font-headline text-2xl sm:text-[26px] font-bold tracking-tight text-on-surface leading-snug">
-            {isLoginMode ? 'Bienvenido de nuevo' : 'Creá tu cuenta de lector'}
+            {isLoginMode ? 'Iniciar sesión' : 'Crear cuenta'}
           </h1>
-          <p className="mt-1 font-body text-sm text-on-surface-variant leading-relaxed">
-            {isLoginMode
-              ? 'Ingresá tus datos para continuar con tu biblioteca y tus reseñas.'
-              : 'Guardá tus lecturas favoritas, compartí opiniones y pedile recomendaciones a Lib.'}
-          </p>
         </div>
 
         {/* Cuerpo del formulario */}
-        <div className="w-full max-w-[340px] mx-auto mt-3 mb-4">
+        <div className="w-full md:max-w-[340px] mx-auto mt-6 mb-5 md:mb-4">
           {isActive && error && (
             <div
               role="alert"
@@ -424,14 +419,14 @@ export default function Auth() {
 
             {/* Recuperación de contraseña en línea que redirige a /recuperar-contraseña */}
             {isLoginMode && (
-              <div className="pt-1 flex items-center justify-center gap-1.5">
-                <span className="font-body text-xs text-on-surface-variant">
+              <div className="pt-1 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-center">
+                <span className="font-body text-xs text-on-surface-variant whitespace-nowrap">
                   ¿Olvidaste tu contraseña?
                 </span>
                 <Link
                   to="/recuperar-contraseña"
                   tabIndex={isActive ? 0 : -1}
-                  className="font-body text-xs font-semibold text-primary dark:text-[#edbd79] hover:text-[#166e5e] dark:hover:text-[#f3cc90] underline underline-offset-4 decoration-primary/70 dark:decoration-[#edbd79]/60 hover:decoration-[#166e5e] dark:hover:decoration-[#f3cc90] transition-[color,text-decoration-color,transform] duration-150 ease-out active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-xs"
+                  className="font-body text-xs font-semibold whitespace-nowrap text-primary dark:text-[#edbd79] hover:text-[#166e5e] dark:hover:text-[#f3cc90] underline underline-offset-4 decoration-primary/70 dark:decoration-[#edbd79]/60 hover:decoration-[#166e5e] dark:hover:decoration-[#f3cc90] transition-[color,text-decoration-color,transform] duration-150 ease-out active:scale-[0.96] [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-xs"
                 >
                   Recuperar contraseña
                 </Link>
@@ -441,7 +436,7 @@ export default function Auth() {
         </div>
 
         {/* Pie del formulario: cambio de página */}
-        <div className="w-full max-w-[340px] mx-auto pt-4 border-t border-surface-container-high flex flex-col gap-2.5">
+        <div className="w-full md:max-w-[340px] mx-auto pt-4 border-t border-surface-container-high flex flex-col gap-2.5">
           <p className="text-center font-body text-xs text-on-surface-variant">
             {isLoginMode ? '¿Todavía no tenés cuenta?' : '¿Ya tenés una cuenta?'}
           </p>
@@ -460,7 +455,7 @@ export default function Auth() {
   }
 
   return (
-    <main className="relative min-h-screen flex flex-col items-center justify-center py-6 sm:py-10 px-4 md:px-6 overflow-x-hidden bg-surface">
+    <main className="relative min-h-screen flex flex-col items-center justify-center py-8 px-4 md:px-6 overflow-x-hidden bg-surface">
       {/* Atmósfera editorial sutil de fondo */}
       <div
         aria-hidden="true"
@@ -468,7 +463,7 @@ export default function Auth() {
       />
 
       {/* Barra superior minimalista sin bordes ni fondo para acceder sin cuenta */}
-      <div className="relative z-10 w-full max-w-4xl mb-3 flex items-center justify-between">
+      <div className="relative z-10 w-full max-w-[440px] md:max-w-4xl mb-3 flex items-center justify-between">
         <Link
           to="/"
           className="group inline-flex items-center gap-1 py-1 font-body text-sm font-medium text-primary dark:text-[#edbd79] hover:text-outline dark:hover:text-[#f3cc90] transition-[color,transform] duration-150 ease-out active:scale-[0.96] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-xs"
@@ -484,33 +479,33 @@ export default function Auth() {
         </Link>
       </div>
 
-      {/* Cubierta exterior de tapa dura (Concentric radius: outer 22px = inner 11px + 10px p-2.5 + 1px border) */}
-      <div className="relative z-10 w-full max-w-4xl rounded-[22px] bg-[#0b3b33] dark:bg-[#0c0c0e] p-2 sm:p-2.5 shadow-[0_32px_70px_-15px_rgba(7,35,30,0.42)] dark:shadow-[0_36px_80px_-15px_rgba(0,0,0,0.75)] border border-secondary/25 dark:border-secondary/35">
-        {/* Cinta marcapáginas dorada en el lomo superior */}
+      {/* Móvil (< md): Tarjeta flotante minimalista estilo Recuperar contraseña | Escritorio (md+): Libro abierto 3D */}
+      <div className="relative z-10 w-full max-w-[440px] md:max-w-4xl rounded-[16px] md:rounded-[22px] bg-surface-container-lowest md:bg-[#0b3b33] md:dark:bg-[#0c0c0e] p-0 md:p-2.5 shadow-[0_16px_40px_-8px_rgba(14,81,70,0.1),0_4px_16px_-2px_rgba(0,0,0,0.04)] dark:shadow-[0_22px_54px_-10px_rgba(0,0,0,0.68)] md:shadow-[0_32px_70px_-15px_rgba(7,35,30,0.42)] md:dark:shadow-[0_36px_80px_-15px_rgba(0,0,0,0.75)] border border-primary/25 dark:border-outline-variant md:border-secondary/25 md:dark:border-secondary/35">
+        {/* Cinta marcapáginas dorada en el lomo superior (solo libro en desktop) */}
         <div
           aria-hidden="true"
           className="hidden md:block absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-7 bg-secondary rounded-t-xs shadow-sm z-40 [clip-path:polygon(0_0,100%_0,100%_100%,50%_78%,0_100%)]"
         />
 
-        {/* Pliego interior de páginas abiertas (rounded-[11px]) */}
-        <div className="auth-book-spread relative w-full min-h-[580px] grid grid-cols-1 md:grid-cols-2 bg-surface-container-lowest rounded-[11px]">
-          {/* Página izquierda estática (Formulario de Registro en Desktop / Hoja con giro suave en Móvil) */}
+        {/* Contenedor interior: tarjeta simple en móvil / pliego de 2 páginas en desktop */}
+        <div className="auth-book-spread relative w-full md:min-h-[540px] grid grid-cols-1 md:grid-cols-2 bg-transparent md:bg-surface-container-lowest rounded-[16px] md:rounded-[11px] overflow-hidden md:overflow-visible">
+          {/* Página izquierda / Modo Registro */}
           <div
-            className={`col-start-1 row-start-1 md:col-start-1 md:row-start-1 w-full h-full rounded-[11px] md:rounded-none md:rounded-l-[11px] overflow-hidden border-l-[3px] border-[#e6dfd3] dark:border-outline-variant transition-[transform,opacity] duration-450 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+            className={`md:col-start-1 md:row-start-1 w-full md:h-full rounded-[16px] md:rounded-none md:rounded-l-[11px] overflow-hidden md:border-l-[3px] md:border-[#e6dfd3] md:dark:border-outline-variant ${
               !isLogin
-                ? 'opacity-100 translate-x-0 z-10'
-                : 'opacity-0 -translate-x-4 pointer-events-none md:opacity-100 md:translate-x-0 md:pointer-events-auto z-0'
+                ? 'block animate-ui-step-panel md:animate-none md:opacity-100 md:z-10'
+                : 'hidden md:block md:opacity-100 md:pointer-events-auto md:z-0'
             }`}
           >
             {renderFormSide(false)}
           </div>
 
-          {/* Página derecha estática (Formulario de Login en Desktop / Hoja con giro suave en Móvil) */}
+          {/* Página derecha / Modo Iniciar sesión */}
           <div
-            className={`col-start-1 row-start-1 md:col-start-2 md:row-start-1 w-full h-full rounded-[11px] md:rounded-none md:rounded-r-[11px] overflow-hidden border-r-[3px] border-[#e6dfd3] dark:border-outline-variant transition-[transform,opacity] duration-450 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+            className={`md:col-start-2 md:row-start-1 w-full md:h-full rounded-[16px] md:rounded-none md:rounded-r-[11px] overflow-hidden md:border-r-[3px] md:border-[#e6dfd3] md:dark:border-outline-variant ${
               isLogin
-                ? 'opacity-100 translate-x-0 z-10'
-                : 'opacity-0 translate-x-4 pointer-events-none md:opacity-100 md:translate-x-0 md:pointer-events-auto z-0'
+                ? 'block animate-ui-step-panel md:animate-none md:opacity-100 md:z-10'
+                : 'hidden md:block md:opacity-100 md:pointer-events-auto md:z-0'
             }`}
           >
             {renderFormSide(true)}

@@ -531,24 +531,26 @@ h1, h2, h3, .font-serif { font-family: 'Noto Serif', serif; }
 /* ==========================================================================
    Auth Book 3D Flexible Page Turn (Seamless 16-segment continuous curve)
    ========================================================================== */
-.auth-book-spread {
-  box-shadow:
-    -3px 2px 0 #ebe5d8,
-    3px 2px 0 #ebe5d8,
-    -6px 5px 0 #ded6c6,
-    6px 5px 0 #ded6c6,
-    0 8px 0 #d1c7b5,
-    0 24px 48px rgba(7, 35, 30, 0.32);
-}
+@media (min-width: 768px) {
+  .auth-book-spread {
+    box-shadow:
+      -3px 2px 0 #ebe5d8,
+      3px 2px 0 #ebe5d8,
+      -6px 5px 0 #ded6c6,
+      6px 5px 0 #ded6c6,
+      0 8px 0 #d1c7b5,
+      0 24px 48px rgba(7, 35, 30, 0.32);
+  }
 
-.dark .auth-book-spread {
-  box-shadow:
-    -3px 2px 0 #26262b,
-    3px 2px 0 #26262b,
-    -6px 5px 0 #1c1c20,
-    6px 5px 0 #1c1c20,
-    0 8px 0 #131316,
-    0 28px 56px rgba(0, 0, 0, 0.72);
+  .dark .auth-book-spread {
+    box-shadow:
+      -3px 2px 0 #26262b,
+      3px 2px 0 #26262b,
+      -6px 5px 0 #1c1c20,
+      6px 5px 0 #1c1c20,
+      0 8px 0 #131316,
+      0 28px 56px rgba(0, 0, 0, 0.72);
+  }
 }
 
 /* Dedicated 3D perspective stage above the static form pages (z-30) */
@@ -655,27 +657,29 @@ h1, h2, h3, .font-serif { font-family: 'Noto Serif', serif; }
   );
 }
 
-/* Paper page inner curvature shadow toward center spine */
-.auth-page-left-curve {
-  background: linear-gradient(
-    90deg,
-    rgba(237, 189, 121, 0.04) 0%,
-    transparent 12%,
-    transparent 86%,
-    rgba(14, 81, 70, 0.07) 96%,
-    rgba(7, 35, 30, 0.14) 100%
-  );
-}
+/* Paper page inner curvature shadow toward center spine (desktop book spread only) */
+@media (min-width: 768px) {
+  .auth-page-left-curve {
+    background: linear-gradient(
+      90deg,
+      rgba(237, 189, 121, 0.04) 0%,
+      transparent 12%,
+      transparent 86%,
+      rgba(14, 81, 70, 0.07) 96%,
+      rgba(7, 35, 30, 0.14) 100%
+    );
+  }
 
-.auth-page-right-curve {
-  background: linear-gradient(
-    270deg,
-    rgba(237, 189, 121, 0.04) 0%,
-    transparent 12%,
-    transparent 86%,
-    rgba(14, 81, 70, 0.07) 96%,
-    rgba(7, 35, 30, 0.14) 100%
-  );
+  .auth-page-right-curve {
+    background: linear-gradient(
+      270deg,
+      rgba(237, 189, 121, 0.04) 0%,
+      transparent 12%,
+      transparent 86%,
+      rgba(14, 81, 70, 0.07) 96%,
+      rgba(7, 35, 30, 0.14) 100%
+    );
+  }
 }
 
 /* ==========================================================================
