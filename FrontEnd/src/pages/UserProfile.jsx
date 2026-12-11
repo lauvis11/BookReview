@@ -682,18 +682,17 @@ export default function UserProfile() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActivePanel(panel.id)}
-                  className={`relative h-12 sm:h-[52px] px-4 inline-flex items-center justify-center font-hero-sans text-[13.5px] sm:text-[14px] whitespace-nowrap transition-[background-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] ${
+                  className={`relative h-11 sm:h-[52px] px-2.5 sm:px-4 inline-flex items-center justify-center font-hero-sans text-[12.5px] sm:text-[14px] whitespace-nowrap transition-[background-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] ${
                     isSelected
                       ? 'bg-white dark:bg-[#18181b] font-semibold text-[#0e5146] dark:text-[#f3f2ee]'
                       : 'bg-[#f6f4ee]/75 hover:bg-[#efece3] dark:bg-[#141417] dark:hover:bg-[#1c1c21] font-medium text-[#5c726c] hover:text-[#152e29] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee]'
                   }`}
                 >
-                  <span className="relative h-full inline-flex items-center gap-2">
+                  <span className="relative h-full inline-flex items-center gap-1.5 sm:gap-2">
                     <Icon
-                      size={16}
                       strokeWidth={isSelected ? 2 : 1.75}
                       absoluteStrokeWidth
-                      className={`shrink-0 ${
+                      className={`size-3.5 sm:size-4 shrink-0 ${
                         isSelected ? 'text-[#0e5146] dark:text-[#edbd79]' : ''
                       }`}
                       aria-hidden="true"
@@ -732,11 +731,11 @@ export default function UserProfile() {
                   </h2>
 
                   {/* Underline tabs + enlace directo a biblioteca */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-black/[0.08] dark:border-[#2e2e34]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:border-b sm:border-black/[0.08] sm:dark:border-[#2e2e34]">
                     <div
                       role="tablist"
                       aria-label="Colecciones del lector"
-                      className="-mx-1 px-1 flex items-center gap-1 sm:gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                      className="-ml-1 pl-1 -mr-5 pr-6 sm:mx-0 sm:px-0 flex items-center gap-1 sm:gap-2 overflow-x-auto border-b border-black/[0.08] dark:border-[#2e2e34] sm:border-b-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                     >
                       {tabs.map((tab) => {
                         const Icon = tab.icon
@@ -751,22 +750,23 @@ export default function UserProfile() {
                               setActiveTab(tab.id)
                               setCurrentPage(1)
                             }}
-                            className={`relative shrink-0 inline-flex items-center gap-2 px-3 sm:px-4 pb-3 pt-1 font-hero-sans text-[13.5px] whitespace-nowrap transition-colors duration-150 cursor-pointer [-webkit-tap-highlight-color:transparent] ${
+                            className={`relative shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 pb-2.5 sm:pb-3 pt-1 font-hero-sans text-[12.5px] sm:text-[13.5px] whitespace-nowrap transition-colors duration-150 cursor-pointer [-webkit-tap-highlight-color:transparent] ${
                               isSelected
                                 ? 'font-semibold text-[#0e5146] dark:text-[#f3f2ee]'
                                 : 'font-medium text-[#5c726c] hover:text-[#152e29] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee]'
                             }`}
                           >
                             <Icon
-                              size={15}
                               strokeWidth={isSelected ? 2 : 1.7}
                               absoluteStrokeWidth
-                              className={isSelected ? 'text-[#0e5146] dark:text-[#edbd79]' : ''}
+                              className={`size-3.5 sm:size-[15px] shrink-0 ${
+                                isSelected ? 'text-[#0e5146] dark:text-[#edbd79]' : ''
+                              }`}
                               aria-hidden="true"
                             />
                             <span>{tab.label}</span>
                             <span
-                              className={`text-[12px] tabular-nums ${
+                              className={`text-[11px] sm:text-[12px] tabular-nums ${
                                 isSelected
                                   ? 'text-[#0e5146] dark:text-[#edbd79] font-semibold'
                                   : 'text-[#738781] dark:text-[#71717a]'
@@ -788,7 +788,7 @@ export default function UserProfile() {
                     {isOwn && (
                       <Link
                         to="/library"
-                        className="pb-2.5 sm:pb-3 inline-flex items-center gap-1 font-hero-sans text-[13px] font-semibold text-[#0e5146] hover:text-[#146c5c] dark:text-[#edbd79] dark:hover:text-[#f3cc90] transition-colors shrink-0 self-start sm:self-auto"
+                        className="pb-1 sm:pb-3 inline-flex items-center gap-1 font-hero-sans text-[12.5px] sm:text-[13px] font-semibold text-[#0e5146] hover:text-[#146c5c] dark:text-[#edbd79] dark:hover:text-[#f3cc90] transition-colors shrink-0 self-start sm:self-auto"
                       >
                         <span>Administrar en Mi biblioteca</span>
                         <ArrowRight size={14} strokeWidth={2} absoluteStrokeWidth aria-hidden="true" />
