@@ -53,7 +53,8 @@ function ProtectedRoute({ children, requireAdmin = false }) {
 function PublicLayout() {
   const { isSideOpen } = useAIChatContext()
   const location = useLocation()
-  const hideChatWidget = location.pathname.startsWith('/library')
+  const hideChatWidget =
+    location.pathname.startsWith('/library') || location.pathname.startsWith('/user/')
 
   return (
     <div className="relative min-h-screen w-full">
