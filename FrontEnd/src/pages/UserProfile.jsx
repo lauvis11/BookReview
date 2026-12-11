@@ -661,13 +661,13 @@ export default function UserProfile() {
           </div>
         </header>
 
-        {/* ==================== 2. PANEL UNIFICADO CON SELECTOR DE ANCHO COMPLETO ==================== */}
-        <div className="bg-white dark:bg-[#18181b] border border-transparent dark:border-[#2e2e34] rounded-[20px] shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_-1px_rgba(0,0,0,0.06),0_4px_12px_-2px_rgba(16,42,36,0.05)] dark:shadow-none overflow-hidden">
-          {/* Opciones ocupando el 100% del ancho superior con borde inferior marcado */}
+        {/* ==================== 2. SELECTOR MINIMALISTA + PANEL DE CONTENIDO ==================== */}
+        <div className="space-y-4">
+          {/* Opciones sin bordes ni fondo, solo con línea inferior pintada bajo ícono y texto */}
           <div
             role="tablist"
             aria-label="Secciones del perfil"
-            className="grid grid-cols-2 w-full border-b border-black/[0.08] dark:border-[#2e2e34] divide-x divide-black/[0.06] dark:divide-[#2e2e34]"
+            className="grid grid-cols-2 w-full"
           >
             {[
               { id: 'shelf', label: 'Estantería', icon: BookOpen },
@@ -682,10 +682,10 @@ export default function UserProfile() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActivePanel(panel.id)}
-                  className={`relative h-11 sm:h-[52px] px-2.5 sm:px-4 inline-flex items-center justify-center font-hero-sans text-[12.5px] sm:text-[14px] whitespace-nowrap transition-[background-color,color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] ${
+                  className={`relative h-10 sm:h-11 px-2.5 sm:px-4 bg-transparent border-0 inline-flex items-center justify-center font-hero-sans text-[12.5px] sm:text-[14px] whitespace-nowrap transition-[color] duration-150 ease-out [-webkit-tap-highlight-color:transparent] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e5146] dark:focus-visible:outline-[#edbd79] rounded-[10px] ${
                     isSelected
-                      ? 'bg-white dark:bg-[#18181b] font-semibold text-[#0e5146] dark:text-[#f3f2ee]'
-                      : 'bg-[#f6f4ee]/75 hover:bg-[#efece3] dark:bg-[#141417] dark:hover:bg-[#1c1c21] font-medium text-[#5c726c] hover:text-[#152e29] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee]'
+                      ? 'font-semibold text-[#0e5146] dark:text-[#f3f2ee]'
+                      : 'font-medium text-[#5c726c] hover:text-[#152e29] dark:text-[#a1a1aa] dark:hover:text-[#f3f2ee]'
                   }`}
                 >
                   <span className="relative h-full inline-flex items-center gap-1.5 sm:gap-2">
@@ -705,6 +705,7 @@ export default function UserProfile() {
                         transition={{ type: 'spring', duration: 0.28, bounce: 0 }}
                         aria-hidden="true"
                         className="absolute left-0 right-0 bottom-0 h-[2.5px] bg-[#0e5146] dark:bg-[#edbd79]"
+                        style={{ borderRadius: '9999px' }}
                       />
                     )}
                   </span>
@@ -713,8 +714,8 @@ export default function UserProfile() {
             })}
           </div>
 
-          {/* Contenido del panel activo */}
-          <div className="p-5 sm:p-7">
+          {/* Contenedor del panel activo */}
+          <div className="bg-white dark:bg-[#18181b] border border-transparent dark:border-[#2e2e34] rounded-[20px] shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_-1px_rgba(0,0,0,0.06),0_4px_12px_-2px_rgba(16,42,36,0.05)] dark:shadow-none p-5 sm:p-7">
             <AnimatePresence mode="wait" initial={false}>
               {activePanel === 'shelf' ? (
                 <Motion.section
